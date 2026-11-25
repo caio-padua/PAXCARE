@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep this commercial site as a single scrolling index with anchor navigation, matching the explicitly requested six-section landing page.
+- Keep product previews illustrative and client-side; actual patient-area actions link to the external application rather than implementing health-data services here.
+- Define visual styles and semantic color tokens in src/styles.css; use the shared Button variants for interactive controls.
