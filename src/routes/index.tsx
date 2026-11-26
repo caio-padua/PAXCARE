@@ -11,7 +11,6 @@ import {
   Heart,
   HeartHandshake,
   Menu,
-  Sparkles,
   Stethoscope,
   Users,
   X,
@@ -94,6 +93,7 @@ export function Index() {
 
       <main id="conteudo-principal">
         <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-light" aria-hidden="true" />
           <div className="hero-texture" aria-hidden="true" />
           <div className="page-width hero-inner">
             <div className="hero-copy">
@@ -113,7 +113,14 @@ export function Index() {
                 <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
               </div>
               <figcaption className="hero-art-caption"><span>Uma história.</span><span>Infinitas formas de cuidar.</span></figcaption>
-              <div className="hero-floating-note"><Sparkles size={16} /><span>O seu cuidado,<br /><strong>no seu tempo.</strong></span></div>
+              <div className="hero-health-card hero-exam-card">
+                <span className="hero-health-icon"><FileText size={17} /></span>
+                <span><small>EXAMES</small><strong>A evolução em contexto</strong></span>
+              </div>
+              <div className="hero-health-card hero-routine-card">
+                <span className="hero-health-icon"><CalendarDays size={17} /></span>
+                <span><small>ROTINA</small><strong>O cuidado no seu tempo</strong></span>
+              </div>
             </figure>
           </div>
           <div className="page-width hero-footer-line">
@@ -185,12 +192,12 @@ export function Index() {
           </div>
         </section>
 
-        <section className="section sharing-section" aria-labelledby="sharing-title">
+        <section className="section sharing-section vault-section" aria-labelledby="sharing-title">
           <div className="page-width sharing-layout">
             <div className="feature-copy" data-reveal>
-              <span className="eyebrow">REGISTROS E COMPARTILHAMENTO</span>
-              <h2 id="sharing-title">A sua história, <em>compartilhada do seu jeito.</em></h2>
-              <p>Reúna registros pessoais, aproxime familiares e apresente o que importa aos profissionais. Você escolhe as categorias, o momento e com quem cada parte da história faz sentido.</p>
+              <span className="eyebrow">O SEU COFRE DE SAÚDE</span>
+              <h2 id="sharing-title">Tudo o que é seu, <em>guardado com intenção.</em></h2>
+              <p>Exames, laudos, arquivos pessoais, protocolos e registros encontram o seu lugar em um cofre organizado por gavetas. Ao compartilhar, você escolhe as categorias, o momento e com quem cada parte da história faz sentido.</p>
               <div className="sharing-values"><span><Users size={17} /> Família por perto</span><span><Stethoscope size={17} /> Profissionais em contexto</span><span><HeartHandshake size={17} /> Escolhas nas suas mãos</span></div>
             </div>
             <div data-reveal><SharingPreview /></div>

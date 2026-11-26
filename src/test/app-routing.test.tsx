@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { Index } from "@/routes/index";
-import { ExamsPreview, MriPreview, RoutinePreview } from "@/components/pax-previews";
+import { ExamsPreview, MriPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -54,6 +54,17 @@ describe("PAXCARE private concept presentation", () => {
     const presentation = screen.getByText(/APRESENTAÇÃO PARA O MÉDICO/i).parentElement;
     expect(presentation).not.toBeNull();
     expect(within(presentation as HTMLElement).getByText(/Dois momentos/i)).toBeInTheDocument();
+  });
+
+  it("opens each vault drawer without losing the selected sharing state", () => {
+    render(<SharingPreview />);
+    const exams = screen.getByRole("tab", { name: /Exames e laudos/i });
+    const files = screen.getByRole("tab", { name: /Arquivos pessoais/i });
+    expect(exams).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(files);
+    expect(files).toHaveAttribute("aria-selected", "true");
+    expect(exams).toHaveAttribute("aria-selected", "false");
+    expect(screen.getByRole("button", { name: "Exames" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("uses portal navigation instead of simulating authentication", () => {
