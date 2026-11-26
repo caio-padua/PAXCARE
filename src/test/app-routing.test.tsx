@@ -76,6 +76,33 @@ describe("PAXCARE private concept presentation", () => {
     expect(entry).toHaveAttribute("href", "#experiencia");
   });
 
+  it("sends every patient-access call to action to the patient area and the PAXMED menu item to the PAXMED site in a new tab", () => {
+    const { container } = render(<Index />);
+    const area = "https://paxmed.com.br/area";
+    const site = "https://paxmed.com.br";
+
+    for (const name of [/Portal do paciente/i, /Explorar o portal/i, /Conhecer o Essencial/i, /Explorar o Integral/i]) {
+      expect(screen.getByRole("link", { name })).toHaveAttribute("href", area);
+    }
+    expect(container.querySelectorAll('a[href="#acesso"]')).toHaveLength(0);
+
+    const headerNav = within(container.querySelector(".desktop-nav") as HTMLElement);
+    const headerPaxmed = headerNav.getByRole("link", { name: "PAXMED" });
+    expect(headerPaxmed).toHaveAttribute("href", site);
+    expect(headerPaxmed).toHaveAttribute("target", "_blank");
+    expect(headerPaxmed).toHaveAttribute("rel", "noopener noreferrer");
+
+    fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
+    const mobileNav = within(screen.getByRole("navigation", { name: "Menu do celular" }));
+    expect(mobileNav.getByRole("link", { name: /Portal do paciente/i })).toHaveAttribute("href", area);
+    const mobilePaxmed = mobileNav.getByRole("link", { name: "PAXMED" });
+    expect(mobilePaxmed).toHaveAttribute("href", site);
+    expect(mobilePaxmed).toHaveAttribute("target", "_blank");
+
+    const footerNav = within(container.querySelector(".site-footer") as HTMLElement);
+    expect(footerNav.getByRole("link", { name: "PAXMED" })).toHaveAttribute("href", "#paxmed");
+  });
+
   it("applies the glass medallion with trace-flash only to the header and footer brand lockups, keeping the original floating hero symbol", () => {
     const { container } = render(<Index />);
     expect(container.querySelectorAll(".pax-medallion")).toHaveLength(2);

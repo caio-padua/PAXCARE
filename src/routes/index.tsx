@@ -35,12 +35,17 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV_LINKS = [
+const PATIENT_AREA_URL = "https://paxmed.com.br/area";
+const PAXMED_SITE_URL = "https://paxmed.com.br";
+
+type NavLink = { label: string; href: string; externalHref?: string };
+
+const NAV_LINKS: NavLink[] = [
   { label: "Visão", href: "#visao" },
   { label: "Experiência", href: "#experiencia" },
   { label: "Laudo", href: "#laudo" },
   { label: "Rotina", href: "#rotina" },
-  { label: "PAXMED", href: "#paxmed" },
+  { label: "PAXMED", href: "#paxmed", externalHref: PAXMED_SITE_URL },
   { label: "Planos", href: "#planos" },
 ];
 
@@ -76,10 +81,16 @@ export function Index() {
         <div className="page-width header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Menu principal">
-            {NAV_LINKS.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
+            {NAV_LINKS.map((item) =>
+              item.externalHref ? (
+                <a key={item.href} href={item.externalHref} target="_blank" rel="noopener noreferrer">{item.label}</a>
+              ) : (
+                <a key={item.href} href={item.href}>{item.label}</a>
+              ),
+            )}
           </nav>
           <div className="header-access">
-            <Button asChild variant="champagne"><a href="#acesso">Portal do paciente <ArrowUpRight size={15} /></a></Button>
+            <Button asChild variant="champagne"><a href={PATIENT_AREA_URL}>Portal do paciente <ArrowUpRight size={15} /></a></Button>
           </div>
           <Button type="button" variant="ghost" size="icon" className="mobile-menu" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X /> : <Menu />}
@@ -87,8 +98,14 @@ export function Index() {
         </div>
         {menuOpen && (
           <nav className="mobile-nav" aria-label="Menu do celular">
-            {NAV_LINKS.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}<ChevronRight size={16} /></a>)}
-            <Button asChild variant="champagne"><a href="#acesso" onClick={() => setMenuOpen(false)}>Portal do paciente <ArrowUpRight size={15} /></a></Button>
+            {NAV_LINKS.map((item) =>
+              item.externalHref ? (
+                <a key={item.href} href={item.externalHref} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>{item.label}<ChevronRight size={16} /></a>
+              ) : (
+                <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}<ChevronRight size={16} /></a>
+              ),
+            )}
+            <Button asChild variant="champagne"><a href={PATIENT_AREA_URL} onClick={() => setMenuOpen(false)}>Portal do paciente <ArrowUpRight size={15} /></a></Button>
           </nav>
         )}
       </header>
@@ -104,7 +121,7 @@ export function Index() {
               <p>Dos exames que atravessam os anos aos pequenos rituais de todos os dias, o PAXCARE reúne o que importa para você viver o cuidado com mais clareza, presença e tranquilidade.</p>
               <div className="hero-actions">
                 <Button asChild variant="champagne"><a href="#experiencia">Descobrir essa experiência <ArrowDown size={16} /></a></Button>
-                <Button asChild variant="quiet"><a href="#acesso">Explorar o portal <ArrowRight size={16} /></a></Button>
+                <Button asChild variant="quiet"><a href={PATIENT_AREA_URL}>Explorar o portal <ArrowRight size={16} /></a></Button>
               </div>
               <div className="hero-human-note"><Heart size={15} /><span>Mais do que organizar informações. Uma nova forma de cuidar da sua história.</span></div>
             </div>
@@ -250,13 +267,13 @@ export function Index() {
                 <div className="plan-topline"><BrandArtwork compact /><span>01</span></div>
                 <h3>Essencial</h3><p className="plan-description">Para organizar a sua história e trazer mais leveza ao cuidado de todos os dias.</p>
                 <ul><li><Check size={15} /> Exames, evolução e arquivos</li><li><Check size={15} /> Medicamentos, suplementos e lembretes</li><li><Check size={15} /> Registros e compartilhamento</li></ul>
-                <Button asChild variant="outline"><a href="#acesso">Conhecer o Essencial <ArrowRight size={15} /></a></Button>
+                <Button asChild variant="outline"><a href={PATIENT_AREA_URL}>Conhecer o Essencial <ArrowRight size={15} /></a></Button>
               </article>
               <article className="plan-card plan-featured">
                 <div className="plan-topline"><BrandArtwork compact /><span>02</span></div>
                 <h3>Integral</h3><p className="plan-description">Para viver toda a experiência, com cada detalhe da sua jornada em perfeita continuidade.</p>
                 <ul><li><Check size={15} /> Toda a experiência Essencial</li><li><Check size={15} /> Comparativo de laudos e protocolos</li><li><Check size={15} /> Conexão com o universo PAXMED</li></ul>
-                <Button asChild variant="champagne"><a href="#acesso">Explorar o Integral <ArrowRight size={15} /></a></Button>
+                <Button asChild variant="champagne"><a href={PATIENT_AREA_URL}>Explorar o Integral <ArrowRight size={15} /></a></Button>
               </article>
             </div>
           </div>

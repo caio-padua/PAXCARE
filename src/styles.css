@@ -133,7 +133,7 @@ h2 em { display: inline; }
 .mobile-menu { display: none; color: var(--primary-foreground); margin-left: auto; }
 .mobile-nav { position: absolute; top: 80px; left: 0; right: 0; padding: 26px 24px 30px; display: grid; gap: 22px; background: var(--primary-deep); border-bottom: 1px solid color-mix(in oklch, var(--champagne), transparent 60%); box-shadow: var(--shadow-float); }
 .mobile-nav > a { display: flex; justify-content: space-between; align-items: center; color: var(--primary-foreground); font-size: 14px; }
-.mobile-nav .champagne-button { margin-top: 8px; }
+.mobile-nav .champagne-button { margin-top: 8px; color: var(--primary-deep); }
 
 /* Hero */
 .hero { min-height: 830px; position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(70% 80% at 77% 42%, color-mix(in oklch, var(--champagne), transparent 87%) 0%, transparent 68%), var(--gradient-navy); color: var(--primary-foreground); }
