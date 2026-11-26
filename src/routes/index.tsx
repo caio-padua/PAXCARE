@@ -16,9 +16,8 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Brand, BrandArtwork, SharePaxmedInviteButton, ShareSiteButton } from "@/components/pax-care";
+import { Brand, BrandArtwork, PaxcareMedallionLockup, SharePaxmedInviteButton, ShareSiteButton } from "@/components/pax-care";
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
-import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -110,7 +109,7 @@ export function Index() {
               <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
               <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
               <div className="hero-symbol">
-                <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
+                <PaxcareMedallionLockup variant="hero" />
               </div>
               <figcaption className="hero-art-caption"><span>Uma história.</span><span>Infinitas formas de cuidar.</span></figcaption>
               <div className="hero-health-card hero-exam-card">
@@ -215,7 +214,7 @@ export function Index() {
               <SharePaxmedInviteButton />
             </div>
             <div className="ecosystem-visual" data-reveal>
-              <article className="ecosystem-card care-ecosystem"><span>PARA VOCÊ</span><BrandArtwork compact className="ecosystem-brand" /><p>A sua história pessoal, viva e inteira.</p><Heart size={22} /></article>
+              <article className="ecosystem-card care-ecosystem"><span>PARA VOCÊ</span><BrandArtwork size="ecosystem" className="ecosystem-brand" /><p>A sua história pessoal, viva e inteira.</p><Heart size={22} /></article>
               <div className="ecosystem-connection"><i /><HeartHandshake size={25} /><i /></div>
               <article className="ecosystem-card med-ecosystem"><span>PARA CLÍNICAS E MÉDICOS</span><h3>PAXMED</h3><p>O cuidado profissional com uma visão mais completa.</p><Stethoscope size={22} /></article>
             </div>
@@ -235,7 +234,7 @@ export function Index() {
             <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Escolha como você quer<br /><em>viver a sua história.</em></h2><p>Duas formas de entrar no universo PAXCARE. A mesma essência: colocar você no centro do cuidado.</p></div>
             <div className="plans-grid" data-reveal>
               <article className="plan-card">
-                <div className="plan-topline"><BrandArtwork compact /><span>01</span></div>
+                <div className="plan-topline"><BrandArtwork compact tone="light" /><span>01</span></div>
                 <h3>Essencial</h3><p className="plan-description">Para organizar a sua história e trazer mais leveza ao cuidado de todos os dias.</p>
                 <ul><li><Check size={15} /> Exames, evolução e arquivos</li><li><Check size={15} /> Medicamentos, suplementos e lembretes</li><li><Check size={15} /> Registros e compartilhamento</li></ul>
                 <Button asChild variant="outline"><a href="#acesso">Conhecer o Essencial <ArrowRight size={15} /></a></Button>
@@ -261,7 +260,7 @@ export function Index() {
             </div>
             <div className="portal-frame" data-reveal>
               <div className="portal-frame-line"><BrandArtwork compact /><span>PORTAL DO PACIENTE</span></div>
-              <div className="portal-symbol"><img src={symbolComposite.url} alt="PAXCARE" width={1024} height={1110} /></div>
+              <div className="portal-symbol"><PaxcareMedallionLockup variant="portal" /></div>
               <div className="portal-welcome"><span>BEM-VINDO AO SEU ESPAÇO</span><h3>A sua história continua aqui.</h3><p>Uma experiência pessoal, inteira e feita para acompanhar você.</p></div>
               <Button asChild variant="champagne"><a href="#experiencia">Entrar na experiência <ArrowUpRight size={16} /></a></Button>
             </div>

@@ -73,4 +73,10 @@ describe("PAXCARE private concept presentation", () => {
     const entry = screen.getByRole("link", { name: /Entrar na experiência/i });
     expect(entry).toHaveAttribute("href", "#experiencia");
   });
+
+  it("renders PAXCARE brand lockups inside glass medallions with trace-flash light paths", () => {
+    const { container } = render(<Index />);
+    expect(container.querySelectorAll(".pax-medallion").length).toBeGreaterThanOrEqual(8);
+    expect(container.querySelectorAll(".tf-flash").length).toBeGreaterThanOrEqual(8);
+  });
 });
