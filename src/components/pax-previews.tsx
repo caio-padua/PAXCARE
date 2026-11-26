@@ -20,6 +20,7 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandArtwork } from "@/components/pax-care";
 
 type ExamCategory = "vitaminas" | "metabolico" | "tireoide";
 
@@ -65,7 +66,7 @@ export function ExamsPreview() {
     <div className="product-window exams-window">
       <div className="window-chrome">
         <span className="window-dots"><i /><i /><i /></span>
-        <span>PAXCARE</span>
+        <BrandArtwork compact />
         <span>MINHA HISTÓRIA</span>
       </div>
       {reportOpen ? (
@@ -312,7 +313,7 @@ export function SharingPreview() {
 
   return (
     <div className="sharing-preview vault-cabinet">
-      <div className="vault-cabinet-top"><span><LockKeyhole size={14} /> COFRE PESSOAL</span><span>PAXCARE</span></div>
+      <div className="vault-cabinet-top"><span><LockKeyhole size={14} /> COFRE PESSOAL</span><BrandArtwork compact /></div>
       <div className="vault-drawers" role="tablist" aria-label="Gavetas do cofre">
         {(Object.keys(VAULT_DRAWERS) as VaultDrawer[]).map((key, index) => (
           <button key={key} type="button" role="tab" aria-selected={drawer === key} className={`vault-drawer ${drawer === key ? "active" : ""}`} onClick={() => setDrawer(key)}>

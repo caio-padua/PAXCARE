@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Brand, SharePaxmedInviteButton, ShareSiteButton } from "@/components/pax-care";
+import { Brand, BrandArtwork, SharePaxmedInviteButton, ShareSiteButton } from "@/components/pax-care";
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 
@@ -215,7 +215,7 @@ export function Index() {
               <SharePaxmedInviteButton />
             </div>
             <div className="ecosystem-visual" data-reveal>
-              <article className="ecosystem-card care-ecosystem"><span>PARA VOCÊ</span><h3>PAXCARE</h3><p>A sua história pessoal, viva e inteira.</p><Heart size={22} /></article>
+              <article className="ecosystem-card care-ecosystem"><span>PARA VOCÊ</span><BrandArtwork compact className="ecosystem-brand" /><p>A sua história pessoal, viva e inteira.</p><Heart size={22} /></article>
               <div className="ecosystem-connection"><i /><HeartHandshake size={25} /><i /></div>
               <article className="ecosystem-card med-ecosystem"><span>PARA CLÍNICAS E MÉDICOS</span><h3>PAXMED</h3><p>O cuidado profissional com uma visão mais completa.</p><Stethoscope size={22} /></article>
             </div>
@@ -235,13 +235,13 @@ export function Index() {
             <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Escolha como você quer<br /><em>viver a sua história.</em></h2><p>Duas formas de entrar no universo PAXCARE. A mesma essência: colocar você no centro do cuidado.</p></div>
             <div className="plans-grid" data-reveal>
               <article className="plan-card">
-                <div className="plan-topline"><span>PAXCARE</span><span>01</span></div>
+                <div className="plan-topline"><BrandArtwork compact /><span>01</span></div>
                 <h3>Essencial</h3><p className="plan-description">Para organizar a sua história e trazer mais leveza ao cuidado de todos os dias.</p>
                 <ul><li><Check size={15} /> Exames, evolução e arquivos</li><li><Check size={15} /> Medicamentos, suplementos e lembretes</li><li><Check size={15} /> Registros e compartilhamento</li></ul>
                 <Button asChild variant="outline"><a href="#acesso">Conhecer o Essencial <ArrowRight size={15} /></a></Button>
               </article>
               <article className="plan-card plan-featured">
-                <div className="plan-topline"><span>PAXCARE</span><span>02</span></div>
+                <div className="plan-topline"><BrandArtwork compact /><span>02</span></div>
                 <h3>Integral</h3><p className="plan-description">Para viver toda a experiência, com cada detalhe da sua jornada em perfeita continuidade.</p>
                 <ul><li><Check size={15} /> Toda a experiência Essencial</li><li><Check size={15} /> Comparativo de laudos e protocolos</li><li><Check size={15} /> Conexão com o universo PAXMED</li></ul>
                 <Button asChild variant="champagne"><a href="#acesso">Explorar o Integral <ArrowRight size={15} /></a></Button>
@@ -260,7 +260,7 @@ export function Index() {
               <ShareSiteButton variant="quiet" />
             </div>
             <div className="portal-frame" data-reveal>
-              <div className="portal-frame-line"><span>PAXCARE</span><span>PORTAL DO PACIENTE</span></div>
+              <div className="portal-frame-line"><BrandArtwork compact /><span>PORTAL DO PACIENTE</span></div>
               <div className="portal-symbol"><img src={symbolComposite.url} alt="PAXCARE" width={1024} height={1110} /></div>
               <div className="portal-welcome"><span>BEM-VINDO AO SEU ESPAÇO</span><h3>A sua história continua aqui.</h3><p>Uma experiência pessoal, inteira e feita para acompanhar você.</p></div>
               <Button asChild variant="champagne"><a href="#experiencia">Entrar na experiência <ArrowUpRight size={16} /></a></Button>
@@ -275,7 +275,7 @@ export function Index() {
           <nav className="footer-links" aria-label="Links do rodapé">{NAV_LINKS.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
           <div className="footer-cta"><span>Compartilhe essa visão</span><ShareSiteButton label="Enviar para um familiar" variant="quiet" /></div>
         </div>
-        <div className="page-width footer-bottom"><span>© 2026 PAXCARE · Ecossistema PADCON.</span><span>PAXCARE × PAXMED</span></div>
+        <div className="page-width footer-bottom"><span>© 2026 PAXCARE · Ecossistema PADCON.</span><span className="footer-ecosystem"><BrandArtwork compact /><span>× PAXMED</span></span></div>
       </footer>
     </div>
   );

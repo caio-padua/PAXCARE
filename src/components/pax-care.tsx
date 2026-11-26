@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Copy, Share2, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import symbolMark from "@/assets/paxcare-symbol-isolated.png.asset.json";
+import wordmark from "@/assets/paxcare-wordmark-isolated.png.asset.json";
 
 type ShareState = "idle" | "shared" | "copied" | "error";
 
@@ -26,16 +27,24 @@ function wasCancelled(error: unknown) {
   return error instanceof DOMException && error.name === "AbortError";
 }
 
-export function Brand({ footer = false }: { footer?: boolean }) {
+export function BrandArtwork({ compact = false, className = "" }: { compact?: boolean; className?: string }) {
   return (
-    <a href="#inicio" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="PAXCARE — voltar ao início">
+    <span className={`brand-artwork ${compact ? "brand-artwork-compact" : ""} ${className}`}>
       <span className="brand-mark">
         <img src={symbolMark.url} alt="" width={520} height={502} />
       </span>
       <span className="brand-type">
-        <span className="brand-word">PAX<span>CARE</span></span>
-        <span className="brand-caption">SUA SAÚDE, COM VOCÊ</span>
+        <img className="brand-wordmark" src={wordmark.url} alt="PAXCARE" width={1445} height={280} />
+        {!compact && <span className="brand-caption">SUA SAÚDE, COM VOCÊ</span>}
       </span>
+    </span>
+  );
+}
+
+export function Brand({ footer = false }: { footer?: boolean }) {
+  return (
+    <a href="#inicio" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="PAXCARE — voltar ao início">
+      <BrandArtwork />
     </a>
   );
 }
