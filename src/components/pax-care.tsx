@@ -1,8 +1,9 @@
 import { ArrowUpRight, HeartPulse, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import symbolMark from "@/assets/paxcare-symbol.png.asset.json";
 
 export function Brand({ footer = false }: { footer?: boolean }) {
-  return <a href="#inicio" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="PAX CARE — início"><span className="brand-mark"><HeartPulse strokeWidth={1.6} /></span><span>PAX<span className="brand-care">CARE</span><span className="brand-caption">SUA SAÚDE, COM VOCÊ.</span></span></a>;
+  return <a href="#inicio" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="PAX CARE — início"><span className="brand-mark"><img src={symbolMark.url} alt="" width={520} height={502} /></span><span>PAX<span className="brand-care">CARE</span><span className="brand-caption">SUA SAÚDE, COM VOCÊ.</span></span></a>;
 }
 
 export function AccessButton({ label = "Entrar na minha área", champagne = false }: { label?: string; champagne?: boolean }) {
