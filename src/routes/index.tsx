@@ -128,7 +128,7 @@ function Index() {
                 <br className="desktop-break" /> <span>Ela merece caminhar com você.</span>
               </h1>
               <p>
-                O PAX CARE foi pensado para acompanhar você para além de uma única clínica ou especialidade — ajudando a reunir exames, rotinas e registros para apresentar sua história com clareza a qualquer profissional.
+                Hoje, o PAX CARE já funciona como sua área e cofre pessoal dentro do ecossistema PAXMED, mediante convite da clínica. Nossa visão futura é levar essa história ainda mais longe — acompanhando você com autonomia entre diferentes clínicas, especialidades e fases da vida.
               </p>
               <div className="hero-actions">
                 <Button asChild variant="care">
@@ -136,7 +136,7 @@ function Index() {
                     Descobrir o PAX CARE <ArrowDown size={16} />
                   </a>
                 </Button>
-                <TransparentAccessButton label="Entrar no aplicativo" champagne onOpen={() => setAccessOpen(true)} />
+                <TransparentAccessButton label="Acesso do paciente" champagne onOpen={() => setAccessOpen(true)} />
               </div>
               <div className="hero-share-row">
                 <ShareSiteButton label="Compartilhar com familiares" variant="quiet" />
@@ -144,7 +144,7 @@ function Index() {
               <div className="hero-notice">
                 <Info size={15} />
                 <span>
-                  Esta é a página comercial informativa do PAX CARE, distinta do aplicativo real. Os exemplos abaixo são ilustrativos de recursos planejados ou em desenvolvimento.
+                  Esta é a página comercial informativa do PAX CARE, distinta do ambiente real do paciente. Sinalizamos claramente o que já existe hoje via clínica PAXMED e o que é visão futura em estudo.
                 </span>
               </div>
             </div>
@@ -213,30 +213,30 @@ function Index() {
           <div className="page-width">
             <div className="feature-layout">
               <div className="feature-copy">
-                <StatusBadge kind="planejado" />
+                <StatusBadge kind="disponivel" />
                 <h2 id="resources-title">
-                  Exames categorizados, relatórios e arquivos <span>prontos para qualquer consulta.</span>
+                  Exames conferidos, PDF de evolução e cofre de arquivos <span>organizados com a sua clínica.</span>
                 </h2>
                 <p>
-                  A visão do PAX CARE é reunir seus exames em categorias claras e comparativos por data, facilitando conversar com qualquer médico ou especialista sobre a sua trajetória.
+                  Na área pessoal dentro do PAXMED, você já conta com ferramentas concretas para acompanhar seus exames e documentos — com transparência sobre o que ainda está em estudo para uso fora das clínicas ativas.
                 </p>
                 <ul className="check-list">
                   <li>
                     <Check />
                     <span>
-                      <strong>Exames categorizados e comparativos (planejado):</strong> visualize resultados organizados por grupo e ao longo do tempo.
+                      <strong>Disponível hoje via clínica PAXMED:</strong> histórico de exames laboratoriais conferidos da clínica, PDF de evolução, envio de exames, documentos da clínica e cofre para arquivos.
                     </span>
                   </li>
                   <li>
                     <Check />
                     <span>
-                      <strong>Relatórios para consultas (planejado):</strong> leve um resumo claro da sua história para novos profissionais.
+                      <strong>Compartilhamento com controle (disponível com clínicas ativas):</strong> compartilhe por categoria com clínicas ativas no ecossistema e revogue quando desejar.
                     </span>
                   </li>
                   <li>
                     <Check />
                     <span>
-                      <strong>Arquivos de saúde (planejado):</strong> mantenha laudos, receitas e documentos reunidos em um só lugar.
+                      <strong>Visão futura (em estudo):</strong> compartilhamento amplo com médicos avulsos fora do PAXMED e uso totalmente independente de clínica.
                     </span>
                   </li>
                 </ul>
@@ -252,30 +252,30 @@ function Index() {
             <div className="feature-layout">
               <RoutinePreview />
               <div className="feature-copy">
-                <StatusBadge kind="planejado" />
+                <StatusBadge kind="futuro" />
                 <h2 id="protocols-title">
-                  Sua rotina de cuidado, <span>do suplemento diário aos protocolos injetáveis.</span>
+                  Rotina de cuidado: <span>o que já existe na clínica e o que está em estudo para você.</span>
                 </h2>
                 <p>
-                  Cuidar de si acontece nos detalhes de cada dia. O PAX CARE prevê um espaço único para registrar o que faz parte da sua rotina — mesmo quando prescrito fora de uma única clínica.
+                  Hoje, sua área vinculada à clínica PAXMED já reúne agenda, protocolos, registros e lembretes geridos pela equipe que acompanha você. A autonomia para criar sua própria rotina está em estudo.
                 </p>
                 <ul className="check-list">
                   <li>
                     <Check />
                     <span>
-                      <strong>Medicamentos e suplementos (planejado):</strong> cadastre itens do dia a dia, como creatina, whey protein e medicamentos contínuos.
+                      <strong>Disponível hoje via clínica PAXMED:</strong> agenda, protocolos, registros ligados à clínica e lembretes geridos pela própria clínica.
                     </span>
                   </li>
                   <li>
                     <Check />
                     <span>
-                      <strong>Lembretes de rotina (planejado):</strong> acompanhamento simples para lembrar horários e registrar sua constância.
+                      <strong>Visão futura (em estudo):</strong> cadastro próprio de medicamentos e suplementos (como creatina e whey protein) e lembretes criados pelo próprio usuário.
                     </span>
                   </li>
                   <li>
                     <Check />
                     <span>
-                      <strong>Protocolos injetáveis (planejado):</strong> reúna tanto protocolos acompanhados em clínica integrada quanto aplicações cadastradas por você em outras clínicas.
+                      <strong>Protocolos externos (visão futura · em estudo):</strong> cadastrar protocolos injetáveis de outras clínicas e consolidar múltiplas clínicas de forma autônoma.
                     </span>
                   </li>
                 </ul>
@@ -283,8 +283,8 @@ function Index() {
             </div>
             <div className="injectables-block">
               <div className="injectables-intro">
-                <span className="eyebrow">PROTOCOLOS INJETÁVEIS · VISÃO UNIFICADA</span>
-                <h3>Na clínica integrada ou em outras clínicas, o histórico continua sendo seu.</h3>
+                <span className="eyebrow">PROTOCOLOS E ACOMPANHAMENTO · HOJE E VISÃO FUTURA</span>
+                <h3>O que você já acompanha com sua clínica PAXMED e para onde estamos evoluindo.</h3>
               </div>
               <InjectablesPreview />
             </div>
@@ -299,10 +299,10 @@ function Index() {
                 PAX CARE para você. <span>PAXMED para clínicas e médicos.</span>
               </h2>
               <p>
-                O <strong>PAXMED</strong> é a plataforma voltada para médicos e clínicas. O <strong>PAX CARE</strong> nasce dentro desse mesmo ecossistema para dar voz e continuidade ao lado de quem mais importa: você.
+                O <strong>PAXMED</strong> é a plataforma voltada para médicos e clínicas. Hoje, o <strong>PAX CARE</strong> opera como a área e o cofre pessoal do paciente dentro do PAXMED, mediante convite da clínica.
               </p>
               <p>
-                Mesmo que seu médico ainda não utilize o PAXMED, a proposta do PAX CARE é permitir que você organize e apresente sua história de saúde a qualquer profissional. E, se quiser, você pode apresentar o PAXMED à sua clínica ou ao seu médico de confiança.
+                Nossa visão futura é expandir o PAX CARE para um cuidado ainda mais autônomo entre diferentes clínicas e especialistas. Enquanto isso, você já pode apresentar o PAXMED ao seu médico ou clínica de confiança.
               </p>
               <SharePaxmedInviteButton />
             </div>
@@ -313,7 +313,7 @@ function Index() {
                 </span>
                 <h3>PAX CARE · Para você</h3>
                 <p>
-                  Sua história pessoal de saúde para levar entre consultas, especialidades e momentos da vida — sem ficar preso a uma única clínica.
+                  Hoje disponível como área/cofre pessoal vinculada à clínica PAXMED (por convite). A independência B2C e o compartilhamento amplo com médicos avulsos estão em estudo.
                 </p>
               </article>
               <article className="ecosystem-card ecosystem-card-dark">
@@ -322,7 +322,7 @@ function Index() {
                 </span>
                 <h3>PAXMED · Para clínicas e médicos</h3>
                 <p>
-                  A plataforma profissional do ecossistema. A ponte entre clínica e paciente está planejada para dar mais continuidade ao acompanhamento quando confirmada.
+                  A plataforma profissional que conecta exames conferidos, documentos, protocolos, agenda e lembretes geridos pela equipe médica à área do paciente.
                 </p>
               </article>
             </div>
@@ -343,23 +343,23 @@ function Index() {
 
             <div className="plans-grid">
               <article className="plan-card">
-                <span className="eyebrow">CONDIÇÕES EM DEFINIÇÃO</span>
-                <h3>Acompanhamento com clínica PAXMED</h3>
+                <span className="eyebrow">MODELO ATUAL · MEDIANTE CONVITE</span>
+                <h3>Acesso via clínica PAXMED</h3>
                 <p>
-                  Para pacientes acompanhados por profissionais que utilizam o PAXMED, conforme recursos e condições comerciais a serem confirmados.
+                  O cadastramento atual do paciente depende de convite enviado por uma clínica que utiliza o PAXMED. O link direto de entrada está pendente de confirmação de conexão segura.
                 </p>
                 <div className="plan-action">
                   <TransparentAccessButton label="Ver situação do acesso" onOpen={() => setAccessOpen(true)} />
                 </div>
               </article>
               <article className="plan-card personal-plan">
-                <span className="eyebrow">PLANOS EM DEFINIÇÃO</span>
-                <h3>Uso pessoal independente</h3>
+                <span className="eyebrow">VISÃO FUTURA · EM ESTUDO</span>
+                <h3>Uso B2C independente</h3>
                 <p>
-                  Para quem deseja manter sua história de saúde organizada por conta própria, com qualquer médico ou laboratório. Valores ainda não divulgados.
+                  Cadastro autônomo, assinatura independente, valores e aplicativo nas lojas ainda não existem no produto atual e permanecem em estudo.
                 </p>
                 <div className="plan-action">
-                  <TransparentAccessButton label="Entrar no aplicativo" champagne onOpen={() => setAccessOpen(true)} />
+                  <TransparentAccessButton label="Entender o status atual" champagne onOpen={() => setAccessOpen(true)} />
                 </div>
               </article>
             </div>

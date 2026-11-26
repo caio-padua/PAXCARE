@@ -1,10 +1,10 @@
 # PAX CARE
 - [x] Evoluir a página comercial B2C com jornada humana, ponte PAXMED, convite ao profissional e compartilhamento com familiares.
-- [x] Apresentar recursos previstos (exames, relatórios, arquivos, medicamentos/suplementos, lembretes, protocolos injetáveis) como planejados e prévias ilustrativas.
+- [x] Alinhar a página ao retorno real do Replit: diferenciar o que já existe via clínica PAXMED (mediante convite) do que é visão futura / em estudo.
+- [x] Aplicar paleta do PAXMED (#16284a, #b8924d, #f1dca6, #c2a05a, #f8f6f1) e EB Garamond nos títulos, preservando o símbolo oficial PAX CARE.
 - [x] Sinalizar comparação de laudos de ressonância de coluna como em desenvolvimento, sem diagnóstico automático nem garantia de melhora/piora.
-- [x] Manter acesso do paciente em estado transparente até confirmação do endereço oficial de autenticação.
-- [ ] Confirmar com o Replit as capacidades reais já disponíveis no produto para atualizar os rótulos de status.
-- [ ] Confirmar o endereço oficial de autenticação do aplicativo PAX CARE.
+- [x] Manter acesso do paciente em estado pendente de confirmação (rota apontada com falha de conexão segura no teste do Replit) e explicitar convite por clínica.
+- [ ] Confirmar conexão segura e disponibilidade real da rota de acesso do paciente (https://paxmed.com.br/area) antes de ativar link direto.
 - [ ] Definir o destino da foto da mulher com o celular (em aberto).
 - [ ] Definir se haverá arquivo transparente verificado do símbolo oficial.
 - [ ] Definir condições e valores comerciais do PAX CARE (sem inventar preço ou gratuidade).

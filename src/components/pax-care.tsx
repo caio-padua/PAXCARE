@@ -17,8 +17,13 @@ export function Brand({ footer = false }: { footer?: boolean }) {
   );
 }
 
-export function StatusBadge({ kind }: { kind: "planejado" | "desenvolvimento" }) {
-  const label = kind === "desenvolvimento" ? "Em desenvolvimento · Visão futura" : "Recurso planejado";
+export function StatusBadge({ kind }: { kind: "disponivel" | "futuro" | "desenvolvimento" }) {
+  const label =
+    kind === "disponivel"
+      ? "Disponível via clínica PAXMED"
+      : kind === "desenvolvimento"
+        ? "Em desenvolvimento · Visão futura"
+        : "Visão futura · Em estudo";
   return <span className={`status-badge status-${kind}`}>{label}</span>;
 }
 
@@ -130,8 +135,8 @@ export function AccessStatusModal({ open, onClose }: { open: boolean; onClose: (
             <Info size={18} />
           </span>
           <div>
-            <span className="mini-eyebrow">ACESSO EM ESTADO TRANSPARENTE</span>
-            <h3 id="access-modal-title">Endereço de autenticação em confirmação</h3>
+            <span className="mini-eyebrow">ACESSO PENDENTE DE CONFIRMAÇÃO</span>
+            <h3 id="access-modal-title">Acesso ao PAX CARE via clínica PAXMED</h3>
           </div>
           <Button type="button" variant="ghost" size="icon" aria-label="Fechar aviso de acesso" onClick={onClose}>
             <X size={18} />
@@ -141,11 +146,13 @@ export function AccessStatusModal({ open, onClose }: { open: boolean; onClose: (
           Esta é a <strong>página comercial de apresentação</strong> do PAX CARE, distinta do aplicativo real do paciente.
         </p>
         <p>
-          Por transparência, não simulamos login nem vinculamos um endereço não comprovado. Assim que o endereço oficial de autenticação do aplicativo PAX CARE for confirmado, este botão levará diretamente à área do paciente.
+          Atualmente, o PAX CARE funciona como área/cofre pessoal dentro do ecossistema PAXMED e o cadastramento depende de <strong>convite pela clínica</strong>. Ainda não há cadastro autônomo B2C nem aplicativo publicado nas lojas.
         </p>
         <div className="modal-note">
           <Copy size={15} />
-          <span>Pendência ativa: informe o endereço oficial de login do aplicativo para conectarmos o acesso real.</span>
+          <span>
+            Pendência técnica: o endereço de acesso do paciente ainda aguarda verificação de conexão segura antes de ser ativado como link direto nesta página. Nenhum login é simulado aqui.
+          </span>
         </div>
         <div className="modal-actions">
           <Button type="button" variant="care" onClick={onClose}>

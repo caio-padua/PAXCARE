@@ -28,29 +28,32 @@ describe("PAX CARE commercial transparency rules", () => {
     expect(screen.getByText(/garantia de identificar melhora ou piora/i)).toBeInTheDocument();
   });
 
-  it("marks exams preview as planned and illustrative and switches illustrative categories", () => {
+  it("marks clinic exams preview as available via PAXMED clinic and illustrative and switches categories", () => {
     render(<ExamsPreview />);
 
-    expect(screen.getByText(/recurso planejado/i)).toBeInTheDocument();
-    expect(screen.getByText(/não representa dados reais/i)).toBeInTheDocument();
+    expect(screen.getByText(/disponível via clínica paxmed/i)).toBeInTheDocument();
+    expect(screen.getByText(/valores fictícios — não representa dados reais/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: "Metabólico" }));
     expect(screen.getByText("Glicemia em jejum")).toBeInTheDocument();
   });
 
-  it("shows creatine and whey examples in planned routine preview without claiming real persistence", () => {
+  it("distinguishes clinic-managed reminders from future user-created creatine and whey entries", () => {
     render(<RoutinePreview />);
 
+    expect(screen.getByText(/lembrete gerido pela clínica paxmed/i)).toBeInTheDocument();
     expect(screen.getByText(/Creatina/i)).toBeInTheDocument();
     expect(screen.getByText(/Whey protein/i)).toBeInTheDocument();
+    expect(screen.getByText(/visão futura · em estudo/i)).toBeInTheDocument();
     expect(screen.getByText(/nenhuma ação aqui salva dados/i)).toBeInTheDocument();
   });
 
-  it("keeps patient access transparent without simulating a login form", () => {
+  it("keeps patient access pending secure confirmation and states clinic-invite requirement without simulating login", () => {
     render(<AccessStatusModal open={true} onClose={() => {}} />);
 
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByText(/endereço de autenticação em confirmação/i)).toBeInTheDocument();
+    expect(screen.getByText(/acesso pendente de confirmação/i)).toBeInTheDocument();
+    expect(screen.getByText(/convite pela clínica/i)).toBeInTheDocument();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 });

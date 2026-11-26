@@ -56,10 +56,10 @@ export function ExamsPreview() {
     <div className="exam-visual">
       <div className="visual-top">
         <div>
-          <span className="mini-eyebrow">PRÉVIA ILUSTRATIVA · EXAMES CATEGORIZADOS</span>
-          <h4>Comparativo por categoria e data</h4>
+          <span className="mini-eyebrow">PRÉVIA ILUSTRATIVA · ÁREA VINCULADA À CLÍNICA</span>
+          <h4>Histórico de exames e PDF de evolução</h4>
         </div>
-        <StatusBadge kind="planejado" />
+        <StatusBadge kind="disponivel" />
       </div>
       <div className="category-tabs" role="tablist" aria-label="Categorias ilustrativas de exames">
         {(Object.keys(EXAM_CATEGORIES) as ExamCategory[]).map((key) => (
@@ -105,14 +105,14 @@ export function ExamsPreview() {
       </div>
       <div className="exam-visual-foot">
         <span>
-          <FileText size={15} /> Relatório consolidado para consulta (planejado)
+          <FileText size={15} /> Histórico conferido da clínica + PDF de evolução
         </span>
         <span className="pdf-label">
-          <FolderOpen size={13} /> Arquivos de saúde
+          <FolderOpen size={13} /> Cofre e envio de exames
         </span>
       </div>
       <p className="illustrative-disclaimer">
-        Visualização meramente ilustrativa da proposta de organização. Não exibe dados reais.
+        Visualização meramente ilustrativa com valores fictícios — não representa dados reais de pacientes.
       </p>
     </div>
   );
@@ -126,19 +126,29 @@ export function RoutinePreview() {
       <div className="routine-card">
         <div className="visual-top">
           <div>
-            <span className="mini-eyebrow">PRÉVIA ILUSTRATIVA · ROTINA PESSOAL</span>
-            <h4>Medicamentos e suplementos</h4>
+            <span className="mini-eyebrow">PRÉVIA ILUSTRATIVA · ROTINA E VISÃO FUTURA</span>
+            <h4>Lembretes da clínica e suplementos em estudo</h4>
           </div>
-          <StatusBadge kind="planejado" />
+          <StatusBadge kind="futuro" />
         </div>
         <ul className="routine-list">
+          <li>
+            <span className="routine-icon">
+              <Bell size={16} />
+            </span>
+            <div>
+              <strong>Lembrete gerido pela clínica PAXMED</strong>
+              <span>Disponível hoje na área vinculada à clínica · Manhã</span>
+            </div>
+            <span className="routine-time">08:00</span>
+          </li>
           <li>
             <span className="routine-icon">
               <Pill size={16} />
             </span>
             <div>
               <strong>Creatina monohidratada · 5 g</strong>
-              <span>Suplemento cadastrado por você · Após o almoço</span>
+              <span>Visão futura (em estudo) · Cadastro pelo próprio usuário</span>
             </div>
             <span className="routine-time">13:00</span>
           </li>
@@ -148,23 +158,13 @@ export function RoutinePreview() {
             </span>
             <div>
               <strong>Whey protein · 1 dose</strong>
-              <span>Suplemento cadastrado por você · Pós-treino</span>
+              <span>Visão futura (em estudo) · Lembrete criado por você</span>
             </div>
             <span className="routine-time">18:30</span>
           </li>
-          <li>
-            <span className="routine-icon">
-              <Bell size={16} />
-            </span>
-            <div>
-              <strong>Medicamento de uso contínuo</strong>
-              <span>Prescrição acompanhada · Manhã</span>
-            </div>
-            <span className="routine-time">08:00</span>
-          </li>
         </ul>
         <div className="reminder-box">
-          <p className="message-question">Simulação ilustrativa de lembrete: como foi o registro de hoje?</p>
+          <p className="message-question">Simulação ilustrativa (não salva dados reais):</p>
           <div className="reminder-buttons">
             {["Tomei", "Adiar", "Esqueci"].map((label) => (
               <Button
@@ -197,26 +197,26 @@ export function InjectablesPreview() {
           <span className="routine-icon">
             <Syringe size={18} />
           </span>
-          <StatusBadge kind="planejado" />
+          <StatusBadge kind="disponivel" />
         </div>
-        <h4>Protocolo injetável da clínica integrada</h4>
+        <h4>Protocolos e registros ligados à clínica PAXMED</h4>
         <p>
-          Quando sua clínica utiliza o PAXMED, a proposta é receber as etapas e aplicações do seu protocolo no PAX CARE para acompanhar datas e evolução com clareza.
+          Quando você é convidado pela clínica que utiliza o PAXMED, agenda, protocolos e registros acompanhados pela equipe ficam organizados na sua área pessoal.
         </p>
-        <span className="card-footnote">Exemplo ilustrativo · depende de integração futura com a clínica.</span>
+        <span className="card-footnote">Disponível hoje dentro da área vinculada à clínica PAXMED.</span>
       </article>
       <article className="injectable-card">
         <div className="injectable-head">
           <span className="routine-icon">
             <FileCheck2 size={18} />
           </span>
-          <StatusBadge kind="planejado" />
+          <StatusBadge kind="futuro" />
         </div>
-        <h4>Protocolo injetável cadastrado por você</h4>
+        <h4>Protocolos externos e de várias clínicas</h4>
         <p>
-          Faz aplicações em outra clínica ou com outro especialista? A proposta permite cadastrar suas próprias sessões e manter o histórico completo para levar a qualquer consulta.
+          Cadastrar protocolos injetáveis realizados em outras clínicas ou reunir múltiplas clínicas de forma autônoma está em estudo para a evolução B2C do PAX CARE.
         </p>
-        <span className="card-footnote">Exemplo ilustrativo · autonomia fora de uma única clínica.</span>
+        <span className="card-footnote">Visão futura · em estudo (ainda não disponível no produto atual).</span>
       </article>
     </div>
   );
