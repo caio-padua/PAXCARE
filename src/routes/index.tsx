@@ -292,7 +292,7 @@ export function Index() {
               <div className="portal-frame-line"><BrandArtwork compact /><span>PORTAL DO PACIENTE</span></div>
               <div className="portal-symbol"><img src={symbolComposite.url} alt="PAXCARE" width={1024} height={1110} /></div>
               <div className="portal-welcome"><span>BEM-VINDO AO SEU ESPAÇO</span><h3>A sua história continua aqui.</h3><p>Uma experiência pessoal, inteira e feita para acompanhar você.</p></div>
-              <Button asChild variant="champagne"><a href="#experiencia">Entrar na experiência <ArrowUpRight size={16} /></a></Button>
+              <Button asChild variant="champagne"><a href={PATIENT_AREA_URL}>Entrar na experiência <ArrowUpRight size={16} /></a></Button>
             </div>
           </div>
         </section>

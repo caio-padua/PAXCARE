@@ -73,7 +73,7 @@ describe("PAXCARE private concept presentation", () => {
     render(<Index />);
     expect(screen.queryByLabelText(/e-mail|senha|cpf/i)).not.toBeInTheDocument();
     const entry = screen.getByRole("link", { name: /Entrar na experiência/i });
-    expect(entry).toHaveAttribute("href", "#experiencia");
+    expect(entry).toHaveAttribute("href", "https://paxmed.com.br/area");
   });
 
   it("sends every patient-access call to action to the patient area and the PAXMED menu item to the PAXMED site in a new tab", () => {
