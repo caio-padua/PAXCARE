@@ -1,11 +1,13 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { Index } from "@/routes/index";
 import { ExamsPreview, MriPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
+import { ReportExplainer } from "@/components/report-explainer";
+import { validateReportText } from "@/lib/report-explainer";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -69,7 +71,7 @@ describe("PAXCARE private concept presentation", () => {
 
   it("uses portal navigation instead of simulating authentication", () => {
     render(<Index />);
-    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/e-mail|senha|cpf/i)).not.toBeInTheDocument();
     const entry = screen.getByRole("link", { name: /Entrar na experiência/i });
     expect(entry).toHaveAttribute("href", "#experiencia");
   });
@@ -78,5 +80,47 @@ describe("PAXCARE private concept presentation", () => {
     const { container } = render(<Index />);
     expect(container.querySelectorAll(".pax-medallion").length).toBeGreaterThanOrEqual(8);
     expect(container.querySelectorAll(".tf-flash").length).toBeGreaterThanOrEqual(8);
+  });
+});
+
+describe("Report explainer", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("rejects empty or too-short report text before sending", () => {
+    expect(validateReportText("   ").ok).toBe(false);
+    expect(validateReportText("Laudo curto").ok).toBe(false);
+    expect(validateReportText("Protrusão discal em L5-S1 sem compressão radicular.").ok).toBe(true);
+  });
+
+  it("renders explained terms and suggested doctor questions from the server response", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            explanation: {
+              summary: "O exame avalia a região lombar e descreve desgaste leve nos discos.",
+              terms: [
+                { term: "Protrusão discal", explanation: "Pequeno abaulamento do disco entre duas vértebras." },
+              ],
+              questions: ["Esse achado explica os sintomas que estou sentindo?"],
+            },
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      ),
+    );
+
+    render(<ReportExplainer />);
+    fireEvent.click(screen.getByRole("button", { name: /Exemplo: Ressonância de coluna/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Explicar termos do laudo/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/O exame avalia a região lombar/i)).toBeInTheDocument();
+    });
+    expect(screen.getByText("Protrusão discal")).toBeInTheDocument();
+    expect(screen.getByText(/Esse achado explica os sintomas/i)).toBeInTheDocument();
   });
 });

@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Brand, BrandArtwork, PaxcareMedallionLockup, SharePaxmedInviteButton, ShareSiteButton } from "@/components/pax-care";
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
+import { ReportExplainer } from "@/components/report-explainer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/")({
 const NAV_LINKS = [
   { label: "Visão", href: "#visao" },
   { label: "Experiência", href: "#experiencia" },
+  { label: "Laudo", href: "#laudo" },
   { label: "Rotina", href: "#rotina" },
   { label: "PAXMED", href: "#paxmed" },
   { label: "Planos", href: "#planos" },
@@ -167,6 +169,16 @@ export function Index() {
               <p>Aproxime laudos de ressonância de coluna de diferentes momentos e apresente a sequência ao seu médico com organização, contexto e tranquilidade.</p>
             </div>
             <div data-reveal><MriPreview /></div>
+          </div>
+        </section>
+
+        <section id="laudo" className="section explainer-section" aria-labelledby="explainer-title">
+          <div className="page-width">
+            <div className="editorial-heading" data-reveal>
+              <div><span className="eyebrow">ENTENDA O SEU LAUDO</span><h2 id="explainer-title">Palavras técnicas traduzidas.<br /><em>Perguntas prontas para a consulta.</em></h2></div>
+              <p>Cole o texto de um laudo ou resultado de exame para compreender cada termo em linguagem clara e levar perguntas objetivas para a conversa com seu médico.</p>
+            </div>
+            <div data-reveal><ReportExplainer /></div>
           </div>
         </section>
 
