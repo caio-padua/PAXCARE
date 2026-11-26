@@ -229,14 +229,14 @@ export function SpineMriFutureCard() {
         <span className="future-mri-icon">
           <Activity size={20} />
         </span>
-        <StatusBadge kind="desenvolvimento" />
+        <StatusBadge kind="estudo" />
       </div>
       <h3 id="mri-future-title">Comparação futura de laudos de ressonância de coluna</h3>
       <p>
         Estamos estudando formas de organizar laudos sequenciais de ressonância de coluna lado a lado para facilitar a leitura histórica durante a consulta com seu médico.
       </p>
       <div className="future-mri-notice">
-        <strong>Transparência importante (em desenvolvimento):</strong> esta visão futura não realiza diagnóstico automático nem oferece garantia de identificar melhora ou piora clínica. A interpretação de qualquer exame pertence exclusivamente ao profissional de saúde.
+        <strong>Transparência importante (visão futura · em estudo):</strong> esta visão futura não realiza diagnóstico automático nem oferece garantia de identificar melhora ou piora clínica. A interpretação de qualquer exame pertence exclusivamente ao profissional de saúde.
       </div>
     </div>
   );

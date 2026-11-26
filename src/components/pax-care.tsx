@@ -17,13 +17,8 @@ export function Brand({ footer = false }: { footer?: boolean }) {
   );
 }
 
-export function StatusBadge({ kind }: { kind: "disponivel" | "futuro" | "desenvolvimento" }) {
-  const label =
-    kind === "disponivel"
-      ? "Disponível via clínica PAXMED"
-      : kind === "desenvolvimento"
-        ? "Em desenvolvimento · Visão futura"
-        : "Visão futura · Em estudo";
+export function StatusBadge({ kind }: { kind: "disponivel" | "futuro" | "estudo" }) {
+  const label = kind === "disponivel" ? "Disponível via clínica PAXMED" : "Visão futura · Em estudo";
   return <span className={`status-badge status-${kind}`}>{label}</span>;
 }
 

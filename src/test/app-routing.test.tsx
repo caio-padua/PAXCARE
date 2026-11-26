@@ -20,10 +20,12 @@ describe("App routing", () => {
 });
 
 describe("PAX CARE commercial transparency rules", () => {
-  it("labels spine MRI report comparison as in development with no automated diagnosis or improvement guarantee", () => {
+  it("labels spine MRI report comparison as future vision under study, never as in development, with no automated diagnosis or improvement guarantee", () => {
     render(<SpineMriFutureCard />);
 
-    expect(screen.getByText(/em desenvolvimento · visão futura/i)).toBeInTheDocument();
+    const badge = screen.getByText(/visão futura · em estudo/i, { selector: ".status-badge" });
+    expect(badge.className).toContain("status-estudo");
+    expect(screen.queryByText(/em desenvolvimento/i)).not.toBeInTheDocument();
     expect(screen.getByText(/não realiza diagnóstico automático/i)).toBeInTheDocument();
     expect(screen.getByText(/garantia de identificar melhora ou piora/i)).toBeInTheDocument();
   });

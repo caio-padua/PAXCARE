@@ -101,7 +101,7 @@ h1>span { color: var(--champagne-ink); }
 .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 650; letter-spacing: 0.6px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; width: fit-content; }
 .status-disponivel { background: var(--positive-soft); color: var(--positive); border: 1px solid color-mix(in oklch, var(--positive), transparent 65%); }
 .status-futuro { background: var(--secondary); color: var(--champagne-ink); border: 1px solid color-mix(in oklch, var(--champagne), transparent 45%); }
-.status-desenvolvimento { background: var(--primary); color: var(--champagne-light); border: 1px solid color-mix(in oklch, var(--champagne), transparent 35%); }
+.status-estudo { background: var(--primary); color: var(--champagne-light); border: 1px solid color-mix(in oklch, var(--champagne), transparent 35%); }
 .share-control { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .share-feedback { font-size: 11px; color: var(--muted-foreground); line-height: 1.5; }
 .journey-section { background: var(--card); border-block: 1px solid var(--border); }
