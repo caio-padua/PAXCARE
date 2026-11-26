@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Copy, Share2, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import symbolMark from "@/assets/paxcare-symbol-isolated.png.asset.json";
 import wordmark from "@/assets/paxcare-wordmark-isolated.png.asset.json";
 import { PaxterSymbolGlass } from "@/components/pax-fx/PaxterSymbolGlass";
 import { PaxterRasterGlow } from "@/components/pax-fx/PaxterRasterGlow";
@@ -28,42 +29,15 @@ function wasCancelled(error: unknown) {
   return error instanceof DOMException && error.name === "AbortError";
 }
 
-type BrandSize = "default" | "compact" | "footer" | "ecosystem";
-
-const BRAND_SPECS: Record<BrandSize, { symbol: number; word: number; wordClass: string; showSubtitle: boolean }> = {
-  default: { symbol: 38, word: 150, wordClass: "paxcare-live-logo-word", showSubtitle: true },
-  compact: { symbol: 20, word: 86, wordClass: "paxcare-live-logo-word-compact", showSubtitle: false },
-  footer: { symbol: 42, word: 166, wordClass: "paxcare-live-logo-word-footer", showSubtitle: true },
-  ecosystem: { symbol: 34, word: 136, wordClass: "paxcare-live-logo-word-ecosystem", showSubtitle: false },
-};
-
-export function BrandArtwork({
-  compact = false,
-  size,
-  tone = "dark",
-  className = "",
-}: {
-  compact?: boolean;
-  size?: BrandSize;
-  tone?: "dark" | "light";
-  className?: string;
-}) {
-  const resolvedSize: BrandSize = size ?? (compact ? "compact" : "default");
-  const spec = BRAND_SPECS[resolvedSize];
+export function BrandArtwork({ compact = false, className = "" }: { compact?: boolean; className?: string }) {
   return (
-    <span className={`paxcare-live-logo paxcare-live-logo-${resolvedSize} ${className}`}>
-      <PaxterSymbolGlass size={spec.symbol} tone={tone} />
-      <span className="paxcare-live-logo-copy">
-        <PaxterRasterGlow
-          facePng={wordmark.url}
-          faceCleanPng={wordmark.url}
-          width={spec.word}
-          tone={tone}
-          cycleDelay={900}
-          className={spec.wordClass}
-          alt="PAXCARE"
-        />
-        {spec.showSubtitle && <span className="paxcare-live-logo-subtitle">SUA SAÚDE, COM VOCÊ</span>}
+    <span className={`brand-artwork ${compact ? "brand-artwork-compact" : ""} ${className}`}>
+      <span className="brand-mark">
+        <img src={symbolMark.url} alt="" width={520} height={502} />
+      </span>
+      <span className="brand-type">
+        <img className="brand-wordmark" src={wordmark.url} alt="PAXCARE" width={1445} height={280} />
+        {!compact && <span className="brand-caption">SUA SAÚDE, COM VOCÊ</span>}
       </span>
     </span>
   );
@@ -72,26 +46,22 @@ export function BrandArtwork({
 export function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <a href="#inicio" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="PAXCARE — voltar ao início">
-      <BrandArtwork size={footer ? "footer" : "default"} />
+      <span className={`paxcare-live-logo ${footer ? "paxcare-live-logo-footer" : "paxcare-live-logo-default"}`}>
+        <PaxterSymbolGlass size={footer ? 42 : 38} tone="dark" />
+        <span className="paxcare-live-logo-copy">
+          <PaxterRasterGlow
+            facePng={wordmark.url}
+            faceCleanPng={wordmark.url}
+            width={footer ? 166 : 150}
+            tone="dark"
+            cycleDelay={900}
+            className={footer ? "paxcare-live-logo-word-footer" : "paxcare-live-logo-word"}
+            alt="PAXCARE"
+          />
+          <span className="paxcare-live-logo-subtitle">SUA SAÚDE, COM VOCÊ</span>
+        </span>
+      </span>
     </a>
-  );
-}
-
-export function PaxcareMedallionLockup({ variant = "hero" }: { variant?: "hero" | "portal" }) {
-  const isHero = variant === "hero";
-  return (
-    <span className={`paxcare-medallion-lockup paxcare-medallion-lockup-${variant}`}>
-      <PaxterSymbolGlass size={isHero ? 188 : 88} tone="dark" className="paxcare-medallion-hero-glass" />
-      <PaxterRasterGlow
-        facePng={wordmark.url}
-        faceCleanPng={wordmark.url}
-        width={isHero ? 256 : 154}
-        tone="dark"
-        cycleDelay={900}
-        className={isHero ? "paxcare-medallion-word-hero" : "paxcare-medallion-word-portal"}
-        alt="PAXCARE"
-      />
-    </span>
   );
 }
 

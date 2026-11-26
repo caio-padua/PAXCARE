@@ -76,10 +76,15 @@ describe("PAXCARE private concept presentation", () => {
     expect(entry).toHaveAttribute("href", "#experiencia");
   });
 
-  it("renders PAXCARE brand lockups inside glass medallions with trace-flash light paths", () => {
+  it("applies the glass medallion with trace-flash only to the header and footer brand lockups, keeping the original floating hero symbol", () => {
     const { container } = render(<Index />);
-    expect(container.querySelectorAll(".pax-medallion").length).toBeGreaterThanOrEqual(8);
-    expect(container.querySelectorAll(".tf-flash").length).toBeGreaterThanOrEqual(8);
+    expect(container.querySelectorAll(".pax-medallion")).toHaveLength(2);
+    expect(container.querySelector(".site-header .pax-medallion")).not.toBeNull();
+    expect(container.querySelector(".site-footer .pax-medallion")).not.toBeNull();
+    expect(container.querySelectorAll(".site-header .tf-flash").length).toBeGreaterThan(0);
+    expect(container.querySelectorAll(".site-footer .tf-flash").length).toBeGreaterThan(0);
+    expect(container.querySelector(".hero-symbol .pax-medallion")).toBeNull();
+    expect(container.querySelector(".hero-symbol img")).not.toBeNull();
   });
 });
 
