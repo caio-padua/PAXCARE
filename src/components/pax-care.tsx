@@ -1,19 +1,158 @@
-import { ArrowUpRight, HeartPulse, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Copy, Info, LockKeyhole, Share2, Stethoscope, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import symbolMark from "@/assets/paxcare-symbol.png.asset.json";
 
 export function Brand({ footer = false }: { footer?: boolean }) {
-  return <a href="#inicio" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="PAX CARE — início"><span className="brand-mark"><img src={symbolMark.url} alt="" width={520} height={502} /></span><span>PAX<span className="brand-care">CARE</span><span className="brand-caption">SUA SAÚDE, COM VOCÊ.</span></span></a>;
+  return (
+    <a href="#inicio" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="PAX CARE — voltar ao início">
+      <span className="brand-mark">
+        <img src={symbolMark.url} alt="" width={520} height={502} />
+      </span>
+      <span>
+        PAX<span className="brand-care">CARE</span>
+        <span className="brand-caption">SUA SAÚDE, COM VOCÊ.</span>
+      </span>
+    </a>
+  );
 }
 
-export function AccessButton({ label = "Entrar na minha área", champagne = false }: { label?: string; champagne?: boolean }) {
-  return <Button asChild variant={champagne ? "champagne" : "care"}><a href="https://paxmed.com.br">{label}<ArrowUpRight size={17} /></a></Button>;
+export function StatusBadge({ kind }: { kind: "planejado" | "desenvolvimento" }) {
+  const label = kind === "desenvolvimento" ? "Em desenvolvimento · Visão futura" : "Recurso planejado";
+  return <span className={`status-badge status-${kind}`}>{label}</span>;
 }
 
-export function HealthPreview() {
-  return <div className="health-preview" aria-label="Exemplo do acompanhamento de saúde no PAX CARE">
-    <div className="preview-heading"><span className="preview-icon"><HeartPulse size={20} /></span><div><strong>Sua saúde está evoluindo.</strong><span>Cada cuidado faz a diferença.</span></div><span className="live-dot" /></div>
-    <div className="preview-chart"><div><span>Adesão ao tratamento</span><strong>94<small>%</small><span>↑ 12% este mês</span></strong></div><svg viewBox="0 0 160 60" role="img" aria-label="Gráfico ilustrativo de evolução positiva"><path className="chart-fill" d="M0 55L16 40L30 46L49 31L64 37L83 19L101 25L118 11L139 17L160 3V60H0Z"/><path className="chart-line" d="M0 55L16 40L30 46L49 31L64 37L83 19L101 25L118 11L139 17L160 3"/></svg></div>
-    <div className="preview-foot"><ShieldCheck size={14} /><span>Seu histórico seguro. Sempre com você.</span></div>
-  </div>;
+export function TransparentAccessButton({
+  label = "Entrar no aplicativo",
+  champagne = false,
+  onOpen,
+}: {
+  label?: string;
+  champagne?: boolean;
+  onOpen: () => void;
+}) {
+  return (
+    <Button type="button" variant={champagne ? "champagne" : "care"} onClick={onOpen}>
+      <LockKeyhole size={15} />
+      {label}
+    </Button>
+  );
+}
+
+export function ShareSiteButton({ label = "Compartilhar com familiares", variant = "outline" }: { label?: string; variant?: "outline" | "champagne" | "quiet" }) {
+  const [status, setStatus] = useState<string | null>(null);
+
+  async function handleShare() {
+    const url = window.location.href.split("#")[0] ?? window.location.href;
+    const text = "Conheça o PAX CARE, a proposta para reunir exames, rotina e história de saúde em um só lugar.";
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "PAX CARE | Sua saúde, com você", text, url });
+        setStatus("Compartilhamento aberto.");
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setStatus("Link desta página copiado para enviar à família.");
+    } catch {
+      setStatus("Copie o endereço da página na barra do navegador para compartilhar.");
+    }
+  }
+
+  return (
+    <div className="share-control">
+      <Button type="button" variant={variant} onClick={handleShare} className="share-trigger">
+        {status ? <Check size={15} /> : <Share2 size={15} />}
+        {label}
+      </Button>
+      {status && (
+        <span className="share-feedback" role="status" aria-live="polite">
+          {status}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function SharePaxmedInviteButton() {
+  const [copied, setCopied] = useState(false);
+
+  async function handleInvite() {
+    const url = window.location.href.split("#")[0] ?? window.location.href;
+    const message = `Olá, doutor(a)! Conheci o PAX CARE, que faz parte do ecossistema PAXMED para clínicas e médicos. Gostaria de apresentar essa proposta para acompanharmos melhor minha história de saúde: ${url}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Apresentar PAXMED ao meu profissional", text: message, url });
+      } else {
+        await navigator.clipboard.writeText(message);
+      }
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="share-control">
+      <Button type="button" variant="champagne" onClick={handleInvite}>
+        {copied ? <Check size={16} /> : <Stethoscope size={16} />}
+        {copied ? "Convite pronto para enviar" : "Apresentar o PAXMED ao meu profissional"}
+      </Button>
+      <span className="share-feedback" role="status" aria-live="polite">
+        {copied ? "Mensagem de apresentação copiada — você pode enviar por mensagem ou e-mail ao seu médico." : "Gera um convite simples para apresentar o PAXMED à sua clínica ou médico."}
+      </span>
+    </div>
+  );
+}
+
+export function AccessStatusModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div className="modal-backdrop" role="presentation" onClick={onClose}>
+      <div
+        className="access-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="access-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="modal-head">
+          <span className="modal-icon">
+            <Info size={18} />
+          </span>
+          <div>
+            <span className="mini-eyebrow">ACESSO EM ESTADO TRANSPARENTE</span>
+            <h3 id="access-modal-title">Endereço de autenticação em confirmação</h3>
+          </div>
+          <Button type="button" variant="ghost" size="icon" aria-label="Fechar aviso de acesso" onClick={onClose}>
+            <X size={18} />
+          </Button>
+        </div>
+        <p>
+          Esta é a <strong>página comercial de apresentação</strong> do PAX CARE, distinta do aplicativo real do paciente.
+        </p>
+        <p>
+          Por transparência, não simulamos login nem vinculamos um endereço não comprovado. Assim que o endereço oficial de autenticação do aplicativo PAX CARE for confirmado, este botão levará diretamente à área do paciente.
+        </p>
+        <div className="modal-note">
+          <Copy size={15} />
+          <span>Pendência ativa: informe o endereço oficial de login do aplicativo para conectarmos o acesso real.</span>
+        </div>
+        <div className="modal-actions">
+          <Button type="button" variant="care" onClick={onClose}>
+            Entendi, voltar à página
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
 }

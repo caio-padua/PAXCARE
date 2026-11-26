@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application structure
-- Keep this commercial site as a single scrolling index with anchor navigation, matching the explicitly requested six-section landing page.
-- Keep product previews illustrative and client-side; actual patient-area actions link to the external application rather than implementing health-data services here.
+- Keep this commercial site as a single scrolling index with anchor navigation and clear separation between the commercial presentation and the real patient application.
+- Keep product previews explicitly illustrative and client-side, labeling unconfirmed capabilities as planned or in development, and keep patient-access controls in a transparent pending-URL state without simulating login until an official auth URL is confirmed.
 - Define visual styles and semantic color tokens in src/styles.css; use the shared Button variants for interactive controls.
 - Use the official PAX CARE symbol bitmap assets unaltered (no regeneration, vectorization, recoloring or geometric edits) and keep the hero composite displayed with width:100%, height:auto, object-fit:contain; the symbol's pixels are approved byte-for-byte against the PAXMED original and must stay that way.

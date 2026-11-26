@@ -1,42 +1,416 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Bell, Check, CheckCheck, ChevronRight, Clock3, FileCheck2, FileText, HeartPulse, LockKeyhole, Menu, MessageCircle, ScanLine, ShieldCheck, Sparkles, Sun, X, Camera, Activity, Send, Upload, CircleCheck } from "lucide-react";
+import {
+  ArrowDown,
+  Building2,
+  CalendarClock,
+  Check,
+  ChevronRight,
+  FileSearch,
+  FileStack,
+  HeartHandshake,
+  Info,
+  Menu,
+  Stethoscope,
+  Users,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AccessButton, Brand, HealthPreview } from "@/components/pax-care";
+import {
+  AccessStatusModal,
+  Brand,
+  SharePaxmedInviteButton,
+  ShareSiteButton,
+  StatusBadge,
+  TransparentAccessButton,
+} from "@/components/pax-care";
+import {
+  ExamsPreview,
+  InjectablesPreview,
+  RoutinePreview,
+  SpineMriFutureCard,
+} from "@/components/pax-previews";
 import symbolComposite from "@/assets/paxcare-symbol-composite.png.asset.json";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: "PAX CARE | Exames, tratamentos e evolução em um só lugar" },
-    { name: "description", content: "Organize exames de qualquer laboratório, acompanhe seu tratamento e mantenha o controle dos seus dados com o PAX CARE, uma plataforma pessoal e independente de saúde." },
-    { property: "og:title", content: "PAX CARE | Sua saúde, com você" },
-    { property: "og:description", content: "Todos os seus exames, fórmulas e evolução clínica organizados em um só lugar. Conheça seu novo jeito de cuidar de você." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: "PAX CARE | Sua história de saúde, com você em qualquer consulta" },
+      {
+        name: "description",
+        content:
+          "Conheça a proposta comercial do PAX CARE: exames categorizados, relatórios para consultas, rotina de medicamentos, suplementos e ponte com o ecossistema PAXMED.",
+      },
+      { property: "og:title", content: "PAX CARE | Sua saúde, com você" },
+      {
+        property: "og:description",
+        content:
+          "Acompanhe sua história de saúde para além de uma clínica ou especialidade e conheça a ponte com o ecossistema PAXMED.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
+const NAV_LINKS = [
+  { label: "Jornada", href: "#jornada" },
+  { label: "Recursos", href: "#recursos" },
+  { label: "Protocolos", href: "#protocolos" },
+  { label: "PAXMED", href: "#paxmed" },
+  { label: "Acesso", href: "#acesso" },
+];
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [reminder, setReminder] = useState<string | null>(null);
-  return <div id="inicio">
-    <header className="site-header"><div className="page-width header-inner"><Brand /><nav className="desktop-nav" aria-label="Menu principal"><a href="#funcionalidades">Funcionalidades</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a></nav><div className="header-access"><AccessButton /></div><Button variant="ghost" size="icon" className="mobile-menu" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>{menuOpen && <nav className="mobile-nav" aria-label="Menu do celular">{[["Funcionalidades", "funcionalidades"], ["Como funciona", "como-funciona"], ["Planos", "planos"]].map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}<ChevronRight size={16}/></a>)}<AccessButton /></nav>}</header>
-    <main>
-      <section className="hero" aria-labelledby="hero-title"><div className="page-width hero-inner"><div className="hero-copy"><span className="eyebrow"><span className="small-line"/> SEU CUIDADO. SUA AUTONOMIA.</span><h1 id="hero-title">Todos os seus exames,<br className="desktop-break"/> fórmulas e evolução<br className="desktop-break"/> clínica organizados<br className="desktop-break"/> <span>em um só lugar.</span></h1><p>Uma história de saúde que é só sua. Centralize seus exames, acompanhe seus tratamentos e cuide de você — com qualquer médico, de qualquer laboratório.</p><div className="hero-actions"><AccessButton label="Começar meu cuidado"/><Button asChild variant="quiet"><a href="#funcionalidades">Conhecer o PAX CARE <ArrowDown size={16}/></a></Button></div><div className="hero-trust"><ShieldCheck size={17}/><span>Seus dados protegidos. Seu cuidado independente.</span></div></div><figure className="hero-symbol"><img src={symbolComposite.url} alt="Símbolo oficial PAX CARE em dourado sobre fundo escuro, com o nome PAXCARE abaixo" width={1024} height={1110} fetchPriority="high" /></figure></div><div className="hero-bottom"><span>MENOS PAPEL. MAIS CLAREZA. MAIS VOCÊ.</span><a href="#funcionalidades" aria-label="Ver funcionalidades"><ArrowDown size={18}/></a></div></section>
-      <div className="trust-band"><div className="page-width trust-items"><span><FileCheck2/> Exames de qualquer laboratório</span><span><HeartPulse/> Cuidado além da consulta</span><span><ShieldCheck/> Você no controle dos seus dados</span><span><MessageCircle/> Perto de você, todos os dias</span></div></div>
+  const [accessOpen, setAccessOpen] = useState(false);
 
-      <section id="funcionalidades" className="section exams-section"><div className="page-width"><div className="section-intro"><span className="eyebrow">UMA VISÃO COMPLETA DE VOCÊ</span><h2>Seu histórico faz sentido.<br/><span>Seu próximo passo fica mais claro.</span></h2><p>Da organização dos exames à rotina de cuidado, o PAX CARE conecta o que importa para a sua saúde.</p></div><div className="feature-layout"><div className="feature-copy"><span className="feature-icon"><ScanLine/></span><span className="eyebrow">01 / COMPARATIVO INTELIGENTE</span><h3>Não apenas guarde exames.<br/>Entenda sua evolução.</h3><p>Envie o PDF de qualquer laboratório ou especialidade. Nossa inteligência artificial organiza os resultados em um comparativo por data de coleta, com as faixas de referência lado a lado.</p><ul className="check-list"><li><Check/> Leitura automática de exames por IA</li><li><Check/> Resultados organizados por data e referência</li><li><Check/> PDF consolidado (DEEx) para qualquer consulta</li></ul><a className="text-link" href="https://paxmed.com.br">Seu histórico, em um só lugar <ArrowUpRight size={17}/></a></div><div className="exam-visual"><div className="visual-top"><div><span className="mini-eyebrow">MEUS EXAMES</span><h4>Uma nova perspectiva.</h4></div><span className="ai-badge"><Sparkles size={13}/> Organizado por IA</span></div><div className="exam-table-wrap"><table className="exam-table"><caption>Comparativo ilustrativo de exames</caption><thead><tr><th>Indicador</th><th>12 JAN</th><th>18 ABR</th><th>22 JUL</th></tr></thead><tbody><tr><td>Vitamina D <small>Referência: 30–60 ng/mL</small></td><td>24,8</td><td>36,2</td><td><span className="result-positive">42,5 <Check size={12}/></span></td></tr><tr><td>Glicemia <small>Referência: 70–99 mg/dL</small></td><td>98</td><td>92</td><td><span className="result-positive">88 <Check size={12}/></span></td></tr><tr><td>Vitamina B12 <small>Referência: 200–900 pg/mL</small></td><td>310</td><td>425</td><td><span className="result-positive">512 <Check size={12}/></span></td></tr></tbody></table></div><div className="exam-visual-foot"><span><FileText size={16}/> Seu histórico pronto para a consulta.</span><span className="pdf-label">PDF DEEx <ArrowDown size={13}/></span></div><div className="document-note"><span className="document-icon"><FileCheck2 size={21}/></span><div><strong>De vários arquivos, uma só história.</strong><span>O cuidado acompanha você, não o laboratório.</span></div><CircleCheck size={20}/></div></div></div></div></section>
+  return (
+    <div id="inicio">
+      <a href="#conteudo-principal" className="skip-link">
+        Pular para o conteúdo principal
+      </a>
 
-      <section id="como-funciona" className="section reminders-section"><div className="page-width feature-layout"><div className="reminder-visual"><div className="reminder-timeline"><span className="time-node"><Sun size={18}/></span><div><span className="mini-eyebrow">SEU PRÓXIMO CUIDADO</span><strong>Manhã <span>08:00</span></strong></div><span className="schedule-label"><Clock3 size={13}/> Na sua rotina</span></div><div className="message-card"><div className="message-top"><span className="message-avatar"><HeartPulse size={19}/></span><div><strong>PAX CARE</strong><span>Seu cuidado, sempre por perto.</span></div><span>08:00</span></div><p>Bom dia! ☀️<br/>Chegou a hora de cuidar de você.</p><div className="formula-example"><strong>Sua fórmula da manhã</strong><span>1 cápsula após o café da manhã,<br/>com um copo de água.</span></div><p className="message-question">Como foi seu cuidado hoje?</p><div className="reminder-buttons">{["Tomei", "Esqueci", "Adiar"].map((label) => <Button key={label} variant={reminder === label ? "care" : "outline"} onClick={() => setReminder(label)}>{label === "Tomei" ? <Check size={14}/> : label === "Adiar" ? <Clock3 size={14}/> : null}{label}</Button>)}</div><div className="reminder-feedback" aria-live="polite">{reminder ? `Exemplo: ${reminder === "Tomei" ? "cuidado confirmado" : reminder === "Adiar" ? "lembrete adiado" : "registro de esquecimento confirmado"}.` : "Exemplo de lembrete · prescrição ilustrativa"}</div></div><div className="messenger-labels"><span><MessageCircle size={16}/> WhatsApp</span><span><Send size={15}/> Telegram</span><span><CheckCheck size={16}/> Um clique. Mais constância.</span></div><HealthPreview /></div><div className="feature-copy"><span className="feature-icon"><Bell/></span><span className="eyebrow">02 / LEMBRETES & ADESÃO</span><h3>O cuidado certo.<br/>Na hora que faz sentido.</h3><p>Fórmulas, suplementos e medicamentos organizados em <strong>9 janelas diárias</strong>, respeitando seu protocolo — do jejum à ceia. Inclusive os prescritos por outros médicos.</p><p>Receba no WhatsApp e Telegram o modo exato de tomar cada fórmula. Confirme com um clique e transforme pequenos cuidados em constância.</p><ul className="check-list"><li><Check/> Jejum, manhã, almoço, tarde, noite e ceia</li><li><Check/> Confirmação rápida: Tomei, Esqueci ou Adiar</li><li><Check/> Relatórios de 7, 15 e 30 dias em PDF</li></ul></div></div></section>
+      <header className="site-header">
+        <div className="page-width header-inner">
+          <Brand />
+          <nav className="desktop-nav" aria-label="Menu principal">
+            {NAV_LINKS.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="header-access">
+            <TransparentAccessButton label="Entrar no app" onOpen={() => setAccessOpen(true)} />
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="mobile-menu"
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </Button>
+        </div>
+        {menuOpen && (
+          <nav className="mobile-nav" aria-label="Menu do celular">
+            {NAV_LINKS.map((item) => (
+              <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+                <ChevronRight size={16} />
+              </a>
+            ))}
+            <TransparentAccessButton
+              label="Entrar no aplicativo"
+              onOpen={() => {
+                setMenuOpen(false);
+                setAccessOpen(true);
+              }}
+            />
+          </nav>
+        )}
+      </header>
 
-      <section className="section wellbeing-section" id="seus-dados"><div className="page-width"><div className="section-intro"><span className="eyebrow">03 / SEU CORPO. SUA HISTÓRIA. SUAS ESCOLHAS.</span><h2>Cuidar é acompanhar.<br/><span>E ter liberdade para decidir.</span></h2></div><div className="wellbeing-grid"><article className="wellbeing-item"><div className="wellbeing-art pulse-art"><div className="art-label"><HeartPulse size={17}/><span>Meu Pulso</span><span>Últimos 7 dias</span></div><div className="pulse-reading"><strong>72 <small>bpm</small></strong><span>Frequência cardíaca</span></div><svg viewBox="0 0 300 65" aria-label="Evolução ilustrativa da frequência cardíaca" role="img"><path className="chart-line" d="M0 42L25 42L35 31L46 48L58 14L70 54L81 35L93 42L130 42L144 31L155 47L168 8L180 56L194 36L207 42L245 42L260 32L273 47L285 22L300 40"/></svg><div className="chart-days"><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span><span>DOM</span></div></div><span className="eyebrow">MEU PULSO</span><h3>Você, além dos números.</h3><p>Pressão, glicemia, frequência cardíaca, energia e libido. Registre seu dia, inclusive pelo Telegram, e acompanhe gráficos de 7, 15, 30 e 60 dias.</p></article><article className="wellbeing-item"><div className="wellbeing-art body-art"><div className="art-label"><Camera size={17}/><span>Diário visual</span></div><div className="body-outline"><svg viewBox="0 0 100 140" role="img" aria-label="Ilustração de registro corporal"><circle cx="50" cy="17" r="12"/><path d="M35 34Q50 40 65 34L79 72Q83 83 75 84L66 59L62 94L67 130Q66 137 59 134L50 101L41 134Q34 137 33 130L38 94L34 59L25 84Q17 83 21 72Z"/></svg></div><span className="angle-label angle-front">Frente <Check size={12}/></span><span className="angle-label angle-side">Perfil <Check size={12}/></span><span className="body-date">Sua evolução, no seu tempo.</span></div><span className="eyebrow">EVOLUÇÃO CORPORAL</span><h3>Resultados que você vê.</h3><p>Seu arquivo de fotos organizado por ângulo e data. Um diário visual para reconhecer sua evolução e valorizar cada conquista.</p></article><article className="wellbeing-item"><div className="wellbeing-art vault-art"><div className="art-label"><LockKeyhole size={17}/><span>Cofre PaxCare</span><span className="protected-label">Protegido</span></div><div className="vault-symbol"><ShieldCheck size={45} strokeWidth={1.2}/></div><div className="vault-row"><span>Meus exames e relatórios</span><LockKeyhole size={13}/></div><div className="vault-row"><span>Acesso compartilhado</span><span className="permission-label">Você decide</span></div></div><span className="eyebrow">COFRE & PRIVACIDADE</span><h3>Seus dados. Suas regras.</h3><p>Escolha quais exames e relatórios compartilhar com cada clínica. Revogue o acesso com um clique, quando quiser. O controle é sempre seu.</p></article></div></div></section>
+      <main id="conteudo-principal">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="page-width hero-inner">
+            <div className="hero-copy">
+              <span className="eyebrow">
+                <span className="small-line" /> PÁGINA COMERCIAL · ECOSSISTEMA PAXMED
+              </span>
+              <h1 id="hero-title">
+                Sua história de saúde não deveria ficar espalhada.
+                <br className="desktop-break" /> <span>Ela merece caminhar com você.</span>
+              </h1>
+              <p>
+                O PAX CARE foi pensado para acompanhar você para além de uma única clínica ou especialidade — ajudando a reunir exames, rotinas e registros para apresentar sua história com clareza a qualquer profissional.
+              </p>
+              <div className="hero-actions">
+                <Button asChild variant="care">
+                  <a href="#jornada">
+                    Descobrir o PAX CARE <ArrowDown size={16} />
+                  </a>
+                </Button>
+                <TransparentAccessButton label="Entrar no aplicativo" champagne onOpen={() => setAccessOpen(true)} />
+              </div>
+              <div className="hero-share-row">
+                <ShareSiteButton label="Compartilhar com familiares" variant="quiet" />
+              </div>
+              <div className="hero-notice">
+                <Info size={15} />
+                <span>
+                  Esta é a página comercial informativa do PAX CARE, distinta do aplicativo real. Os exemplos abaixo são ilustrativos de recursos planejados ou em desenvolvimento.
+                </span>
+              </div>
+            </div>
+            <figure className="hero-symbol">
+              <img
+                src={symbolComposite.url}
+                alt="Símbolo oficial PAX CARE em dourado sobre fundo escuro, com o nome PAXCARE abaixo"
+                width={1024}
+                height={1110}
+                fetchPriority="high"
+              />
+            </figure>
+          </div>
+        </section>
 
-      <section className="how-band"><div className="page-width"><div><span className="eyebrow">SIMPLES DESDE O PRIMEIRO DIA</span><h2>Mais cuidado.<br/>Menos complicação.</h2></div><ol className="steps"><li><span className="step-number">01</span><Upload/><h3>Reúna sua história</h3><p>Centralize exames e cadastre seus protocolos.</p></li><li><span className="step-number">02</span><Bell/><h3>Cuide no seu ritmo</h3><p>Receba lembretes e registre seu dia a dia.</p></li><li><span className="step-number">03</span><Activity/><h3>Acompanhe a evolução</h3><p>Veja seu progresso e leve os relatórios à consulta.</p></li></ol></div></section>
+        <section id="jornada" className="section journey-section" aria-labelledby="journey-title">
+          <div className="page-width">
+            <div className="section-intro">
+              <span className="eyebrow">A JORNADA REAL DE QUEM CUIDA DE SI</span>
+              <h2 id="journey-title">
+                Cuidar da saúde cansa quando <span>sua história está em pedaços.</span>
+              </h2>
+              <p>
+                Entre uma consulta e outra, o que mais pesa raramente é falta de vontade — é a dificuldade de juntar tudo o que você já viveu para tomar boas decisões hoje.
+              </p>
+            </div>
+            <div className="pain-grid">
+              <article className="pain-card">
+                <span className="feature-icon">
+                  <FileSearch />
+                </span>
+                <h3>Exames dispersos</h3>
+                <p>
+                  PDFs espalhados por portais de diferentes laboratórios, e-mails antigos e pastas no celular que nunca estão à mão na hora da consulta.
+                </p>
+              </article>
+              <article className="pain-card">
+                <span className="feature-icon">
+                  <CalendarClock />
+                </span>
+                <h3>Rotinas esquecidas</h3>
+                <p>
+                  Medicamentos, creatina, whey e horários que se misturam na rotina corrida — dificultando saber o que foi seguido com constância.
+                </p>
+              </article>
+              <article className="pain-card">
+                <span className="feature-icon">
+                  <Building2 />
+                </span>
+                <h3>Dados em várias clínicas</h3>
+                <p>
+                  Cada especialidade guarda apenas uma parte do seu histórico, obrigando você a recontar tudo de memória a cada novo profissional.
+                </p>
+              </article>
+            </div>
+            <div className="journey-bridge">
+              <HeartHandshake size={22} />
+              <p>
+                <strong>A proposta do PAX CARE:</strong> devolver continuidade à sua história de saúde, para que ela acompanhe você em qualquer consultório, com mais clareza para você e para quem cuida de você.
+              </p>
+            </div>
+          </div>
+        </section>
 
-      <section id="planos" className="section plans-section"><div className="page-width"><div className="section-intro"><span className="eyebrow">SEU CUIDADO NÃO TERMINA NA CONSULTA</span><h2>Um plano para cada momento.<br/><span>Independência em todos eles.</span></h2><p>Com sua clínica ou por conta própria, sua saúde continua com você.</p></div><div className="plans-grid"><article className="plan-card"><span className="eyebrow">DURANTE O ACOMPANHAMENTO</span><h3>Clínicas Parceiras</h3><div className="plan-price">Gratuito<span>durante o acompanhamento na clínica integrada</span></div><p>Seu protocolo conectado à equipe que cuida de você.</p><ul className="check-list"><li><Check/> Acesso ao protocolo ativo da clínica</li><li><Check/> Lembretes para o seu tratamento</li><li><Check/> Mais conexão com seu acompanhamento</li></ul><Button asChild variant="outline" className="plan-button"><a href="https://paxmed.com.br">Acessar meu acompanhamento <ArrowUpRight/></a></Button><span className="plan-note">Para pacientes de clínicas integradas ao ecossistema.</span></article><article className="plan-card personal-plan"><span className="plan-badge"><Sparkles size={12}/> SEU CUIDADO, SEM FRONTEIRAS</span><span className="eyebrow">USO PESSOAL CONTÍNUO</span><h3>Assinatura PAX CARE</h3><div className="plan-price">Sua saúde. Sua autonomia.<span>cuidado pessoal, o ano inteiro</span></div><p>Uma história que permanece sua, em qualquer fase da vida.</p><ul className="check-list"><li><Check/> Cofre vitalício de exames de qualquer médico</li><li><Check/> Cadastro ilimitado de fórmulas externas</li><li><Check/> Comparativos históricos por IA</li><li><Check/> Relatórios de adesão o ano inteiro</li></ul><AccessButton label="Conhecer a assinatura" champagne/><span className="plan-note">Independente de vínculos com médicos ou clínicas.</span></article></div></div></section>
-      <section className="closing-band"><div className="page-width"><div><span className="eyebrow">SUA HISTÓRIA MERECE CONTINUIDADE.</span><h2>O próximo cuidado começa com você.</h2></div><AccessButton label="Entrar no PAX CARE" champagne/></div></section>
-    </main>
-    <footer className="site-footer"><div className="page-width"><div className="footer-main"><div><Brand footer/><p>Tecnologia para cuidar.<br/>Liberdade para viver.</p></div><div className="footer-links"><a href="#funcionalidades">Funcionalidades</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#seus-dados">Privacidade e autonomia</a></div><div className="footer-access"><span>Sua saúde, sempre por perto.</span><a href="https://paxmed.com.br">Entrar na minha área <ArrowRight size={16}/></a></div></div><div className="footer-bottom"><span>© 2026 PAX CARE. Todos os direitos reservados.</span><span>Uma plataforma do ecossistema <strong>PADCON</strong></span><span><ShieldCheck size={14}/> Cuidado pessoal. Dados protegidos.</span></div></div></footer>
-  </div>;
+        <section id="recursos" className="section exams-section" aria-labelledby="resources-title">
+          <div className="page-width">
+            <div className="feature-layout">
+              <div className="feature-copy">
+                <StatusBadge kind="planejado" />
+                <h2 id="resources-title">
+                  Exames categorizados, relatórios e arquivos <span>prontos para qualquer consulta.</span>
+                </h2>
+                <p>
+                  A visão do PAX CARE é reunir seus exames em categorias claras e comparativos por data, facilitando conversar com qualquer médico ou especialista sobre a sua trajetória.
+                </p>
+                <ul className="check-list">
+                  <li>
+                    <Check />
+                    <span>
+                      <strong>Exames categorizados e comparativos (planejado):</strong> visualize resultados organizados por grupo e ao longo do tempo.
+                    </span>
+                  </li>
+                  <li>
+                    <Check />
+                    <span>
+                      <strong>Relatórios para consultas (planejado):</strong> leve um resumo claro da sua história para novos profissionais.
+                    </span>
+                  </li>
+                  <li>
+                    <Check />
+                    <span>
+                      <strong>Arquivos de saúde (planejado):</strong> mantenha laudos, receitas e documentos reunidos em um só lugar.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <ExamsPreview />
+            </div>
+            <SpineMriFutureCard />
+          </div>
+        </section>
+
+        <section id="protocolos" className="section reminders-section" aria-labelledby="protocols-title">
+          <div className="page-width">
+            <div className="feature-layout">
+              <RoutinePreview />
+              <div className="feature-copy">
+                <StatusBadge kind="planejado" />
+                <h2 id="protocols-title">
+                  Sua rotina de cuidado, <span>do suplemento diário aos protocolos injetáveis.</span>
+                </h2>
+                <p>
+                  Cuidar de si acontece nos detalhes de cada dia. O PAX CARE prevê um espaço único para registrar o que faz parte da sua rotina — mesmo quando prescrito fora de uma única clínica.
+                </p>
+                <ul className="check-list">
+                  <li>
+                    <Check />
+                    <span>
+                      <strong>Medicamentos e suplementos (planejado):</strong> cadastre itens do dia a dia, como creatina, whey protein e medicamentos contínuos.
+                    </span>
+                  </li>
+                  <li>
+                    <Check />
+                    <span>
+                      <strong>Lembretes de rotina (planejado):</strong> acompanhamento simples para lembrar horários e registrar sua constância.
+                    </span>
+                  </li>
+                  <li>
+                    <Check />
+                    <span>
+                      <strong>Protocolos injetáveis (planejado):</strong> reúna tanto protocolos acompanhados em clínica integrada quanto aplicações cadastradas por você em outras clínicas.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="injectables-block">
+              <div className="injectables-intro">
+                <span className="eyebrow">PROTOCOLOS INJETÁVEIS · VISÃO UNIFICADA</span>
+                <h3>Na clínica integrada ou em outras clínicas, o histórico continua sendo seu.</h3>
+              </div>
+              <InjectablesPreview />
+            </div>
+          </div>
+        </section>
+
+        <section id="paxmed" className="section paxmed-section" aria-labelledby="paxmed-title">
+          <div className="page-width paxmed-grid">
+            <div className="paxmed-copy">
+              <span className="eyebrow">A PONTE COM O ECOSSISTEMA PAXMED</span>
+              <h2 id="paxmed-title">
+                PAX CARE para você. <span>PAXMED para clínicas e médicos.</span>
+              </h2>
+              <p>
+                O <strong>PAXMED</strong> é a plataforma voltada para médicos e clínicas. O <strong>PAX CARE</strong> nasce dentro desse mesmo ecossistema para dar voz e continuidade ao lado de quem mais importa: você.
+              </p>
+              <p>
+                Mesmo que seu médico ainda não utilize o PAXMED, a proposta do PAX CARE é permitir que você organize e apresente sua história de saúde a qualquer profissional. E, se quiser, você pode apresentar o PAXMED à sua clínica ou ao seu médico de confiança.
+              </p>
+              <SharePaxmedInviteButton />
+            </div>
+            <div className="paxmed-cards">
+              <article className="ecosystem-card">
+                <span className="feature-icon">
+                  <FileStack />
+                </span>
+                <h3>PAX CARE · Para você</h3>
+                <p>
+                  Sua história pessoal de saúde para levar entre consultas, especialidades e momentos da vida — sem ficar preso a uma única clínica.
+                </p>
+              </article>
+              <article className="ecosystem-card ecosystem-card-dark">
+                <span className="feature-icon">
+                  <Stethoscope />
+                </span>
+                <h3>PAXMED · Para clínicas e médicos</h3>
+                <p>
+                  A plataforma profissional do ecossistema. A ponte entre clínica e paciente está planejada para dar mais continuidade ao acompanhamento quando confirmada.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="acesso" className="section access-section" aria-labelledby="access-title">
+          <div className="page-width">
+            <div className="section-intro">
+              <span className="eyebrow">TRANSPARÊNCIA ANTES DE TUDO</span>
+              <h2 id="access-title">
+                Como o acesso está sendo preparado — <span>sem promessas inventadas.</span>
+              </h2>
+              <p>
+                Preferimos ser claros em cada detalhe: valores, condições comerciais e o endereço oficial de entrada no aplicativo serão exibidos aqui assim que confirmados.
+              </p>
+            </div>
+
+            <div className="plans-grid">
+              <article className="plan-card">
+                <span className="eyebrow">CONDIÇÕES EM DEFINIÇÃO</span>
+                <h3>Acompanhamento com clínica PAXMED</h3>
+                <p>
+                  Para pacientes acompanhados por profissionais que utilizam o PAXMED, conforme recursos e condições comerciais a serem confirmados.
+                </p>
+                <div className="plan-action">
+                  <TransparentAccessButton label="Ver situação do acesso" onOpen={() => setAccessOpen(true)} />
+                </div>
+              </article>
+              <article className="plan-card personal-plan">
+                <span className="eyebrow">PLANOS EM DEFINIÇÃO</span>
+                <h3>Uso pessoal independente</h3>
+                <p>
+                  Para quem deseja manter sua história de saúde organizada por conta própria, com qualquer médico ou laboratório. Valores ainda não divulgados.
+                </p>
+                <div className="plan-action">
+                  <TransparentAccessButton label="Entrar no aplicativo" champagne onOpen={() => setAccessOpen(true)} />
+                </div>
+              </article>
+            </div>
+
+            <div className="family-band">
+              <div className="family-copy">
+                <span className="eyebrow">
+                  <Users size={13} /> COMPARTILHE COM QUEM VOCÊ CUIDA
+                </span>
+                <h3>Conhece um familiar que também guarda exames em vários lugares?</h3>
+                <p>
+                  Envie esta página para pais, filhos ou pessoas próximas para conhecerem a proposta do PAX CARE e acompanharem as novidades.
+                </p>
+              </div>
+              <ShareSiteButton label="Compartilhar o site com familiares" variant="champagne" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="page-width">
+          <div className="footer-main">
+            <div>
+              <Brand footer />
+              <p>
+                Página comercial informativa do PAX CARE, distinta do aplicativo real do paciente.
+              </p>
+            </div>
+            <div className="footer-links">
+              {NAV_LINKS.map((item) => (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            <div className="footer-access">
+              <span>Acesso ao aplicativo</span>
+              <button type="button" className="footer-access-btn" onClick={() => setAccessOpen(true)}>
+                Endereço em confirmação — ver detalhes
+              </button>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>© 2026 PAX CARE. Ecossistema PAXMED / PADCON.</span>
+            <span>Conteúdo comercial ilustrativo · recursos marcados conforme status real.</span>
+          </div>
+        </div>
+      </footer>
+
+      <AccessStatusModal open={accessOpen} onClose={() => setAccessOpen(false)} />
+    </div>
+  );
 }

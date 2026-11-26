@@ -1,8 +1,11 @@
 # PAX CARE
-- [x] Criar a página comercial com as seis seções solicitadas.
-- [x] Verificar navegação, acesso externo e apresentação em celular e computador.
-- [x] Apresentar o plano pessoal sem preço até confirmação do valor.
-- [x] Aplicar o símbolo oficial do pacote de marca no topo, no destaque e no ícone do navegador.
-- [ ] Definir o destino da foto da mulher com o celular (aguardando resposta).
-- [ ] Definir o valor da assinatura PAX CARE (aguardando resposta).
-- [ ] Publicar o site somente após aprovação final do símbolo.
+- [x] Evoluir a página comercial B2C com jornada humana, ponte PAXMED, convite ao profissional e compartilhamento com familiares.
+- [x] Apresentar recursos previstos (exames, relatórios, arquivos, medicamentos/suplementos, lembretes, protocolos injetáveis) como planejados e prévias ilustrativas.
+- [x] Sinalizar comparação de laudos de ressonância de coluna como em desenvolvimento, sem diagnóstico automático nem garantia de melhora/piora.
+- [x] Manter acesso do paciente em estado transparente até confirmação do endereço oficial de autenticação.
+- [ ] Confirmar com o Replit as capacidades reais já disponíveis no produto para atualizar os rótulos de status.
+- [ ] Confirmar o endereço oficial de autenticação do aplicativo PAX CARE.
+- [ ] Definir o destino da foto da mulher com o celular (em aberto).
+- [ ] Definir se haverá arquivo transparente verificado do símbolo oficial.
+- [ ] Definir condições e valores comerciais do PAX CARE (sem inventar preço ou gratuidade).
+- [ ] Publicar o site somente após aprovação final.
