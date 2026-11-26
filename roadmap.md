@@ -1,11 +1,10 @@
-# PAX CARE
-- [x] Evoluir a página comercial B2C com jornada humana, ponte PAXMED, convite ao profissional e compartilhamento com familiares.
-- [x] Alinhar a página ao retorno real do Replit: diferenciar o que já existe via clínica PAXMED (mediante convite) do que é visão futura / em estudo.
-- [x] Aplicar paleta do PAXMED (#16284a, #b8924d, #f1dca6, #c2a05a, #f8f6f1) e EB Garamond nos títulos, preservando o símbolo oficial PAX CARE.
-- [x] Sinalizar comparação de laudos de ressonância de coluna como visão futura · em estudo (sem afirmar desenvolvimento iniciado), sem diagnóstico automático nem garantia de melhora/piora.
-- [x] Manter acesso do paciente em estado pendente de confirmação (rota apontada com falha de conexão segura no teste do Replit) e explicitar convite por clínica.
-- [ ] Confirmar conexão segura e disponibilidade real da rota de acesso do paciente (https://paxmed.com.br/area) antes de ativar link direto.
-- [ ] Definir o destino da foto da mulher com o celular (em aberto).
-- [ ] Definir se haverá arquivo transparente verificado do símbolo oficial.
-- [ ] Definir condições e valores comerciais do PAX CARE (sem inventar preço ou gratuidade).
-- [ ] Publicar o site somente após aprovação final.
+# PAXCARE
+- [x] Transformar a página em apresentação privada de conceito, com narrativa aspiracional integrada e sem etiquetas repetidas de disponibilidade.
+- [x] Redesenhar a direção visual em azul-marinho profundo, ouro champagne acetinado e creme, com ritmo editorial, movimento elegante e responsividade.
+- [x] Apresentar exames comparativos e PDF, arquivos, ressonâncias para o médico, medicamentos e suplementos, protocolos de diferentes origens, registros, compartilhamento, PAXMED, planos e portal visual.
+- [x] Remover somente o fundo preto dos bitmaps aprovados, preservando os pixels RGB, as dimensões e as proporções; verificar o recorte sobre fundos claro e escuro.
+- [x] Manter o portal visual sem autenticação simulada e sem publicar.
+- [ ] Integrar as próximas sugestões visuais do Replit quando forem enviadas.
+- [ ] Definir o posicionamento da foto da mulher com celular; arquivo preservado e não reposicionado nesta revisão.
+- [ ] Ativar um portal real somente quando houver endereço oficial e conexão segura testada.
+- [ ] Publicar somente após aprovação explícita do Dr. Caio.

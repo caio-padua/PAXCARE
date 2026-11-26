@@ -1,61 +1,65 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
-import { AccessStatusModal } from "@/components/pax-care";
-import { ExamsPreview, RoutinePreview, SpineMriFutureCard } from "@/components/pax-previews";
+import { Index } from "@/routes/index";
+import { ExamsPreview, MriPreview, RoutinePreview } from "@/components/pax-previews";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
     const matches = router.matchRoutes("/");
-
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
 
-describe("PAX CARE commercial transparency rules", () => {
-  it("labels spine MRI report comparison as future vision under study, never as in development, with no automated diagnosis or improvement guarantee", () => {
-    render(<SpineMriFutureCard />);
-
-    const badge = screen.getByText(/visão futura · em estudo/i, { selector: ".status-badge" });
-    expect(badge.className).toContain("status-estudo");
-    expect(screen.queryByText(/em desenvolvimento/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/não realiza diagnóstico automático/i)).toBeInTheDocument();
-    expect(screen.getByText(/garantia de identificar melhora ou piora/i)).toBeInTheDocument();
+describe("PAXCARE private concept presentation", () => {
+  it("presents the aspirational narrative without repeated development, study or pending-access labels", () => {
+    render(<Index />);
+    expect(screen.queryByText(/visão futura|em estudo|em desenvolvimento|acesso pendente/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByText(/R\$\s*\d/)).not.toBeInTheDocument();
   });
 
-  it("marks clinic exams preview as available via PAXMED clinic and illustrative and switches categories", () => {
+  it("switches exam categories and opens the consultation PDF presentation", () => {
     render(<ExamsPreview />);
-
-    expect(screen.getByText(/disponível via clínica paxmed/i)).toBeInTheDocument();
-    expect(screen.getByText(/valores fictícios — não representa dados reais/i)).toBeInTheDocument();
-
     fireEvent.click(screen.getByRole("tab", { name: "Metabólico" }));
+    expect(screen.getByText("Glicemia em jejum")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /PDF de evolução/i }));
+    expect(screen.getByRole("heading", { name: /pronta para entrar na conversa/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Voltar ao histórico/i }));
     expect(screen.getByText("Glicemia em jejum")).toBeInTheDocument();
   });
 
-  it("distinguishes clinic-managed reminders from future user-created creatine and whey entries", () => {
+  it("includes creatine and whey and marks routine interactions locally", () => {
     render(<RoutinePreview />);
-
-    expect(screen.getByText(/lembrete gerido pela clínica paxmed/i)).toBeInTheDocument();
-    expect(screen.getByText(/Creatina/i)).toBeInTheDocument();
-    expect(screen.getByText(/Whey protein/i)).toBeInTheDocument();
-    expect(screen.getByText(/visão futura · em estudo/i)).toBeInTheDocument();
-    expect(screen.getByText(/nenhuma ação aqui salva dados/i)).toBeInTheDocument();
+    expect(screen.getByText(/Creatina · 5 g/i)).toBeInTheDocument();
+    expect(screen.getByText(/Whey protein · 1 dose/i)).toBeInTheDocument();
+    const creatine = screen.getByRole("button", { name: /Creatina · 5 g/i });
+    fireEvent.click(creatine);
+    expect(creatine).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/1 de 3 lembretes/i)).toBeInTheDocument();
   });
 
-  it("keeps patient access pending secure confirmation and states clinic-invite requirement without simulating login", () => {
-    render(<AccessStatusModal open={true} onClose={() => {}} />);
+  it("compares MRI reports and prepares their presentation for the doctor without automated diagnosis claims", () => {
+    render(<MriPreview />);
+    expect(screen.getByText("Laudo · Fevereiro")).toBeInTheDocument();
+    expect(screen.getByText("Laudo · Agosto")).toBeInTheDocument();
+    expect(screen.queryByText(/diagnóstico automático|melhora ou piora/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Preparar para a consulta/i }));
+    const presentation = screen.getByText(/APRESENTAÇÃO PARA O MÉDICO/i).parentElement;
+    expect(presentation).not.toBeNull();
+    expect(within(presentation as HTMLElement).getByText(/Dois momentos/i)).toBeInTheDocument();
+  });
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByText(/acesso pendente de confirmação/i)).toBeInTheDocument();
-    expect(screen.getByText(/convite pela clínica/i)).toBeInTheDocument();
+  it("uses portal navigation instead of simulating authentication", () => {
+    render(<Index />);
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    const entry = screen.getByRole("link", { name: /Entrar na experiência/i });
+    expect(entry).toHaveAttribute("href", "#experiencia");
   });
 });
