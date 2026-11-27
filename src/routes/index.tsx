@@ -22,7 +22,7 @@ import { ReportExplainer } from "@/components/report-explainer";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
-import rotinaPhoto from "@/assets/rotina-brasileiro.png.asset.json";
+import rotinaPhoto from "@/assets/rotina-brasileiro-celular.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -240,7 +240,7 @@ export function Index() {
                 <h2 id="routine-title">O cuidado cabe na vida real. <em>E não o contrário.</em></h2>
                 <p>Crie uma rotina que respeita o seu ritmo. Reúna medicamentos, creatina, whey e os pequenos lembretes que ajudam a transformar intenção em constância.</p>
                 <figure className="routine-photo-frame">
-                  <img src={rotinaPhoto.url} alt="Paciente brasileiro entre 45 e 50 anos em casa pela manhã acompanhando sua rotina de cuidados pelo celular" width={1024} height={1536} loading="lazy" />
+                  <img src={rotinaPhoto.url} alt="Paciente brasileiro entre 45 e 50 anos em casa pela manhã segurando e acompanhando sua rotina de cuidados pelo celular" width={1536} height={1024} loading="lazy" />
                   <figcaption>No seu ritmo, todos os dias — sem depender de memória ou papéis soltos.</figcaption>
                 </figure>
                 <blockquote>“A constância fica mais possível quando o cuidado encontra um lugar natural no seu dia.”</blockquote>
