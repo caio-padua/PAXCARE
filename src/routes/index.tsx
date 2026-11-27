@@ -22,7 +22,7 @@ import { ReportExplainer } from "@/components/report-explainer";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
-import rotinaPhoto from "@/assets/rotina-brasileiro-celular.png.asset.json";
+import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
