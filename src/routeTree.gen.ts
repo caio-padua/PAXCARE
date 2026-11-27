@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MedicosRouteImport } from './routes/medicos'
 import { Route as ApiExplainReportRouteImport } from './routes/api/explain-report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicosRoute = MedicosRouteImport.update({
+  id: '/medicos',
+  path: '/medicos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiExplainReportRoute = ApiExplainReportRouteImport.update({
@@ -25,27 +31,31 @@ const ApiExplainReportRoute = ApiExplainReportRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/medicos': typeof MedicosRoute
   '/api/explain-report': typeof ApiExplainReportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/medicos': typeof MedicosRoute
   '/api/explain-report': typeof ApiExplainReportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/medicos': typeof MedicosRoute
   '/api/explain-report': typeof ApiExplainReportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/explain-report'
+  fullPaths: '/' | '/medicos' | '/api/explain-report'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/explain-report'
-  id: '__root__' | '/' | '/api/explain-report'
+  to: '/' | '/medicos' | '/api/explain-report'
+  id: '__root__' | '/' | '/medicos' | '/api/explain-report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MedicosRoute: typeof MedicosRoute
   ApiExplainReportRoute: typeof ApiExplainReportRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medicos': {
+      id: '/medicos'
+      path: '/medicos'
+      fullPath: '/medicos'
+      preLoaderRoute: typeof MedicosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/explain-report': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MedicosRoute: MedicosRoute,
   ApiExplainReportRoute: ApiExplainReportRoute,
 }
 export const routeTree = rootRouteImport
