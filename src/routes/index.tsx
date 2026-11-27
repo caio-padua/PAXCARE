@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
@@ -38,13 +38,14 @@ export const Route = createFileRoute("/")({
 const PATIENT_AREA_URL = "https://paxmed.com.br/area";
 const PAXMED_SITE_URL = "https://paxmed.com.br";
 
-type NavLink = { label: string; href: string; externalHref?: string };
+type NavLink = { label: string; href: string; externalHref?: string; internalTo?: "/medicos" };
 
 const NAV_LINKS: NavLink[] = [
   { label: "Visão", href: "#visao" },
   { label: "Experiência", href: "#experiencia" },
   { label: "Laudo", href: "#laudo" },
   { label: "Rotina", href: "#rotina" },
+  { label: "Área do Médico", href: "/medicos", internalTo: "/medicos" },
   { label: "PAXMED", href: "#paxmed", externalHref: PAXMED_SITE_URL },
   { label: "Planos", href: "#planos" },
 ];
@@ -82,7 +83,9 @@ export function Index() {
           <Brand />
           <nav className="desktop-nav" aria-label="Menu principal">
             {NAV_LINKS.map((item) =>
-              item.externalHref ? (
+              item.internalTo ? (
+                <Link key={item.href} to={item.internalTo}>{item.label}</Link>
+              ) : item.externalHref ? (
                 <a key={item.href} href={item.externalHref} target="_blank" rel="noopener noreferrer">{item.label}</a>
               ) : (
                 <a key={item.href} href={item.href}>{item.label}</a>
@@ -99,7 +102,9 @@ export function Index() {
         {menuOpen && (
           <nav className="mobile-nav" aria-label="Menu do celular">
             {NAV_LINKS.map((item) =>
-              item.externalHref ? (
+              item.internalTo ? (
+                <Link key={item.href} to={item.internalTo} onClick={() => setMenuOpen(false)}>{item.label}<ChevronRight size={16} /></Link>
+              ) : item.externalHref ? (
                 <a key={item.href} href={item.externalHref} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>{item.label}<ChevronRight size={16} /></a>
               ) : (
                 <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}<ChevronRight size={16} /></a>
@@ -154,11 +159,18 @@ export function Index() {
               <p>A saúde não acontece em capítulos separados. Ela atravessa consultas, escolhas, fases e encontros. Quando cada pedaço fica em um lugar, você precisa recomeçar a mesma história muitas vezes.</p>
             </div>
             <div className="fragment-grid" data-reveal>
-              <article><span className="fragment-number">01</span><FileText size={22} /><h3>Exames que se dispersam</h3><p>Um PDF no e-mail. Outro no portal do laboratório. Aquele laudo importante em alguma pasta do celular.</p></article>
-              <article><span className="fragment-number">02</span><CalendarDays size={22} /><h3>Rotinas que se perdem</h3><p>Medicamentos, creatina, whey e horários disputando espaço com tudo o que a vida já pede de você.</p></article>
-              <article><span className="fragment-number">03</span><Stethoscope size={22} /><h3>Histórias que se repetem</h3><p>A cada novo profissional, a sensação de precisar lembrar tudo outra vez — sem ter o contexto inteiro à mão.</p></article>
+              <article><span className="fragment-number">01</span><FileText size={22} /><h3>Adeus pacotes, envelopes e sacolinhas</h3><p>Chega de carregar exames misturados, datas desorganizadas, resultados perdidos ou procurar laudos em pastas espalhadas pelo celular.</p></article>
+              <article><span className="fragment-number">02</span><CalendarDays size={22} /><h3>Sem logins e senhas de vários laboratórios</h3><p>Você não precisa mais lembrar acessos diferentes em cada empresa de exames — nem perder de vista medicamentos, creatina e whey no dia a dia.</p></article>
+              <article><span className="fragment-number">03</span><Stethoscope size={22} /><h3>O médico de outra clínica vê tudo junto</h3><p>Sem precisar entrar em portais de diferentes laboratórios para juntar exames e fechar o diagnóstico: você entrega o contexto inteiro em segundos.</p></article>
             </div>
             <div className="continuity-statement" data-reveal><HeartHandshake size={30} /><p>O PAXCARE aproxima esses fragmentos para que a sua história possa, enfim, <strong>caminhar junto com você.</strong></p></div>
+            <div className="vision-doctor-callout" data-reveal>
+              <div>
+                <span className="eyebrow">ACESSO EM DOIS SENTIDOS · PACIENTE E MÉDICO</span>
+                <p>Recebeu um convite de paciente ou faz parte do Círculo de Médicos Renomados? Acesse os exames liberados de diferentes laboratórios em uma única tela.</p>
+              </div>
+              <Button asChild variant="outline"><Link to="/medicos">Entrar na Área do Médico <ArrowRight size={15} /></Link></Button>
+            </div>
           </div>
         </section>
 
@@ -241,7 +253,12 @@ export function Index() {
               <h2 id="paxmed-title">PAXCARE para a sua vida.<br /><em>PAXMED para a prática médica.</em></h2>
               <p>Enquanto o PAXCARE acolhe a sua história pessoal, o PAXMED foi pensado para clínicas e médicos organizarem a experiência de cuidado.</p>
               <p>Apresente essa visão ao seu profissional e abra uma nova conversa sobre continuidade, contexto e uma relação mais próxima com a sua saúde.</p>
-              <SharePaxmedInviteButton />
+              <div className="paxmed-actions-stack">
+                <SharePaxmedInviteButton />
+                <Button asChild variant="quiet">
+                  <Link to="/medicos"><Stethoscope size={16} /> Abrir Área do Médico e Círculo Renomado <ArrowRight size={15} /></Link>
+                </Button>
+              </div>
             </div>
             <div className="ecosystem-visual" data-reveal>
               <article className="ecosystem-card care-ecosystem"><span>PARA VOCÊ</span><BrandArtwork compact className="ecosystem-brand" /><p>A sua história pessoal, viva e inteira.</p><Heart size={22} /></article>
@@ -301,7 +318,15 @@ export function Index() {
       <footer className="site-footer">
         <div className="page-width footer-main">
           <div><Brand footer /><p>Sua saúde, com você.</p></div>
-          <nav className="footer-links" aria-label="Links do rodapé">{NAV_LINKS.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
+          <nav className="footer-links" aria-label="Links do rodapé">
+            {NAV_LINKS.map((item) =>
+              item.internalTo ? (
+                <Link key={item.href} to={item.internalTo}>{item.label}</Link>
+              ) : (
+                <a key={item.href} href={item.href}>{item.label}</a>
+              ),
+            )}
+          </nav>
           <div className="footer-cta"><span>Compartilhe essa visão</span><ShareSiteButton label="Enviar para um familiar" variant="quiet" /></div>
         </div>
         <div className="page-width footer-bottom"><span>© 2026 PAXCARE · Ecossistema PADCON.</span><span className="footer-ecosystem"><BrandArtwork compact /><span>× PAXMED</span></span></div>

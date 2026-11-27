@@ -1,13 +1,24 @@
 import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { RouterProvider, createMemoryHistory, createRouter, rootRouteId } from "@tanstack/react-router";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { Index } from "@/routes/index";
 import { ExamsPreview, MriPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
+import { DoctorAdhesionPreview, validateDoctorAdhesion } from "@/components/doctor-area";
 import { ReportExplainer } from "@/components/report-explainer";
 import { validateReportText } from "@/lib/report-explainer";
+
+async function renderRoute(initialPath: "/" | "/medicos" = "/") {
+  const router = createRouter({
+    routeTree,
+    history: createMemoryHistory({ initialEntries: [initialPath] }),
+    context: { queryClient: new QueryClient() },
+  });
+  await router.load();
+  return render(<RouterProvider router={router} />);
+}
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -17,11 +28,17 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/");
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the dedicated doctor area route /medicos", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/medicos");
+    expect(matches.at(-1)?.routeId).toBe("/medicos");
+  });
 });
 
 describe("PAXCARE private concept presentation", () => {
-  it("presents the aspirational narrative without repeated development, study or pending-access labels", () => {
-    render(<Index />);
+  it("presents the aspirational narrative without repeated development, study or pending-access labels", async () => {
+    await renderRoute("/");
     expect(screen.queryByText(/visão futura|em estudo|em desenvolvimento|acesso pendente/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.queryByText(/R\$\s*\d/)).not.toBeInTheDocument();
@@ -69,15 +86,15 @@ describe("PAXCARE private concept presentation", () => {
     expect(screen.getByRole("button", { name: "Exames" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("uses portal navigation instead of simulating authentication", () => {
-    render(<Index />);
+  it("uses portal navigation instead of simulating authentication", async () => {
+    await renderRoute("/");
     expect(screen.queryByLabelText(/e-mail|senha|cpf/i)).not.toBeInTheDocument();
     const entry = screen.getByRole("link", { name: /Entrar na experiência/i });
     expect(entry).toHaveAttribute("href", "https://paxmed.com.br/area");
   });
 
-  it("sends every patient-access call to action to the patient area and the PAXMED menu item to the PAXMED site in a new tab", () => {
-    const { container } = render(<Index />);
+  it("sends every patient-access call to action to the patient area and the PAXMED menu item to the PAXMED site in a new tab", async () => {
+    const { container } = await renderRoute("/");
     const area = "https://paxmed.com.br/area";
     const site = "https://paxmed.com.br";
 
@@ -103,8 +120,8 @@ describe("PAXCARE private concept presentation", () => {
     expect(footerNav.getByRole("link", { name: "PAXMED" })).toHaveAttribute("href", "#paxmed");
   });
 
-  it("applies the glass medallion with trace-flash only to the header and footer brand lockups, keeping the original floating hero symbol", () => {
-    const { container } = render(<Index />);
+  it("applies the glass medallion with trace-flash only to the header and footer brand lockups, keeping the original floating hero symbol", async () => {
+    const { container } = await renderRoute("/");
     expect(container.querySelectorAll(".pax-medallion")).toHaveLength(2);
     expect(container.querySelector(".site-header .pax-medallion")).not.toBeNull();
     expect(container.querySelector(".site-footer .pax-medallion")).not.toBeNull();
@@ -112,6 +129,37 @@ describe("PAXCARE private concept presentation", () => {
     expect(container.querySelectorAll(".site-footer .tf-flash").length).toBeGreaterThan(0);
     expect(container.querySelector(".hero-symbol .pax-medallion")).toBeNull();
     expect(container.querySelector(".hero-symbol img")).not.toBeNull();
+    expect(Index).toBeDefined();
+  });
+
+  it("links to the dedicated Doctor Area from the main page without losing patient CTAs", async () => {
+    await renderRoute("/");
+    const doctorLinks = screen.getAllByRole("link", { name: /Área do Médico/i });
+    expect(doctorLinks.length).toBeGreaterThanOrEqual(2);
+    expect(doctorLinks[0]).toHaveAttribute("href", "/medicos");
+  });
+});
+
+describe("Doctor area preview", () => {
+  it("validates Name, CRM, and CPF before confirming adhesion", () => {
+    expect(validateDoctorAdhesion({ name: "Ana", crm: "141444-SP", cpf: "32165498709" }).ok).toBe(false);
+    expect(validateDoctorAdhesion({ name: "Dra. Ana Paula", crm: "abc", cpf: "32165498709" }).ok).toBe(false);
+    expect(validateDoctorAdhesion({ name: "Dra. Ana Paula", crm: "141444-SP", cpf: "111.111.111-11" }).ok).toBe(false);
+    expect(validateDoctorAdhesion({ name: "Dra. Ana Paula", crm: "141444-SP", cpf: "321.654.987-09" }).ok).toBe(true);
+  });
+
+  it("confirms doctor adhesion and reflects patient permission toggles live", () => {
+    render(<DoctorAdhesionPreview />);
+    fireEvent.click(screen.getByRole("button", { name: /Preencher exemplo/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Aceitar convite e ver exames/i }));
+    expect(screen.getByText(/Bem-vindo\(a\), Dr\. Henrique Almeida/i)).toBeInTheDocument();
+    expect(screen.getByText(/Vitamina D \(25-OH\)/i)).toBeInTheDocument();
+
+    const examsSwitch = screen.getByRole("switch", { name: /Exames de múltiplos laboratórios/i });
+    expect(examsSwitch).toHaveAttribute("aria-checked", "true");
+    fireEvent.click(examsSwitch);
+    expect(examsSwitch).toHaveAttribute("aria-checked", "false");
+    expect(screen.getByText(/Exames laboratoriais ocultos pelo paciente/i)).toBeInTheDocument();
   });
 });
 

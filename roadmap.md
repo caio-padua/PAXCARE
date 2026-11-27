@@ -8,5 +8,7 @@
 - [x] Usar a assinatura PAXCARE renderizada no cabeçalho, no rodapé, nas demonstrações e no portal, com proporções preservadas em notebook e celular.
 - [ ] Definir o posicionamento da foto da mulher com celular; arquivo preservado e não reposicionado nesta revisão.
 - [x] Apontar todos os acessos do paciente — inclusive a moldura do portal e o botão "Descobrir essa experiência" — para https://paxmed.com.br/area e o item PAXMED do menu para https://paxmed.com.br em nova aba.
+- [x] Reforçar a narrativa de facilidades (fim de envelopes/sacolinhas, múltiplos logins e portais de laboratórios) e acrescentar a página exclusiva da Área do Médico (`/medicos`) com adesão simples (Nome, CRM, CPF), toggles de liberação do paciente e Círculo de Médicos Renomados conectado ao PAXMED.
+- [x] Gerar e entregar o arquivo ZIP completo (`PAXCARE-kit.zip`) em Arquivos com identidade visual, layout, frases de desejo, estratégia do Círculo e código-fonte limpo para Replit, Gemini e chat.
 - [ ] Confirmar a conexão segura de https://paxmed.com.br/area: o teste desta sandbox falhou no handshake TLS.
 - [ ] Publicar somente após aprovação explícita do Dr. Caio.
