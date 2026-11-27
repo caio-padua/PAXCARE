@@ -120,7 +120,7 @@ export function Index() {
               <h1 id="hero-title">A sua história de saúde,<br /><em>finalmente inteira.</em></h1>
               <p>Dos exames que atravessam os anos aos pequenos rituais de todos os dias, o PAXCARE reúne o que importa para você viver o cuidado com mais clareza, presença e tranquilidade.</p>
               <div className="hero-actions">
-                <Button asChild variant="champagne"><a href="#experiencia">Descobrir essa experiência <ArrowDown size={16} /></a></Button>
+                <Button asChild variant="champagne"><a href={PATIENT_AREA_URL}>Descobrir essa experiência <ArrowDown size={16} /></a></Button>
                 <Button asChild variant="quiet"><a href={PATIENT_AREA_URL}>Explorar o portal <ArrowRight size={16} /></a></Button>
               </div>
               <div className="hero-human-note"><Heart size={15} /><span>Mais do que organizar informações. Uma nova forma de cuidar da sua história.</span></div>

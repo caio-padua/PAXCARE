@@ -81,7 +81,7 @@ describe("PAXCARE private concept presentation", () => {
     const area = "https://paxmed.com.br/area";
     const site = "https://paxmed.com.br";
 
-    for (const name of [/Portal do paciente/i, /Explorar o portal/i, /Conhecer o Essencial/i, /Explorar o Integral/i]) {
+    for (const name of [/Portal do paciente/i, /Explorar o portal/i, /Conhecer o Essencial/i, /Explorar o Integral/i, /Descobrir essa experiência/i]) {
       expect(screen.getByRole("link", { name })).toHaveAttribute("href", area);
     }
     expect(container.querySelectorAll('a[href="#acesso"]')).toHaveLength(0);
