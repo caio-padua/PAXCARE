@@ -15,12 +15,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Brand, BrandArtwork, SharePaxmedInviteButton } from "@/components/pax-care";
 import { CircleTiersGrid, DoctorAdhesionPreview, FOUNDER_CHAIRS } from "@/components/doctor-area";
+import consultaPhoto from "@/assets/consulta-medico-paciente.png.asset.json";
 
 export const Route = createFileRoute("/medicos")({
   head: () => ({
     meta: [
-      { title: "PAXCARE | Área do Médico e Círculo de Médicos Renomados" },
-      { name: "description", content: "Acesse os exames de múltiplos laboratórios compartilhados pelo seu paciente em segundos e conheça o Círculo de Médicos Renomados conectado ao PAXMED." },
+      { title: "PAXCARE | Área do Médico e PAXCARE Medical Members" },
+      { name: "description", content: "Acesse os exames de múltiplos laboratórios compartilhados pelo seu paciente em segundos e conheça o PAXCARE Medical Members conectado ao PAXMED." },
       { property: "og:title", content: "PAXCARE | Área do Médico" },
       { property: "og:description", content: "Receba o convite do seu paciente, visualize exames unificados de diferentes laboratórios e integre-se ao ecossistema PAXMED." },
       { property: "og:type", content: "website" },
@@ -45,8 +46,8 @@ export function MedicosPage() {
           <nav className="desktop-nav" aria-label="Menu principal">
             <Link to="/">PAXCARE</Link>
             <a href="#adesao">Aceitar convite</a>
-            <a href="#circulo">Médicos Renomados</a>
-            <a href="#hierarquia">Círculo de Convites</a>
+            <a href="#circulo">Medical Members</a>
+            <a href="#hierarquia">Convites</a>
             <a href={PAXMED_SITE_URL} target="_blank" rel="noopener noreferrer">PAXMED</a>
           </nav>
           <div className="header-access">
@@ -60,8 +61,8 @@ export function MedicosPage() {
           <nav className="mobile-nav" aria-label="Menu do celular">
             <Link to="/" onClick={() => setMenuOpen(false)}>Voltar ao PAXCARE<ChevronRight size={16} /></Link>
             <a href="#adesao" onClick={() => setMenuOpen(false)}>Aceitar convite<ChevronRight size={16} /></a>
-            <a href="#circulo" onClick={() => setMenuOpen(false)}>Médicos Renomados<ChevronRight size={16} /></a>
-            <a href="#hierarquia" onClick={() => setMenuOpen(false)}>Círculo de Convites<ChevronRight size={16} /></a>
+            <a href="#circulo" onClick={() => setMenuOpen(false)}>Medical Members<ChevronRight size={16} /></a>
+            <a href="#hierarquia" onClick={() => setMenuOpen(false)}>Convites<ChevronRight size={16} /></a>
             <a href={PAXMED_SITE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>PAXMED<ChevronRight size={16} /></a>
             <Button asChild variant="champagne"><a href={PATIENT_AREA_URL} onClick={() => setMenuOpen(false)}>Portal do paciente <ArrowUpRight size={15} /></a></Button>
           </nav>
@@ -91,6 +92,13 @@ export function MedicosPage() {
                 <p>Aceite o convite em segundos e veja exatamente os exames, laudos, rotina e protocolos que o paciente autorizou pelos toggles de liberação.</p>
               </article>
             </div>
+            <figure className="doctor-hero-photo">
+              <img src={consultaPhoto.url} alt="Médico brasileiro satisfeito revisando todo o histórico do paciente no computador durante a consulta" width={1536} height={1024} />
+              <figcaption>
+                <span>EXPERIÊNCIA EM CONSULTA</span>
+                <strong>Toda a evolução do paciente organizada no seu computador, sem abrir vários portais de laboratórios.</strong>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -111,10 +119,10 @@ export function MedicosPage() {
           <div className="page-width">
             <div className="editorial-heading">
               <div>
-                <span className="eyebrow">CÍRCULO DE MÉDICOS RENOMADOS</span>
+                <span className="eyebrow">PAXCARE MEDICAL MEMBERS</span>
                 <h2 id="circle-title">Quem tem acesso não precisa explicar. <em>O padrão aparece na consulta.</em></h2>
               </div>
-              <p>Um grupo selecionado de médicos de referência que recebe acesso pioneiro ao PAXCARE e ao PAXMED, com cadeiras numeradas e poder de convidar colegas e pacientes para o ecossistema.</p>
+              <p>Um grupo selecionado de médicos membros que recebe acesso pioneiro ao PAXCARE e ao PAXMED, com cadeiras numeradas e poder de convidar colegas e pacientes para o ecossistema.</p>
             </div>
             <div className="founder-chairs-grid">
               {FOUNDER_CHAIRS.map((chair) => (
@@ -167,8 +175,8 @@ export function MedicosPage() {
           <nav className="footer-links" aria-label="Links do rodapé">
             <Link to="/">PAXCARE</Link>
             <a href="#adesao">Aceitar convite</a>
-            <a href="#circulo">Médicos Renomados</a>
-            <a href="#hierarquia">Círculo de Convites</a>
+            <a href="#circulo">Medical Members</a>
+            <a href="#hierarquia">Convites</a>
             <a href={PAXMED_SITE_URL} target="_blank" rel="noopener noreferrer">PAXMED</a>
           </nav>
           <div className="footer-cta"><span>Conecte seu consultório</span><SharePaxmedInviteButton /></div>

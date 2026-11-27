@@ -20,6 +20,9 @@ import { Brand, BrandArtwork, SharePaxmedInviteButton, ShareSiteButton } from "@
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
 import { ReportExplainer } from "@/components/report-explainer";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
+import consultaPhoto from "@/assets/consulta-medico-paciente.png.asset.json";
+import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
+import rotinaPhoto from "@/assets/rotina-paciente-brasileiro.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -158,6 +161,22 @@ export function Index() {
               <div><span className="eyebrow">POR QUE O PAXCARE EXISTE</span><h2 id="vision-title">O cuidado é contínuo.<br /><em>A sua experiência também deveria ser.</em></h2></div>
               <p>A saúde não acontece em capítulos separados. Ela atravessa consultas, escolhas, fases e encontros. Quando cada pedaço fica em um lugar, você precisa recomeçar a mesma história muitas vezes.</p>
             </div>
+            <div className="vision-photo-story" data-reveal>
+              <figure className="editorial-photo-card editorial-photo-primary">
+                <img src={consultaPhoto.url} alt="Médico brasileiro sorrindo ao ver o histórico completo do paciente de 45 a 50 anos no computador durante a consulta" width={1536} height={1024} loading="lazy" />
+                <figcaption>
+                  <span>NA CONSULTA</span>
+                  <strong>O médico vê todo o seu histórico na tela, pronto para fechar o diagnóstico.</strong>
+                </figcaption>
+              </figure>
+              <figure className="editorial-photo-card editorial-photo-secondary">
+                <img src={maoCelularPhoto.url} alt="Mão segurando o celular exibindo a tela Sua saúde, com você com exames e rotina organizados" width={1312} height={1199} loading="lazy" />
+                <figcaption>
+                  <span>NA PALMA DA MÃO</span>
+                  <strong>Exames e rotina organizados, sem pacotes nem múltiplos logins.</strong>
+                </figcaption>
+              </figure>
+            </div>
             <div className="fragment-grid" data-reveal>
               <article><span className="fragment-number">01</span><FileText size={22} /><h3>Adeus pacotes, envelopes e sacolinhas</h3><p>Chega de carregar exames misturados, datas desorganizadas, resultados perdidos ou procurar laudos em pastas espalhadas pelo celular.</p></article>
               <article><span className="fragment-number">02</span><CalendarDays size={22} /><h3>Sem logins e senhas de vários laboratórios</h3><p>Você não precisa mais lembrar acessos diferentes em cada empresa de exames — nem perder de vista medicamentos, creatina e whey no dia a dia.</p></article>
@@ -167,7 +186,7 @@ export function Index() {
             <div className="vision-doctor-callout" data-reveal>
               <div>
                 <span className="eyebrow">ACESSO EM DOIS SENTIDOS · PACIENTE E MÉDICO</span>
-                <p>Recebeu um convite de paciente ou faz parte do Círculo de Médicos Renomados? Acesse os exames liberados de diferentes laboratórios em uma única tela.</p>
+                <p>Recebeu um convite de paciente ou faz parte do PAXCARE Medical Members? Acesse os exames liberados de diferentes laboratórios em uma única tela.</p>
               </div>
               <Button asChild variant="outline"><Link to="/medicos">Entrar na Área do Médico <ArrowRight size={15} /></Link></Button>
             </div>
@@ -220,6 +239,10 @@ export function Index() {
                 <span className="eyebrow">MEDICAMENTOS, SUPLEMENTOS E LEMBRETES</span>
                 <h2 id="routine-title">O cuidado cabe na vida real. <em>E não o contrário.</em></h2>
                 <p>Crie uma rotina que respeita o seu ritmo. Reúna medicamentos, creatina, whey e os pequenos lembretes que ajudam a transformar intenção em constância.</p>
+                <figure className="routine-photo-frame">
+                  <img src={rotinaPhoto.url} alt="Paciente brasileiro entre 45 e 50 anos em casa pela manhã acompanhando sua rotina de cuidados pelo celular" width={1295} height={1214} loading="lazy" />
+                  <figcaption>No seu ritmo, todos os dias — sem depender de memória ou papéis soltos.</figcaption>
+                </figure>
                 <blockquote>“A constância fica mais possível quando o cuidado encontra um lugar natural no seu dia.”</blockquote>
               </div>
             </div>
@@ -256,7 +279,7 @@ export function Index() {
               <div className="paxmed-actions-stack">
                 <SharePaxmedInviteButton />
                 <Button asChild variant="quiet">
-                  <Link to="/medicos"><Stethoscope size={16} /> Abrir Área do Médico e Círculo Renomado <ArrowRight size={15} /></Link>
+                  <Link to="/medicos"><Stethoscope size={16} /> Abrir Área do Médico · PAXCARE Medical Members <ArrowRight size={15} /></Link>
                 </Button>
               </div>
             </div>

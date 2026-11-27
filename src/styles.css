@@ -741,6 +741,23 @@ h2 em { display: inline; }
 .vision-doctor-callout p { margin: 8px 0 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; max-width: 640px; }
 .paxmed-actions-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 
+.vision-photo-story { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; margin-bottom: 42px; }
+.editorial-photo-card { margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid color-mix(in oklch, var(--champagne) 40%, var(--border)); background: var(--card); box-shadow: 0 24px 48px -32px color-mix(in oklch, var(--primary-deep) 28%, transparent); display: flex; flex-direction: column; }
+.editorial-photo-card img { width: 100%; height: 320px; object-fit: cover; object-position: center 22%; display: block; }
+.editorial-photo-card figcaption { padding: 16px 20px 18px; display: grid; gap: 5px; background: var(--card); border-top: 1px solid color-mix(in oklch, var(--champagne) 22%, var(--border)); }
+.editorial-photo-card figcaption span { font-size: 10.5px; letter-spacing: 0.22em; font-weight: 600; color: var(--champagne-ink); }
+.editorial-photo-card figcaption strong { font-family: var(--font-display); font-size: 20px; line-height: 1.28; font-weight: 500; color: var(--primary); }
+
+.routine-photo-frame { margin: 24px 0 0; border-radius: 8px; overflow: hidden; border: 1px solid color-mix(in oklch, var(--champagne) 36%, var(--border)); background: var(--card); box-shadow: 0 20px 42px -30px color-mix(in oklch, var(--primary-deep) 22%, transparent); }
+.routine-photo-frame img { width: 100%; height: 260px; object-fit: cover; object-position: center 6%; display: block; }
+.routine-photo-frame figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted-foreground); border-top: 1px solid color-mix(in oklch, var(--champagne) 20%, var(--border)); }
+
+.doctor-hero-photo { margin: 10px 0 0; border-radius: 8px; overflow: hidden; border: 1px solid color-mix(in oklch, var(--champagne) 42%, transparent); background: color-mix(in oklch, var(--primary-deep) 74%, transparent); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; }
+.doctor-hero-photo img { width: 100%; height: 300px; object-fit: cover; object-position: center 20%; display: block; }
+.doctor-hero-photo figcaption { padding: 28px 30px; display: grid; gap: 10px; }
+.doctor-hero-photo figcaption span { font-size: 11px; letter-spacing: 0.22em; font-weight: 600; color: var(--champagne-light); }
+.doctor-hero-photo figcaption strong { font-family: var(--font-display); font-size: 27px; line-height: 1.25; font-weight: 500; color: var(--primary-foreground); }
+
 .doctor-hero { position: relative; overflow: hidden; background: var(--gradient-navy); color: var(--primary-foreground); padding: 112px 0 84px; border-bottom: 1px solid color-mix(in oklch, var(--champagne) 32%, transparent); }
 .doctor-hero-inner { position: relative; z-index: 2; display: grid; gap: 22px; }
 .doctor-back-link { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--champagne-light); text-decoration: none; opacity: 0.9; transition: opacity 180ms ease; }
@@ -831,10 +848,17 @@ h2 em { display: inline; }
 @media (max-width: 1024px) {
   .doctor-workspace { grid-template-columns: 1fr; }
   .founder-chairs-grid, .circle-tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doctor-hero-photo { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 720px) {
   .vision-doctor-callout { flex-direction: column; align-items: stretch; padding: 20px 18px; }
+  .vision-photo-story { grid-template-columns: 1fr; margin-bottom: 30px; }
+  .editorial-photo-card img { height: 240px; }
+  .routine-photo-frame img { height: 220px; }
+  .doctor-hero-photo img { height: 230px; }
+  .doctor-hero-photo figcaption { padding: 20px 18px; }
+  .doctor-hero-photo figcaption strong { font-size: 22px; }
   .doctor-two-ways, .doctor-field-row, .doctor-extra-grid, .founder-chairs-grid, .circle-tiers-grid { grid-template-columns: 1fr; }
   .doctor-adhesion-panel { padding: 20px 16px; }
   .doctor-paxmed-bridge { padding: 24px 18px; }

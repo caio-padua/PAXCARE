@@ -137,6 +137,16 @@ describe("PAXCARE private concept presentation", () => {
     const doctorLinks = screen.getAllByRole("link", { name: /Área do Médico/i });
     expect(doctorLinks.length).toBeGreaterThanOrEqual(2);
     expect(doctorLinks[0]).toHaveAttribute("href", "/medicos");
+    expect(screen.getAllByText(/PAXCARE Medical Members/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByText(/Médicos Renomados/i)).toBeNull();
+    expect(screen.getByAltText(/Médico brasileiro sorrindo/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/Mão segurando o celular/i)).toBeInTheDocument();
+  });
+
+  it("uses PAXCARE Medical Members on the /medicos page without the old phrase", async () => {
+    await renderRoute("/medicos");
+    expect(screen.getByText(/^PAXCARE MEDICAL MEMBERS$/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Médicos Renomados/i)).toBeNull();
   });
 });
 
