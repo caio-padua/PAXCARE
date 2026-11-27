@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand, BrandArtwork, SharePaxmedInviteButton } from "@/components/pax-care";
+import { AudienceCapsule } from "@/components/b2c-switcher";
 import { CircleTiersGrid, DoctorAdhesionPreview, FOUNDER_CHAIRS } from "@/components/doctor-area";
 import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
 
@@ -73,12 +74,15 @@ export function MedicosPage() {
         <section className="doctor-hero" aria-labelledby="doctor-hero-title">
           <div className="hero-light" aria-hidden="true" />
           <div className="page-width doctor-hero-inner">
-            <Link to="/" className="doctor-back-link"><ArrowLeft size={15} /> Voltar à página PAXCARE</Link>
-            <span className="eyebrow hero-eyebrow"><span /> ÁREA EXCLUSIVA DO MÉDICO · PAXCARE × PAXMED</span>
+            <div className="doctor-hero-topbar">
+              <Link to="/" className="doctor-back-link"><ArrowLeft size={15} /> Voltar à página PAXCARE</Link>
+              <AudienceCapsule active="medico" mode="navigate" />
+            </div>
+            <span className="eyebrow hero-eyebrow"><span /> PAXCARE B2C · CLIENTE MÉDICO (PESSOA FÍSICA)</span>
             <h1 id="doctor-hero-title">Os exames do seu paciente, de todos os laboratórios, <em>na palma da sua mão.</em></h1>
             <p className="doctor-hero-lead">
               Sem pacotes de papel, sem datas misturadas e sem precisar entrar em diferentes portais de laboratórios para fechar um diagnóstico.
-              O acesso acontece em dois sentidos: você conhece o PAXCARE através do seu paciente e, com uma adesão simples, passa a enxergar tudo o que ele liberou para a sua consulta.
+              No PAXCARE, você entra como médico pessoa física (CPF e CRM) — sem precisar contratar um sistema empresarial. Para clínicas e pessoas jurídicas (PJ), o ecossistema se conecta diretamente ao PAXMED.
             </p>
             <div className="doctor-two-ways">
               <article>
@@ -150,9 +154,9 @@ export function MedicosPage() {
             <CircleTiersGrid />
             <div className="doctor-paxmed-bridge">
               <div>
-                <span className="eyebrow">CONEXÃO DIRETA PAXCARE = PAXMED</span>
-                <h3>PAXMED: a clínica inteligente que conversa diretamente com o PAXCARE.</h3>
-                <p>Enquanto o paciente carrega sua história no PAXCARE, a sua clínica opera protocolos, anamnese e acompanhamento no PAXMED com continuidade total.</p>
+                <span className="eyebrow">PESSOA FÍSICA (PAXCARE) × PESSOA JURÍDICA (PAXMED)</span>
+                <h3>PAXMED: a plataforma PJ para clínicas conectada diretamente ao PAXCARE.</h3>
+                <p>Enquanto você usa o PAXCARE como médico pessoa física para receber os exames dos pacientes, a sua clínica (PJ) pode adquirir o PAXMED para operar protocolos, anamnese e equipe em continuidade total.</p>
               </div>
               <div className="doctor-bridge-actions">
                 <Button asChild variant="champagne">

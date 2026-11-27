@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand, BrandArtwork, SharePaxmedInviteButton, ShareSiteButton } from "@/components/pax-care";
+import { AudienceCapsule, B2cSubdivisionStage, type AudienceProfile } from "@/components/b2c-switcher";
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
 import { ReportExplainer } from "@/components/report-explainer";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
@@ -55,6 +56,14 @@ const NAV_LINKS: NavLink[] = [
 
 export function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [audience, setAudience] = useState<AudienceProfile>("paciente");
+
+  function handleHeroAudienceSwitch(profile: AudienceProfile) {
+    setAudience(profile);
+    if (profile === "medico") {
+      document.getElementById("para-voce")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -124,6 +133,9 @@ export function Index() {
           <div className="hero-texture" aria-hidden="true" />
           <div className="page-width hero-inner">
             <div className="hero-copy">
+              <div className="hero-audience-bar">
+                <AudienceCapsule active={audience} onSelect={handleHeroAudienceSwitch} />
+              </div>
               <span className="eyebrow hero-eyebrow"><span /> SUA SAÚDE, EM PERFEITA CONTINUIDADE</span>
               <h1 id="hero-title">A sua história de saúde,<br /><em>finalmente inteira.</em></h1>
               <p>Dos exames que atravessam os anos aos pequenos rituais de todos os dias, o PAXCARE reúne o que importa para você viver o cuidado com mais clareza, presença e tranquilidade.</p>
@@ -183,13 +195,6 @@ export function Index() {
               <article><span className="fragment-number">03</span><Stethoscope size={22} /><h3>O médico de outra clínica vê tudo junto</h3><p>Sem precisar entrar em portais de diferentes laboratórios para juntar exames e fechar o diagnóstico: você entrega o contexto inteiro em segundos.</p></article>
             </div>
             <div className="continuity-statement" data-reveal><HeartHandshake size={30} /><p>O PAXCARE aproxima esses fragmentos para que a sua história possa, enfim, <strong>caminhar junto com você.</strong></p></div>
-            <div className="vision-doctor-callout" data-reveal>
-              <div>
-                <span className="eyebrow">ACESSO EM DOIS SENTIDOS · PACIENTE E MÉDICO</span>
-                <p>Recebeu um convite de paciente ou faz parte do PAXCARE Medical Members? Acesse os exames liberados de diferentes laboratórios em uma única tela.</p>
-              </div>
-              <Button asChild variant="outline"><Link to="/medicos">Entrar na Área do Médico <ArrowRight size={15} /></Link></Button>
-            </div>
           </div>
         </section>
 
@@ -268,13 +273,28 @@ export function Index() {
           </div>
         </section>
 
+        <section id="para-voce" className="section b2c-section" aria-labelledby="b2c-title">
+          <div className="page-width">
+            <div className="editorial-heading" data-reveal>
+              <div>
+                <span className="eyebrow">PAXCARE B2C · PESSOA FÍSICA</span>
+                <h2 id="b2c-title">Um ecossistema pessoal.<br /><em>Dois olhares na mesma consulta.</em></h2>
+              </div>
+              <p>O PAXCARE nasce B2C para pessoas físicas: o paciente que carrega sua história e o médico pessoa física que recebe os exames liberados em segundos — enquanto clínicas e empresas (PJ) se conectam pelo PAXMED.</p>
+            </div>
+            <div data-reveal>
+              <B2cSubdivisionStage active={audience} onSelect={setAudience} />
+            </div>
+          </div>
+        </section>
+
         <section id="paxmed" className="section paxmed-section" aria-labelledby="paxmed-title">
           <div className="paxmed-watermark" aria-hidden="true">PAXMED</div>
           <div className="page-width paxmed-grid">
             <div className="paxmed-copy" data-reveal>
-              <span className="eyebrow">UMA PONTE ENTRE VOCÊ E QUEM CUIDA DE VOCÊ</span>
-              <h2 id="paxmed-title">PAXCARE para a sua vida.<br /><em>PAXMED para a prática médica.</em></h2>
-              <p>Enquanto o PAXCARE acolhe a sua história pessoal, o PAXMED foi pensado para clínicas e médicos organizarem a experiência de cuidado.</p>
+              <span className="eyebrow">PESSOA FÍSICA (B2C) × PESSOA JURÍDICA (B2B)</span>
+              <h2 id="paxmed-title">PAXCARE para você e seu médico PF.<br /><em>PAXMED para clínicas e empresas.</em></h2>
+              <p>Enquanto o PAXCARE atende diretamente o paciente e o médico como pessoa física (B2C), o PAXMED é a plataforma adquirida pela pessoa jurídica — clínicas e serviços médicos que desejam operar com continuidade total.</p>
               <p>Apresente essa visão ao seu profissional e abra uma nova conversa sobre continuidade, contexto e uma relação mais próxima com a sua saúde.</p>
               <div className="paxmed-actions-stack">
                 <SharePaxmedInviteButton />
@@ -284,9 +304,9 @@ export function Index() {
               </div>
             </div>
             <div className="ecosystem-visual" data-reveal>
-              <article className="ecosystem-card care-ecosystem"><span>PARA VOCÊ</span><BrandArtwork compact className="ecosystem-brand" /><p>A sua história pessoal, viva e inteira.</p><Heart size={22} /></article>
+              <article className="ecosystem-card care-ecosystem"><span>B2C · PESSOA FÍSICA (PACIENTE E MÉDICO)</span><BrandArtwork compact className="ecosystem-brand" /><p>A história pessoal do paciente e o acesso individual do médico por CPF e CRM.</p><Heart size={22} /></article>
               <div className="ecosystem-connection"><i /><HeartHandshake size={25} /><i /></div>
-              <article className="ecosystem-card med-ecosystem"><span>PARA CLÍNICAS E MÉDICOS</span><h3>PAXMED</h3><p>O cuidado profissional com uma visão mais completa.</p><Stethoscope size={22} /></article>
+              <article className="ecosystem-card med-ecosystem"><span>B2B · PESSOA JURÍDICA (CLÍNICAS)</span><h3>PAXMED</h3><p>A plataforma empresarial para clínicas operarem em conexão direta com o PAXCARE.</p><Stethoscope size={22} /></article>
             </div>
           </div>
         </section>

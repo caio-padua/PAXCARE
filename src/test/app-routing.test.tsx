@@ -133,7 +133,7 @@ describe("PAXCARE private concept presentation", () => {
   });
 
   it("links to the dedicated Doctor Area from the main page without losing patient CTAs", async () => {
-    await renderRoute("/");
+    const { container } = await renderRoute("/");
     const doctorLinks = screen.getAllByRole("link", { name: /Área do Médico/i });
     expect(doctorLinks.length).toBeGreaterThanOrEqual(2);
     expect(doctorLinks[0]).toHaveAttribute("href", "/medicos");
@@ -141,12 +141,33 @@ describe("PAXCARE private concept presentation", () => {
     expect(screen.queryByText(/Médicos Renomados/i)).toBeNull();
     expect(screen.getByAltText(/Médico brasileiro sorrindo/i)).toBeInTheDocument();
     expect(screen.getByAltText(/Mão segurando o celular/i)).toBeInTheDocument();
+
+    const visionSection = container.querySelector("#visao") as HTMLElement;
+    expect(within(visionSection).queryByRole("link", { name: /Área do Médico/i })).toBeNull();
+  });
+
+  it("subdivides PAXCARE B2C into Patient (PF) and Doctor (PF) with one-click switching while positioning PAXMED for PJ clinics", async () => {
+    const { container } = await renderRoute("/");
+    const b2cSection = container.querySelector("#para-voce") as HTMLElement;
+    expect(b2cSection).not.toBeNull();
+    expect(within(b2cSection).getByText(/PAXMED · B2B \(PESSOA JURÍDICA\)/i)).toBeInTheDocument();
+
+    const doctorTab = within(b2cSection).getByRole("tab", { name: /Cliente Médico · PF/i });
+    fireEvent.click(doctorTab);
+    expect(doctorTab).toHaveAttribute("aria-selected", "true");
+    expect(within(b2cSection).getByRole("link", { name: /Entrar na Área do Médico/i })).toHaveAttribute("href", "/medicos");
+
+    const patientTab = within(b2cSection).getByRole("tab", { name: /Cliente Paciente/i });
+    fireEvent.click(patientTab);
+    expect(patientTab).toHaveAttribute("aria-selected", "true");
+    expect(within(b2cSection).getByRole("link", { name: /Entrar como paciente/i })).toHaveAttribute("href", "https://paxmed.com.br/area");
   });
 
   it("uses PAXCARE Medical Members on the /medicos page without the old phrase", async () => {
     await renderRoute("/medicos");
     expect(screen.getByText(/^PAXCARE MEDICAL MEMBERS$/i)).toBeInTheDocument();
     expect(screen.queryByText(/Médicos Renomados/i)).toBeNull();
+    expect(screen.getByRole("link", { name: /Cliente Paciente/i })).toHaveAttribute("href", "/");
   });
 });
 
