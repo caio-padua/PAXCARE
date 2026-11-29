@@ -87,6 +87,7 @@ export function ExamsPreview() {
               <span><strong>01</strong> histórico reunido</span>
             </div>
             <div className="report-lines"><i /><i /><i /><i /></div>
+            <p className="text-xs text-muted-foreground">Prévia de testes — visualização sem gerar arquivo.</p>
           </div>
         </div>
       ) : (
@@ -345,7 +346,7 @@ export function SharingPreview() {
         {reviewing ? "Ocultar resumo" : "Visualizar seleção"} <ArrowRight size={15} />
       </Button>
         <div className={`sharing-summary ${reviewing ? "visible" : ""}`} aria-live="polite">
-          {reviewing && <><span>Seleção para {audience === "familia" ? "familiares" : "profissionais"}</span><strong>{Array.from(selected).join(" · ")}</strong><small>Você define o que faz sentido compartilhar.</small></>}
+          {reviewing && <><span>Seleção para {audience === "familia" ? "familiares" : "profissionais"}</span><strong>{Array.from(selected).join(" · ")}</strong><small>Prévia de testes — sem envio real.</small></>}
         </div>
       </div>
     </div>

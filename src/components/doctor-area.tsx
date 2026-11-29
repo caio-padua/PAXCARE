@@ -26,10 +26,10 @@ const PERMISSION_ITEMS: Array<{ key: PermissionKey; label: string; detail: strin
 ];
 
 const LAB_EXAMS = [
-  { exam: "Vitamina D (25-OH)", value: "42,5 ng/mL", date: "Ago · 2026", lab: "Laboratório Fleury (exemplo)" },
-  { exam: "Hemoglobina glicada", value: "5,2 %", date: "Jul · 2026", lab: "Laboratório Sabin (exemplo)" },
-  { exam: "TSH ultrassensível", value: "2,1 mUI/L", date: "Mai · 2026", lab: "Diagnósticos Dasa (exemplo)" },
-  { exam: "Ferritina sérica", value: "71 ng/mL", date: "Fev · 2026", lab: "Laboratório Einstein (exemplo)" },
+  { exam: "Vitamina D (25-OH)", value: "42,5 ng/mL", date: "Ago · 2026", lab: "Laboratório 01" },
+  { exam: "Hemoglobina glicada", value: "5,2 %", date: "Jul · 2026", lab: "Laboratório 02" },
+  { exam: "TSH ultrassensível", value: "2,1 mUI/L", date: "Mai · 2026", lab: "Laboratório 03" },
+  { exam: "Ferritina sérica", value: "71 ng/mL", date: "Fev · 2026", lab: "Laboratório 04" },
 ];
 
 export function validateDoctorAdhesion(input: { name: string; crm: string; cpf: string }) {
@@ -95,19 +95,20 @@ export function DoctorAdhesionPreview() {
 
         {admitted ? (
           <div className="doctor-admitted-box" aria-live="polite">
-            <div className="doctor-admitted-badge"><CheckCircle2 size={18} /> Adesão confirmada na prévia</div>
+            <div className="doctor-admitted-badge"><CheckCircle2 size={18} /> Seleção de exames aberta</div>
             <h3>Bem-vindo(a), {admitted.name}</h3>
-            <p>CRM {admitted.crm} · CPF {admitted.cpfMasked}. Você aceitou o convite da paciente e agora visualiza exatamente o que ela liberou para o seu atendimento.</p>
+            <p>CRM {admitted.crm} · CPF {admitted.cpfMasked}. As categorias selecionadas estão reunidas para a sua leitura.</p>
+            <p className="text-xs">Prévia de testes — sem envio real ou verificação de identidade. Dados exemplificativos, sem acesso a prontuários.</p>
             <Button type="button" variant="outline" onClick={() => setAdmitted(null)}>
-              Testar com outro CRM
+              Alterar identificação
             </Button>
           </div>
         ) : (
           <form className="doctor-form" onSubmit={handleSubmit} noValidate>
             <div>
-              <span className="preview-kicker">ADESÃO SIMPLES · MENOS DE 30 SEGUNDOS</span>
+              <span className="preview-kicker">ACESSO POR CONVITE</span>
               <h3>Aceite o convite do seu paciente.</h3>
-              <p>Confirme apenas Nome, CRM e CPF para abrir os exames e laudos reunidos de diferentes laboratórios em uma única tela.</p>
+              <p>Nome, CRM e CPF: uma identificação simples para reunir exames e laudos em uma única tela.</p>
             </div>
             <div className="doctor-field">
               <label htmlFor="doctor-name">Nome completo</label>
@@ -125,15 +126,16 @@ export function DoctorAdhesionPreview() {
             </div>
             {error && <p className="explainer-error" role="alert">{error}</p>}
             <div className="doctor-form-actions">
-              <Button type="submit" variant="champagne">Aceitar convite e ver exames <ArrowRight size={15} /></Button>
+              <Button type="submit" variant="champagne">Ver exames do convite <ArrowRight size={15} /></Button>
               <Button type="button" variant="quiet" onClick={fillExample}>Preencher exemplo</Button>
             </div>
+            <p className="text-xs">Prévia de testes — sem envio real ou verificação de identidade. Use “Preencher exemplo”, não seus dados reais.</p>
           </form>
         )}
 
         <div className="doctor-toggle-panel">
           <div className="doctor-toggle-head">
-            <span className="preview-kicker">CONTROLE DO PACIENTE · TOGGLES DE LIBERAÇÃO</span>
+            <span className="preview-kicker">CATEGORIAS COMPARTILHADAS</span>
             <strong>{activeCount} de {PERMISSION_ITEMS.length} categorias liberadas</strong>
           </div>
           <div className="doctor-toggles">
@@ -161,7 +163,7 @@ export function DoctorAdhesionPreview() {
         <div className="window-chrome">
           <span className="window-dots"><i /><i /><i /></span>
           <span>VISÃO DO MÉDICO · MÚLTIPLOS LABORATÓRIOS</span>
-          <span>{admitted ? admitted.crm : "PRÉVIA"}</span>
+          <span>{admitted ? admitted.crm : "EXAMES"}</span>
         </div>
         <div className="window-content doctor-viewer-body">
           <div className="doctor-patient-bar">
@@ -169,7 +171,7 @@ export function DoctorAdhesionPreview() {
               <span className="preview-kicker">HISTÓRIA COMPARTILHADA COM VOCÊ</span>
               <h3>Exames de 4 laboratórios reunidos na sua tela.</h3>
             </div>
-            <span className="doctor-verified-pill"><ShieldCheck size={14} /> Sem múltiplos logins</span>
+            <span className="doctor-verified-pill"><ShieldCheck size={14} /> Leitura reunida</span>
           </div>
 
           {toggles.exames ? (
@@ -212,10 +214,10 @@ export function DoctorAdhesionPreview() {
 }
 
 export const FOUNDER_CHAIRS = [
-  { seat: "Nº 001", tier: "Cadeira Fundadora", specialty: "Medicina Integrativa & Longevidade", status: "Reservada por convite" },
-  { seat: "Nº 002", tier: "Cadeira Fundadora", specialty: "Endocrinologia & Metabolismo", status: "Reservada por convite" },
-  { seat: "Nº 003", tier: "Cadeira Fundadora", specialty: "Cardiologia Preventiva", status: "Reservada por convite" },
-  { seat: "Nº 004", tier: "Cadeira Fundadora", specialty: "Ortopedia & Coluna", status: "Reservada por convite" },
+  { seat: "Nº 001", tier: "Cadeira Fundadora", specialty: "Medicina Integrativa & Longevidade", status: "Cadeira por convite" },
+  { seat: "Nº 002", tier: "Cadeira Fundadora", specialty: "Endocrinologia & Metabolismo", status: "Cadeira por convite" },
+  { seat: "Nº 003", tier: "Cadeira Fundadora", specialty: "Cardiologia Preventiva", status: "Cadeira por convite" },
+  { seat: "Nº 004", tier: "Cadeira Fundadora", specialty: "Ortopedia & Coluna", status: "Cadeira por convite" },
 ];
 
 export const CIRCLE_TIERS = [

@@ -113,7 +113,7 @@ export function MedicosPage() {
                 <span className="eyebrow">ADESÃO DO MÉDICO CONVIDADO</span>
                 <h2 id="adhesion-title">Aceite o convite e veja os exames <em>liberados para você.</em></h2>
               </div>
-              <p>Experimente abaixo o fluxo completo: confirme uma adesão ilustrativa com Nome, CRM e CPF e alterne os toggles de liberação do paciente para observar o que aparece na tela do médico.</p>
+              <p>Uma história reunida em uma única tela. Escolha as categorias compartilhadas e acompanhe exames, laudos, rotina e protocolos lado a lado.</p>
             </div>
             <DoctorAdhesionPreview />
           </div>
@@ -147,7 +147,7 @@ export function MedicosPage() {
             <div className="editorial-heading">
               <div>
                 <span className="eyebrow">REDE EXCLUSIVA POR CONVITE · PAXCARE ↔ PAXMED</span>
-                <h2 id="hierarchy-title">Acesso por indicação, <em>vantagens reais para quem chega primeiro.</em></h2>
+                <h2 id="hierarchy-title">Acesso por indicação, <em>novas possibilidades para quem chega primeiro.</em></h2>
               </div>
               <p>Médicos fundadores convidam colegas de confiança, formando uma árvore seleta de portadores do PAXCARE e do PAXMED — com acesso antecipado às ferramentas e condições preferenciais de desconto e créditos de uso no próprio sistema.</p>
             </div>

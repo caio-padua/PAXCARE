@@ -164,6 +164,7 @@ export function ReportExplainer() {
             </span>
           )}
         </div>
+        <p className="explainer-disclaimer">Ao explicar, o texto é enviado ao serviço de IA. Use os exemplos e não inclua dados pessoais. A leitura não substitui a avaliação médica.</p>
       </form>
 
       {explanation && (

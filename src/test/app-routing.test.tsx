@@ -207,7 +207,7 @@ describe("Doctor area preview", () => {
   it("confirms doctor adhesion and reflects patient permission toggles live", () => {
     render(<DoctorAdhesionPreview />);
     fireEvent.click(screen.getByRole("button", { name: /Preencher exemplo/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Aceitar convite e ver exames/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Ver exames do convite/i }));
     expect(screen.getByText(/Bem-vindo\(a\), Dr\. Henrique Almeida/i)).toBeInTheDocument();
     expect(screen.getByText(/Vitamina D \(25-OH\)/i)).toBeInTheDocument();
 
@@ -216,6 +216,23 @@ describe("Doctor area preview", () => {
     fireEvent.click(examsSwitch);
     expect(examsSwitch).toHaveAttribute("aria-checked", "false");
     expect(screen.getByText(/Exames laboratoriais ocultos pelo paciente/i)).toBeInTheDocument();
+  });
+
+  it("keeps identity entry and category changes local without sending or persisting data", () => {
+    render(<DoctorAdhesionPreview />);
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const storageSpy = vi.spyOn(Storage.prototype, "setItem");
+    try {
+      fireEvent.click(screen.getByRole("button", { name: /Preencher exemplo/i }));
+      fireEvent.click(screen.getByRole("button", { name: /Ver exames do convite/i }));
+      fireEvent.click(screen.getByRole("switch", { name: /Protocolos injetáveis/i }));
+      expect(screen.getByRole("switch", { name: /Protocolos injetáveis/i })).toHaveAttribute("aria-checked", "true");
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(storageSpy).not.toHaveBeenCalled();
+    } finally {
+      fetchSpy.mockRestore();
+      storageSpy.mockRestore();
+    }
   });
 });
 
