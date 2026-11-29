@@ -39,7 +39,7 @@ describe("App routing", () => {
 describe("PAXCARE private concept presentation", () => {
   it("presents the aspirational narrative without repeated development, study or pending-access labels", async () => {
     await renderRoute("/");
-    expect(screen.queryByText(/visão futura|em estudo|em desenvolvimento|acesso pendente/i)).not.toBeInTheDocument();
+    expect(screen.queryAllByText(/visão futura|em estudo|em desenvolvimento|acesso pendente/i).filter((element) => element.textContent !== "PAXHOME · em desenvolvimento")).toHaveLength(0);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.queryByText(/R\$\s*\d/)).not.toBeInTheDocument();
   });
@@ -91,6 +91,31 @@ describe("PAXCARE private concept presentation", () => {
     expect(screen.queryByLabelText(/e-mail|senha|cpf/i)).not.toBeInTheDocument();
     const entry = screen.getByRole("link", { name: /Entrar na experiência/i });
     expect(entry).toHaveAttribute("href", "https://paxmed.com.br/area");
+  });
+
+  it("keeps the PAXHOME preview local without network requests or persistent writes", async () => {
+    const { container } = await renderRoute("/");
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const storageSpy = vi.spyOn(Storage.prototype, "setItem");
+    try {
+      const access = screen.getByRole("button", { name: "PAXHOME · em desenvolvimento" });
+      const details = document.getElementById("paxhome-details");
+      expect(details).not.toBeNull();
+      expect(details).not.toBeVisible();
+      const locationBefore = window.location.href;
+      fireEvent.click(access);
+      expect(access).toHaveAttribute("aria-expanded", "true");
+      expect(details).toBeVisible();
+      expect(container.querySelectorAll('a[href*="paxhome"]')).toHaveLength(0);
+      expect(window.location.href).toBe(locationBefore);
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(storageSpy).not.toHaveBeenCalled();
+      fireEvent.click(access);
+      expect(details).not.toBeVisible();
+    } finally {
+      fetchSpy.mockRestore();
+      storageSpy.mockRestore();
+    }
   });
 
   it("sends every patient-access call to action to the patient area and the PAXMED menu item to the PAXMED site in a new tab", async () => {

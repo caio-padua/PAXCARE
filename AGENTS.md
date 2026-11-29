@@ -33,4 +33,5 @@ use the editor.
 - Keep this private concept presentation as a single scrolling index with anchor navigation; present the complete aspirational PAX CARE experience as an integrated product narrative rather than a commercial availability matrix.
 - Keep demonstrations client-side and do not simulate connected authentication or clinical operations; avoid repeated status labels, per-section warnings and access-pending modals in the experience.
 - Define visual styles and semantic color tokens in src/styles.css; use the shared Button variants for interactive controls.
+- Keep the PAXHOME preview disclosure in the patient portal presentation client-side with transient React state only; this isolates the future integration from navigation, network calls and persistent data.
 - Preserve the approved PAX CARE symbol's drawing, colors, relief and proportions. Prefer a verified transparent original; otherwise remove only the background from the approved bitmap, then verify clean edges on light and dark backgrounds. Keep brand bitmaps and the existing lifestyle photo until their placement is decided.

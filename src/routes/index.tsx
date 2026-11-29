@@ -10,6 +10,7 @@ import {
   FileText,
   Heart,
   HeartHandshake,
+  House,
   Menu,
   Stethoscope,
   Users,
@@ -57,6 +58,7 @@ const NAV_LINKS: NavLink[] = [
 export function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [audience, setAudience] = useState<AudienceProfile>("paciente");
+  const [paxhomeOpen, setPaxhomeOpen] = useState(false);
 
   function handleHeroAudienceSwitch(profile: AudienceProfile) {
     setAudience(profile);
@@ -353,6 +355,23 @@ export function Index() {
               <div className="portal-symbol"><img src={symbolComposite.url} alt="PAXCARE" width={1024} height={1110} /></div>
               <div className="portal-welcome"><span>BEM-VINDO AO SEU ESPAÇO</span><h3>A sua história continua aqui.</h3><p>Uma experiência pessoal, inteira e feita para acompanhar você.</p></div>
               <Button asChild variant="champagne"><a href={PATIENT_AREA_URL}>Entrar na experiência <ArrowUpRight size={16} /></a></Button>
+              <div className="relative mt-4 w-full border-t border-primary-foreground/15 pt-2 text-center">
+                <Button
+                  type="button"
+                  variant="quiet"
+                  className="max-w-full whitespace-normal"
+                  aria-expanded={paxhomeOpen}
+                  aria-controls="paxhome-details"
+                  onClick={() => setPaxhomeOpen((open) => !open)}
+                >
+                  <House size={15} aria-hidden="true" />
+                  <span>PAXHOME · em desenvolvimento</span>
+                </Button>
+                <p className="m-0 text-xs text-primary-foreground/80">Cuidados domiciliares no futuro.</p>
+                <div id="paxhome-details" hidden={!paxhomeOpen} className="mx-auto mt-3 max-w-xs text-xs leading-relaxed text-primary-foreground/80">
+                  Uma futura experiência de cuidados em casa, em conexão com o ecossistema PAXMED. O serviço ainda não está disponível para contratação ou agendamento.
+                </div>
+              </div>
             </div>
           </div>
         </section>

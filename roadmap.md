@@ -1,4 +1,5 @@
 # PAXCARE
+- [x] Acrescentar acesso visual local “PAXHOME · em desenvolvimento” ao portal do paciente, sem navegação externa, conexão de serviços ou gravação de dados.
 - [x] Transformar a página em apresentação privada de conceito, com narrativa aspiracional integrada e sem etiquetas repetidas de disponibilidade.
 - [x] Redesenhar a direção visual em azul-marinho profundo, ouro champagne acetinado e creme, com ritmo editorial, movimento elegante e responsividade.
 - [x] Apresentar exames comparativos e PDF, arquivos, ressonâncias para o médico, medicamentos e suplementos, protocolos de diferentes origens, registros, compartilhamento, PAXMED, planos e portal visual.
