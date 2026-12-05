@@ -12,7 +12,11 @@ import {
   HeartHandshake,
   House,
   Menu,
+  ScanLine,
+  ShieldCheck,
+  Sparkles,
   Stethoscope,
+  Syringe,
   Users,
   X,
 } from "lucide-react";
@@ -55,10 +59,30 @@ const NAV_LINKS: NavLink[] = [
   { label: "Planos", href: "#planos" },
 ];
 
+const HERO_FUNCTIONS = [
+  { key: "exames", tag: "EXAMES", title: "A evolução em contexto", Icon: FileText },
+  { key: "laudos", tag: "LAUDOS DE IMAGEM", title: "Comparativo pronto para a consulta", Icon: ScanLine },
+  { key: "entenda", tag: "ENTENDA O LAUDO", title: "Palavras técnicas traduzidas", Icon: Sparkles },
+  { key: "rotina", tag: "ROTINA", title: "O cuidado no seu tempo", Icon: CalendarDays },
+  { key: "protocolos", tag: "PROTOCOLOS", title: "Injetáveis em linha do tempo", Icon: Syringe },
+  { key: "cofre", tag: "COFRE DE SAÚDE", title: "Tudo seu, guardado com intenção", Icon: ShieldCheck },
+  { key: "medico", tag: "ÁREA DO MÉDICO", title: "O contexto inteiro na consulta", Icon: Stethoscope },
+] as const;
+
 export function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [audience, setAudience] = useState<AudienceProfile>("paciente");
   const [paxhomeOpen, setPaxhomeOpen] = useState(false);
+  const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
+  const [featurePaused, setFeaturePaused] = useState(false);
+
+  useEffect(() => {
+    if (featurePaused) return;
+    const timer = window.setInterval(() => {
+      setActiveFeatureIndex((prev) => (prev + 1) % HERO_FUNCTIONS.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [featurePaused]);
 
   function handleHeroAudienceSwitch(profile: AudienceProfile) {
     setAudience(profile);
@@ -148,20 +172,39 @@ export function Index() {
               <div className="hero-human-note"><Heart size={15} /><span>Mais do que organizar informações. Uma nova forma de cuidar da sua história.</span></div>
             </div>
             <figure className="hero-art">
-              <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
-              <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
-              <div className="hero-symbol">
-                <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
+              <div className="hero-symbol-stage">
+                <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
+                <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
+                <div className="hero-symbol">
+                  <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
+                </div>
+              </div>
+              <div
+                className="hero-feature-stage"
+                aria-label="Funções do PAXCARE em destaque"
+                onMouseEnter={() => setFeaturePaused(true)}
+                onMouseLeave={() => setFeaturePaused(false)}
+              >
+                {HERO_FUNCTIONS.map((item, idx) => {
+                  const isActive = idx === activeFeatureIndex;
+                  const Icon = item.Icon;
+                  return (
+                    <div
+                      key={item.key}
+                      className={`hero-health-card hero-feature-card ${isActive ? "is-active" : ""}`}
+                      aria-hidden={!isActive}
+                    >
+                      <span className="hero-health-icon"><Icon size={17} /></span>
+                      <span className="hero-health-copy">
+                        <small>{item.tag}</small>
+                        <strong>{item.title}</strong>
+                      </span>
+                      <span className="hero-feature-index">{String(idx + 1).padStart(2, "0")}/{String(HERO_FUNCTIONS.length).padStart(2, "0")}</span>
+                    </div>
+                  );
+                })}
               </div>
               <figcaption className="hero-art-caption"><span>Uma história.</span><span>Infinitas formas de cuidar.</span></figcaption>
-              <div className="hero-health-card hero-exam-card">
-                <span className="hero-health-icon"><FileText size={17} /></span>
-                <span><small>EXAMES</small><strong>A evolução em contexto</strong></span>
-              </div>
-              <div className="hero-health-card hero-routine-card">
-                <span className="hero-health-icon"><CalendarDays size={17} /></span>
-                <span><small>ROTINA</small><strong>O cuidado no seu tempo</strong></span>
-              </div>
             </figure>
           </div>
           <div className="page-width hero-footer-line">
