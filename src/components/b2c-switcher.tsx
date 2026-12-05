@@ -36,7 +36,7 @@ export function AudienceCapsule({ active, onSelect, mode = "switch" }: AudienceC
         </Link>
         <Link to="/medicos" className={`audience-pill-btn ${isDoctor ? "is-active" : ""}`} aria-current={isDoctor ? "page" : undefined}>
           <Stethoscope size={14} />
-          <span>Cliente Médico · PF</span>
+          <span>Cliente Médico</span>
         </Link>
       </div>
     );
@@ -63,7 +63,7 @@ export function AudienceCapsule({ active, onSelect, mode = "switch" }: AudienceC
         onClick={() => onSelect?.("medico")}
       >
         <Stethoscope size={14} />
-        <span>Cliente Médico · PF</span>
+        <span>Cliente Médico</span>
       </button>
     </div>
   );

@@ -177,7 +177,7 @@ describe("PAXCARE private concept presentation", () => {
     expect(b2cSection).not.toBeNull();
     expect(within(b2cSection).getByText(/PAXMED · B2B \(PESSOA JURÍDICA\)/i)).toBeInTheDocument();
 
-    const doctorTab = within(b2cSection).getByRole("tab", { name: /Cliente Médico · PF/i });
+    const doctorTab = within(b2cSection).getByRole("tab", { name: /^Cliente Médico$/i });
     fireEvent.click(doctorTab);
     expect(doctorTab).toHaveAttribute("aria-selected", "true");
     expect(within(b2cSection).getByRole("link", { name: /Entrar na Área do Médico/i })).toHaveAttribute("href", "/medicos");
