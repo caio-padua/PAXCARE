@@ -1,4 +1,6 @@
 # PAXCARE
+- [x] Implementar e verificar o seletor Triple C, a apresentação Clínica e a porta Corporate, sem autenticação paralela ou publicação.
+- [ ] Receber o endereço definitivo Corporate e o endereço de recuperação do sistema Replit; acesso externo bloqueado até configuração.
 - [x] Revisar avisos de testes e ações sensíveis no projeto atual, preservar serviços e dados e verificar notebook/celular sem publicar.
 - [x] Acrescentar acesso visual local “PAXHOME · em desenvolvimento” ao portal do paciente, sem navegação externa, conexão de serviços ou gravação de dados.
 - [x] Transformar a página em apresentação privada de conceito, com narrativa aspiracional integrada e sem etiquetas repetidas de disponibilidade.

@@ -25,6 +25,7 @@ import { Brand, BrandArtwork, SharePaxmedInviteButton, ShareSiteButton } from "@
 import { AudienceCapsule, B2cSubdivisionStage, type AudienceProfile } from "@/components/b2c-switcher";
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
 import { ReportExplainer } from "@/components/report-explainer";
+import { CorporatePanel, TripleCSelector, type TripleCDoor } from "@/components/triple-c";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
@@ -33,10 +34,10 @@ import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PAXCARE | A sua história de saúde, finalmente inteira" },
-      { name: "description", content: "Uma experiência pessoal e integrada para reunir exames, laudos, rotina, protocolos e relações de cuidado em uma única história." },
-      { property: "og:title", content: "PAXCARE | Sua saúde, em perfeita continuidade" },
-      { property: "og:description", content: "Uma nova forma de viver a sua história de saúde: mais clara para você, mais inteira para quem cuida de você." },
+      { title: "PAXCARE | Triple C — Cliente, Clínica e Corporate" },
+      { name: "description", content: "Conheça as portas Cliente, Clínica e Corporate do PAXCARE, preservando sua história de saúde e a conexão com o ecossistema PAXMED." },
+      { property: "og:title", content: "PAXCARE | Triple C — Cliente, Clínica e Corporate" },
+      { property: "og:description", content: "Uma experiência de cuidado contínuo para pacientes e médicos, conexão com clínicas e a visão institucional PAXCARE Corporate." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -72,6 +73,7 @@ const HERO_FUNCTIONS = [
 export function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [audience, setAudience] = useState<AudienceProfile>("paciente");
+  const [door, setDoor] = useState<TripleCDoor>("cliente");
   const [paxhomeOpen, setPaxhomeOpen] = useState(false);
   const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
   const [featurePaused, setFeaturePaused] = useState(false);
@@ -159,6 +161,8 @@ export function Index() {
           <div className="hero-texture" aria-hidden="true" />
           <div className="page-width hero-inner">
             <div className="hero-copy">
+              <TripleCSelector active={door} onSelect={setDoor} />
+              <div id="door-panel-cliente" role="tabpanel" aria-labelledby="door-cliente" hidden={door !== "cliente"}>
               <div className="hero-audience-bar">
                 <AudienceCapsule active={audience} onSelect={handleHeroAudienceSwitch} />
               </div>
@@ -170,6 +174,18 @@ export function Index() {
                 <Button asChild variant="quiet"><a href={PATIENT_AREA_URL}>Explorar o portal <ArrowRight size={16} /></a></Button>
               </div>
               <div className="hero-human-note"><Heart size={15} /><span>Mais do que organizar informações. Uma nova forma de cuidar da sua história.</span></div>
+              </div>
+              <div id="door-panel-clinica" role="tabpanel" aria-labelledby="door-clinica" hidden={door !== "clinica"} className="triple-c-clinic">
+                <span className="eyebrow hero-eyebrow"><span /> CLÍNICAS, CONSULTÓRIOS E EMPRESAS DE SAÚDE</span>
+                <h2>Clínica.<br /><em>O cuidado em conexão.</em></h2>
+                <p>O ecossistema PAXMED conecta a experiência institucional das clínicas à história pessoal de cuidado no PAXCARE.</p>
+                <div className="triple-c-specialties"><span>PAXMED Medical</span><span>PAXMED Odonto</span><span>PAXMED Físio</span><span>PAXMED Estética</span></div>
+                <p className="triple-c-clinic-future">Uma visão para estas e outras categorias profissionais.</p>
+                <div className="hero-actions"><Button asChild variant="champagne"><a href={PAXMED_SITE_URL} target="_blank" rel="noopener noreferrer">Conhecer o PAXMED <ArrowUpRight size={16} /></a></Button><Button asChild variant="quiet"><a href="#paxmed">Explorar a conexão <ArrowDown size={16} /></a></Button></div>
+              </div>
+              <div id="door-panel-corporate" role="tabpanel" aria-labelledby="door-corporate" hidden={door !== "corporate"}>
+                {door === "corporate" && <CorporatePanel />}
+              </div>
             </div>
             <figure className="hero-art">
               <div className="hero-symbol-stage">

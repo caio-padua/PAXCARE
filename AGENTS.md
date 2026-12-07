@@ -34,5 +34,7 @@ use the editor.
 - Keep demonstrations client-side and do not simulate connected authentication or clinical operations; avoid repeated status labels, per-section warnings and access-pending modals in the experience.
 - Place local-only identity, file and sharing disclosures beside the relevant action; disclose the existing real AI text submission before sending, without changing server contracts or security checks.
 - Define visual styles and semantic color tokens in src/styles.css; use the shared Button variants for interactive controls.
+- Implement institutional doors as client-side panels in the index, preserving the patient/doctor routes and all existing destinations; this keeps the presentation intact.
+- Corporate credentials are entered only on the externally owned service, never collected by the presentation; public HTTPS destinations are configured through VITE_PAXCARE_CORPORATE_URL and VITE_PAXCARE_CORPORATE_RECOVERY_URL to avoid parallel auth or provisional URLs.
 - Keep the PAXHOME preview disclosure in the patient portal presentation client-side with transient React state only; this isolates the future integration from navigation, network calls and persistent data.
 - Preserve the approved PAX CARE symbol's drawing, colors, relief and proportions. Prefer a verified transparent original; otherwise remove only the background from the approved bitmap, then verify clean edges on light and dark backgrounds. Keep brand bitmaps and the existing lifestyle photo until their placement is decided.
