@@ -1,4 +1,11 @@
 # PAXCARE
+- [x] Auditar e extrair os componentes visuais reais do Manager no commit 7192c5e3, sem copiar credenciais, dados ou código backend sensível.
+- [x] Criar demonstração navegável isolada com abas classificadas, dados de teste identificados e sem ações de produção.
+- [x] Priorizar cofre, documentos, evolução, convites, compartilhamento revogável, rotina, comunicação, conta e planos, preservando categorias do Instituto Pádua separadas.
+- [x] Manter Essencial e Integral; apresentar Premium e Exclusive somente como rascunho comercial identificado, sem oferta ou cobrança.
+- [x] Preparar catálogo Corporate configurável para futuro endpoint público read-only, sem declarar integração ativa.
+- [x] Adicionar ferramentas, créditos e segurança sem remover menus, conteúdo, imagens ou animações.
+- [x] Executar testes, build e verificação desktop/celular; registrar rastreabilidade e bloqueios, sem publicar.
 - [x] Implementar e verificar o seletor Triple C, a apresentação Clínica e a porta Corporate, sem autenticação paralela ou publicação.
 - [ ] Receber o endereço definitivo Corporate e o endereço de recuperação do sistema Replit; acesso externo bloqueado até configuração.
 - [x] Revisar avisos de testes e ações sensíveis no projeto atual, preservar serviços e dados e verificar notebook/celular sem publicar.

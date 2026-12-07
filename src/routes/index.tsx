@@ -26,6 +26,7 @@ import { B2cSubdivisionStage, type AudienceProfile } from "@/components/b2c-swit
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
 import { ReportExplainer } from "@/components/report-explainer";
 import { CorporatePanel, TripleCSelector, type TripleCDoor } from "@/components/triple-c";
+import { ManagerShowcase, PaxcareCommercialSections } from "@/components/manager-showcase";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
@@ -324,6 +325,8 @@ export function Index() {
           </div>
         </section>
 
+        <ManagerShowcase portalUrl={PATIENT_AREA_URL} />
+
         <section id="para-voce" className="section b2c-section" aria-labelledby="b2c-title">
           <div className="page-width">
             <div className="editorial-heading" data-reveal>
@@ -390,6 +393,8 @@ export function Index() {
           </div>
         </section>
 
+        <PaxcareCommercialSections />
+
         <section id="acesso" className="section access-section" aria-labelledby="access-title">
           <div className="access-glow" aria-hidden="true" />
           <div className="page-width access-grid">
@@ -428,7 +433,14 @@ export function Index() {
 
       <footer className="site-footer">
         <div className="page-width footer-main">
-          <div><Brand footer /><p>Sua saúde, com você.</p></div>
+          <div>
+            <Brand footer />
+            <p>Sua saúde, com você.</p>
+            <nav className="footer-resource-links" aria-label="Recursos da demonstração">
+              <span>EXPLORAR A PRÉVIA</span>
+              <div><a href="#demonstracao">Portal</a><a href="#ferramentas">Ferramentas</a><a href="#creditos">Créditos</a><a href="#seguranca">Segurança</a></div>
+            </nav>
+          </div>
           <nav className="footer-links" aria-label="Links do rodapé">
             {NAV_LINKS.map((item) =>
               item.internalTo ? (

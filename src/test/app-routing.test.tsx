@@ -37,11 +37,14 @@ describe("App routing", () => {
 });
 
 describe("PAXCARE private concept presentation", () => {
-  it("presents the aspirational narrative without repeated development, study or pending-access labels", async () => {
-    await renderRoute("/");
-    expect(screen.queryAllByText(/visão futura|em estudo|em desenvolvimento|acesso pendente/i).filter((element) => element.textContent !== "PAXHOME · em desenvolvimento")).toHaveLength(0);
+  it("keeps the main commercial narrative free of pending-access modals and draft prices", async () => {
+    const { container } = await renderRoute("/");
+    expect(screen.queryByText(/acesso pendente/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(screen.queryByText(/R\$\s*\d/)).not.toBeInTheDocument();
+    const currentPlans = container.querySelector("#planos") as HTMLElement;
+    expect(within(currentPlans).queryByText(/R\$\s*\d/)).not.toBeInTheDocument();
+    expect(within(currentPlans).getByText("Essencial")).toBeInTheDocument();
+    expect(within(currentPlans).getByText("Integral")).toBeInTheDocument();
   });
 
   it("switches exam categories and opens the consultation PDF presentation", () => {
@@ -87,8 +90,9 @@ describe("PAXCARE private concept presentation", () => {
   });
 
   it("uses portal navigation instead of simulating authentication", async () => {
-    await renderRoute("/");
-    expect(screen.queryByLabelText(/e-mail|senha|cpf/i)).not.toBeInTheDocument();
+    const { container } = await renderRoute("/");
+    const hero = container.querySelector(".hero") as HTMLElement;
+    expect(within(hero).queryByLabelText(/e-mail|senha|cpf/i)).not.toBeInTheDocument();
     const entry = screen.getByRole("link", { name: /Entrar na experiência/i });
     expect(entry).toHaveAttribute("href", "https://paxmed.com.br/area");
   });
