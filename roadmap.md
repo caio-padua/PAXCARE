@@ -1,7 +1,7 @@
 # PAXCARE
 - [x] Revisar linguagem da apresentação sem avisos repetidos, preservando limites junto às ações sensíveis.
 - [x] Conferir categorias e preços no GitHub do Manager e verificar regressões desktop/celular.
-- [ ] Receber aprovação dos preços mensais para exibir valores na seção principal de planos.
+- [x] Receber aprovação dos preços mensais e exibir os quatro valores na seção principal de planos, sem ativar cobrança.
 - [x] Registrar baseline 75ffc7c e evoluir hero, narrativa B2C, jornadas Cliente/Clínica/Corporate e microcopy sem remover conteúdo ou funcionalidades.
 - [x] Corrigir “Clinic” para “Clínica”, revisar SEO/canonical das duas rotas e acrescentar FAQ progressiva sem duplicar menus.
 - [x] Refinar hierarquia, contraste, mobile, teclado e reduced motion, preservando imagens, animações, 17 abas e âncoras.

@@ -37,12 +37,16 @@ describe("App routing", () => {
 });
 
 describe("PAXCARE private concept presentation", () => {
-  it("keeps the main commercial narrative free of pending-access modals and draft prices", async () => {
+  it("shows the four approved monthly prices without pending-access modals", async () => {
     const { container } = await renderRoute("/");
     expect(screen.queryByText(/acesso pendente/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     const currentPlans = container.querySelector("#planos") as HTMLElement;
-    expect(within(currentPlans).queryByText(/R\$\s*\d/)).not.toBeInTheDocument();
+    for (const [key, price] of [["essencial", "R$ 0,00"], ["integral", "R$ 19,90"], ["premium", "R$ 39,90"], ["exclusive", "R$ 79,90"]] as const) {
+      const card = within(currentPlans).getByTestId(`commercial-plan-${key}`);
+      expect(within(card).getByText(price)).toBeInTheDocument();
+      expect(within(card).getByText("/mês")).toBeInTheDocument();
+    }
     expect(within(currentPlans).getByText("Essencial")).toBeInTheDocument();
     expect(within(currentPlans).getByText("Integral")).toBeInTheDocument();
   });

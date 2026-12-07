@@ -395,7 +395,7 @@ function PlansPanel({ portalUrl }: { portalUrl: string }) {
           </article>
         ))}
       </div>
-      <p className="manager-catalog-note">Valores de referência para avaliação. Contratação, limites e condições comerciais devem ser conferidos no portal; esta página não efetua cobranças.</p>
+      <p className="manager-catalog-note">Preços mensais. Consulte composição, limites e condições no portal; esta página não efetua cobranças.</p>
       <PortalLink url={portalUrl}>Consultar conta no portal</PortalLink>
     </div>
   );

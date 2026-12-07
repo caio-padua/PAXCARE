@@ -68,7 +68,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "Como planos, créditos e valores devem ser interpretados?",
-    answer: "Plano define a composição comercial; créditos de IA representam quantidades de uso. Os valores apresentados são referências para avaliação. Confira preços, franquias, excedentes e descontos no portal antes de contratar; esta página não efetua cobranças.",
+    answer: "Plano define a composição comercial; créditos de IA representam quantidades de uso. Os preços apresentados são mensais. Confira preços, franquias, excedentes e descontos no portal antes de contratar; esta página não efetua cobranças.",
   },
   {
     question: "A explicação de laudos substitui uma consulta?",

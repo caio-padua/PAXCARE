@@ -27,6 +27,7 @@ import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPrevi
 import { ReportExplainer } from "@/components/report-explainer";
 import { CorporatePanel, TripleCSelector, type TripleCDoor } from "@/components/triple-c";
 import { ManagerShowcase, PaxcareCommercialSections } from "@/components/manager-showcase";
+import { DRAFT_PLANS, formatDraftPrice } from "@/lib/paxcare-portal";
 import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
@@ -379,20 +380,18 @@ export function Index() {
 
         <section id="planos" className="section plans-section" aria-labelledby="plans-title">
           <div className="page-width">
-            <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Comece pelo essencial.<br /><em>Avance quando fizer sentido.</em></h2><p>Essencial e Integral apresentam duas formas de viver o PAXCARE: organização para começar e continuidade para ampliar sua experiência.</p></div>
+            <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Comece pelo essencial.<br /><em>Avance quando fizer sentido.</em></h2><p>Essencial, Integral, Premium e Exclusive: organização para começar e possibilidades para ampliar sua experiência.</p></div>
             <div className="plans-grid" data-reveal>
-              <article className="plan-card">
-                <div className="plan-topline"><BrandArtwork compact /><span>01</span></div>
-                <h3>Essencial</h3><p className="plan-description">Para organizar a sua história e trazer mais leveza ao cuidado de todos os dias.</p>
-                <ul><li><Check size={15} /> Exames, evolução e arquivos</li><li><Check size={15} /> Medicamentos, suplementos e lembretes</li><li><Check size={15} /> Registros e compartilhamento</li></ul>
-                <Button asChild variant="outline"><a href={PATIENT_AREA_URL}>Conhecer o Essencial <ArrowRight size={15} /></a></Button>
-              </article>
-              <article className="plan-card plan-featured">
-                <div className="plan-topline"><BrandArtwork compact /><span>02</span></div>
-                <h3>Integral</h3><p className="plan-description">Para viver toda a experiência, com cada detalhe da sua jornada em perfeita continuidade.</p>
-                <ul><li><Check size={15} /> Toda a experiência Essencial</li><li><Check size={15} /> Comparativo de laudos e protocolos</li><li><Check size={15} /> Conexão com o universo PAXMED</li></ul>
-                <Button asChild variant="champagne"><a href={PATIENT_AREA_URL}>Explorar o Integral <ArrowRight size={15} /></a></Button>
-              </article>
+              {DRAFT_PLANS.map((plan, index) => (
+                <article className={`plan-card ${plan.key === "integral" ? "plan-featured" : ""}`} key={plan.key} data-testid={`commercial-plan-${plan.key}`}>
+                  <div className="plan-topline"><BrandArtwork compact /><span>{String(index + 1).padStart(2, "0")}</span></div>
+                  <h3>{plan.name}</h3>
+                  <p className="plan-description">{plan.key === "essencial" ? "Para organizar a sua história e trazer mais leveza ao cuidado de todos os dias." : plan.key === "integral" ? "Para viver toda a experiência, com cada detalhe da sua jornada em perfeita continuidade." : plan.description}</p>
+                  <div className="commercial-plan-price"><strong>{formatDraftPrice(plan.priceCents)}</strong><span>/mês</span></div>
+                  <ul>{plan.benefits.map((benefit) => <li key={benefit}><Check size={15} />{benefit}</li>)}</ul>
+                  <Button asChild variant={plan.key === "integral" ? "champagne" : "outline"}><a href={PATIENT_AREA_URL}>{plan.key === "integral" ? "Explorar" : "Conhecer"} o {plan.name} <ArrowRight size={15} /></a></Button>
+                </article>
+              ))}
             </div>
           </div>
         </section>

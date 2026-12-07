@@ -456,6 +456,10 @@ h2 em { display: inline; }
 .plan-topline { display: flex; align-items: center; justify-content: space-between; color: var(--champagne-ink); font-size: 9px; font-weight: 650; letter-spacing: 1.8px; }
 .plan-card h3 { margin-top: 30px; font-size: 52px; }
 .plan-description { min-height: 82px; color: var(--muted-foreground); font-size: 12px; }
+.commercial-plan-price { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 14px; }
+.commercial-plan-price strong { font-family: var(--font-display); font-size: 42px; font-weight: 600; line-height: 1; }
+.commercial-plan-price span { color: var(--muted-foreground); font-size: 12px; }
+.plan-featured .commercial-plan-price span { color: var(--on-dark-muted); }
 .plan-card ul { list-style: none; padding: 24px 0; margin: 10px 0 30px; display: grid; gap: 15px; border-top: 1px solid var(--border); }
 .plan-card li { display: flex; align-items: center; gap: 10px; font-size: 11px; }
 .plan-card li svg { color: var(--champagne-ink); }
