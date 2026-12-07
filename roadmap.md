@@ -1,4 +1,11 @@
 # PAXCARE
+- [x] Registrar baseline 75ffc7c e evoluir hero, narrativa B2C, jornadas Cliente/Clínica/Corporate e microcopy sem remover conteúdo ou funcionalidades.
+- [x] Corrigir “Clinic” para “Clínica”, revisar SEO/canonical das duas rotas e acrescentar FAQ progressiva sem duplicar menus.
+- [x] Refinar hierarquia, contraste, mobile, teclado e reduced motion, preservando imagens, animações, 17 abas e âncoras.
+- [x] Auditar o explicador server-side existente e documentar dependência e migração futura para o Manager, sem alterar seu fluxo ou contrato.
+- [x] Executar regressões, build/typecheck, links e testes desktop/celular; documentar diff, Kaizens, riscos, evidências e commit final sem publicar.
+- [ ] Migrar o explicador para o Manager somente após endpoint e contrato real validado; dependência externa documentada.
+- [ ] Ativar catálogo oficial e cobrança somente após API pública Corporate e regras comerciais confirmadas.
 - [x] Auditar e extrair os componentes visuais reais do Manager no commit 7192c5e3, sem copiar credenciais, dados ou código backend sensível.
 - [x] Criar demonstração navegável isolada com abas classificadas, dados de teste identificados e sem ações de produção.
 - [x] Priorizar cofre, documentos, evolução, convites, compartilhamento revogável, rotina, comunicação, conta e planos, preservando categorias do Instituto Pádua separadas.
@@ -21,5 +28,5 @@
 - [x] Apontar todos os acessos do paciente — inclusive a moldura do portal e o botão "Descobrir essa experiência" — para https://paxmed.com.br/area e o item PAXMED do menu para https://paxmed.com.br em nova aba.
 - [x] Reforçar a narrativa de facilidades (fim de envelopes/sacolinhas, múltiplos logins e portais de laboratórios) e acrescentar a página exclusiva da Área do Médico (`/medicos`) com adesão simples (Nome, CRM, CPF), toggles de liberação do paciente e Círculo de Médicos Renomados conectado ao PAXMED.
 - [x] Gerar e entregar o arquivo ZIP completo (`PAXCARE-kit.zip`) em Arquivos com identidade visual, layout, frases de desejo, estratégia do Círculo e código-fonte limpo para Replit, Gemini e chat.
-- [ ] Confirmar a conexão segura de https://paxmed.com.br/area: o teste desta sandbox falhou no handshake TLS.
+- [x] Confirmar resposta pública de https://paxmed.com.br e https://paxmed.com.br/area: ambos responderam HTTP 200 nesta sandbox, sem testar autenticação.
 - [ ] Publicar somente após aprovação explícita do Dr. Caio.

@@ -45,8 +45,9 @@ export function AudienceCapsule({ active, onSelect, mode = "switch" }: AudienceC
   return (
     <div className="audience-capsule" role="tablist" aria-label="Escolher experiência PAXCARE B2C">
       <span className={`audience-thumb ${isDoctor ? "is-doctor" : ""}`} aria-hidden="true" />
-      <button
+      <Button
         type="button"
+        variant="quiet"
         role="tab"
         aria-selected={!isDoctor}
         className={`audience-pill-btn ${!isDoctor ? "is-active" : ""}`}
@@ -54,9 +55,10 @@ export function AudienceCapsule({ active, onSelect, mode = "switch" }: AudienceC
       >
         <User size={14} />
         <span>Cliente Paciente</span>
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
+        variant="quiet"
         role="tab"
         aria-selected={isDoctor}
         className={`audience-pill-btn ${isDoctor ? "is-active" : ""}`}
@@ -64,7 +66,7 @@ export function AudienceCapsule({ active, onSelect, mode = "switch" }: AudienceC
       >
         <Stethoscope size={14} />
         <span>Cliente Médico</span>
-      </button>
+      </Button>
     </div>
   );
 }
@@ -91,11 +93,11 @@ const PROFILE_CONTENT: Record<
     title: "Sua história inteira,",
     emphasis: "sem sacolinhas nem logins perdidos.",
     summary:
-      "Para você, pessoa física, reunir exames de qualquer laboratório, acompanhar medicamentos e suplementos, traduzir laudos e decidir por toggles o que cada profissional pode visualizar.",
+      "Comece pelos exames e registros que já estão com você, sem depender de uma clínica. Reúna resultados de diferentes lugares, acompanhe sua rotina e escolha por categoria o que compartilhar com cada profissional.",
     highlights: [
-      "Exames de vários laboratórios em linha do tempo",
+      "Exames de vários laboratórios em uma linha do tempo",
       "Rotina de medicamentos, creatina e whey",
-      "Controle por toggles para compartilhar com seu médico",
+      "Compartilhamento por categoria, com prazo e revogação",
     ],
   },
   medico: {
@@ -104,7 +106,7 @@ const PROFILE_CONTENT: Record<
     title: "Os exames do seu paciente,",
     emphasis: "acessados como médico pessoa física.",
     summary:
-      "Você não precisa de contrato empresarial nem implantar um sistema de clínica para começar. Com adesão individual por Nome, CRM e CPF, abre os exames liberados de múltiplos laboratórios e entra no PAXCARE Medical Members.",
+      "A proposta para médicos pessoa física não exige a implantação de um sistema empresarial. Com identificação por Nome, CRM e CPF, você acessa somente os exames autorizados pelo paciente e pode conhecer o PAXCARE Medical Members.",
     highlights: [
       "Adesão individual PF com Nome, CRM e CPF",
       "Resultados de múltiplos laboratórios em uma única tela",
@@ -167,8 +169,9 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
         <div className="b2c-architecture-stack">
           <div className="b2c-group-label">PAXCARE · B2C (PESSOA FÍSICA)</div>
           <div className="b2c-doors-pair">
-            <button
+            <Button
               type="button"
+              variant="quiet"
               className={`b2c-door-card ${!isDoctor ? "is-selected" : ""}`}
               onClick={() => onSelect("paciente")}
               aria-pressed={!isDoctor}
@@ -179,10 +182,11 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
               </div>
               <h4>Cliente Paciente</h4>
               <p>Cofre pessoal, exames de vários laboratórios, rotina e compartilhamento.</p>
-            </button>
+            </Button>
 
-            <button
+            <Button
               type="button"
+              variant="quiet"
               className={`b2c-door-card ${isDoctor ? "is-selected" : ""}`}
               onClick={() => onSelect("medico")}
               aria-pressed={isDoctor}
@@ -193,7 +197,7 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
               </div>
               <h4>Cliente Médico</h4>
               <p>Acesso individual por CPF e CRM aos exames liberados e ao PAXCARE Medical Members.</p>
-            </button>
+            </Button>
           </div>
 
           <div className="b2c-pj-bridge">

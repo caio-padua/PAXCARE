@@ -27,6 +27,7 @@ import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPrevi
 import { ReportExplainer } from "@/components/report-explainer";
 import { CorporatePanel, TripleCSelector, type TripleCDoor } from "@/components/triple-c";
 import { ManagerShowcase, PaxcareCommercialSections } from "@/components/manager-showcase";
+import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
@@ -35,13 +36,15 @@ import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PAXCARE | Cliente, Clinic e Corporate" },
-      { name: "description", content: "Conheça as portas Cliente, Clínica e Corporate do PAXCARE, preservando sua história de saúde e a conexão com o ecossistema PAXMED." },
-      { property: "og:title", content: "PAXCARE | Cliente, Clinic e Corporate" },
-      { property: "og:description", content: "Uma experiência de cuidado contínuo para pacientes e médicos, conexão com clínicas e a visão institucional PAXCARE Corporate." },
+      { title: "PAXCARE | Sua saúde tem uma história. Agora, tem um lugar." },
+      { name: "description", content: "Organize exames, laudos e registros de saúde em um só ambiente, acompanhe sua evolução e compartilhe por escolha com médicos e clínicas." },
+      { property: "og:title", content: "PAXCARE | Sua saúde tem uma história. Agora, tem um lugar." },
+      { property: "og:description", content: "Autonomia para organizar sua saúde, continuidade para acompanhar sua evolução e conexão autorizada com médicos e clínicas." },
+      { property: "og:url", content: "https://paxcare.com.br/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://paxcare.com.br/" }],
   }),
   component: Index,
 });
@@ -157,14 +160,14 @@ export function Index() {
             <div className="hero-copy">
               <TripleCSelector active={door} onSelect={setDoor} />
               <div id="door-panel-cliente" role="tabpanel" aria-labelledby="door-cliente" hidden={door !== "cliente"}>
-              <span className="eyebrow hero-eyebrow"><span /> SUA SAÚDE, EM PERFEITA CONTINUIDADE</span>
-              <h1 id="hero-title">A sua história de saúde,<br /><em>finalmente inteira.</em></h1>
-              <p>Dos exames que atravessam os anos aos pequenos rituais de todos os dias, o PAXCARE reúne o que importa para você viver o cuidado com mais clareza, presença e tranquilidade.</p>
+              <span className="eyebrow hero-eyebrow"><span /> PARA PACIENTES E MÉDICOS, EM PERFEITA CONTINUIDADE</span>
+              <h1 id="hero-title">Sua saúde tem uma história.<br /><em>Agora, ela tem um lugar.</em></h1>
+              <p>Organize exames, laudos e registros de saúde em um só ambiente. Acompanhe sua evolução e compartilhe o que você escolher com quem cuida de você.</p>
               <div className="hero-actions">
-                <Button asChild variant="champagne"><a href={PATIENT_AREA_URL}>Descobrir essa experiência <ArrowDown size={16} /></a></Button>
+                <Button asChild variant="champagne"><a href="#visao">Conhecer o PAXCARE <ArrowDown size={16} /></a></Button>
                 <Button asChild variant="quiet"><a href={PATIENT_AREA_URL}>Explorar o portal <ArrowRight size={16} /></a></Button>
               </div>
-              <div className="hero-human-note"><Heart size={15} /><span>Mais do que organizar informações. Uma nova forma de cuidar da sua história.</span></div>
+              <div className="hero-human-note"><Heart size={15} /><span>Comece pelos documentos que já são seus. Conecte médicos e clínicas somente quando fizer sentido.</span></div>
               </div>
               <div id="door-panel-clinica" role="tabpanel" aria-labelledby="door-clinica" hidden={door !== "clinica"} className="triple-c-clinic">
                 <span className="eyebrow hero-eyebrow"><span /> CLÍNICAS, CONSULTÓRIOS E EMPRESAS DE SAÚDE</span>
@@ -230,7 +233,7 @@ export function Index() {
                 <img src={consultaPhoto.url} alt="Médico brasileiro sorrindo ao ver o histórico completo do paciente de 45 a 50 anos no computador durante a consulta" width={1536} height={1024} loading="lazy" />
                 <figcaption>
                   <span>NA CONSULTA</span>
-                  <strong>O médico vê todo o seu histórico na tela, pronto para fechar o diagnóstico.</strong>
+                  <strong>O médico encontra o histórico autorizado na tela, com contexto para conduzir a avaliação.</strong>
                 </figcaption>
               </figure>
               <figure className="editorial-photo-card editorial-photo-secondary">
@@ -244,9 +247,10 @@ export function Index() {
             <div className="fragment-grid" data-reveal>
               <article><span className="fragment-number">01</span><FileText size={22} /><h3>Adeus pacotes, envelopes e sacolinhas</h3><p>Chega de carregar exames misturados, datas desorganizadas, resultados perdidos ou procurar laudos em pastas espalhadas pelo celular.</p></article>
               <article><span className="fragment-number">02</span><CalendarDays size={22} /><h3>Sem logins e senhas de vários laboratórios</h3><p>Você não precisa mais lembrar acessos diferentes em cada empresa de exames — nem perder de vista medicamentos, creatina e whey no dia a dia.</p></article>
-              <article><span className="fragment-number">03</span><Stethoscope size={22} /><h3>O médico de outra clínica vê tudo junto</h3><p>Sem precisar entrar em portais de diferentes laboratórios para juntar exames e fechar o diagnóstico: você entrega o contexto inteiro em segundos.</p></article>
+              <article><span className="fragment-number">03</span><Stethoscope size={22} /><h3>O médico de outra clínica vê o que você autorizou</h3><p>Em vez de reunir resultados em diferentes portais, você compartilha as categorias escolhidas e apresenta uma sequência organizada para a avaliação profissional.</p></article>
             </div>
             <div className="continuity-statement" data-reveal><HeartHandshake size={30} /><p>O PAXCARE aproxima esses fragmentos para que a sua história possa, enfim, <strong>caminhar junto com você.</strong></p></div>
+            <AutonomyPanel />
           </div>
         </section>
 
@@ -332,9 +336,9 @@ export function Index() {
             <div className="editorial-heading" data-reveal>
               <div>
                 <span className="eyebrow">PAXCARE B2C · PESSOA FÍSICA</span>
-                <h2 id="b2c-title">Um ecossistema pessoal.<br /><em>Dois olhares na mesma consulta.</em></h2>
+                <h2 id="b2c-title">Duas pessoas. Uma história compartilhada <em>com permissão.</em></h2>
               </div>
-              <p>O PAXCARE nasce B2C para pessoas físicas: o paciente que carrega sua história e o médico pessoa física que recebe os exames liberados em segundos — enquanto clínicas e empresas (PJ) se conectam pelo PAXMED.</p>
+              <p>Para o paciente, autonomia para reunir e acompanhar sua saúde. Para o médico pessoa física, acesso individual somente ao que foi autorizado. Clínicas e empresas se conectam pelo PAXMED, sem misturar essas jornadas.</p>
             </div>
             <div data-reveal>
               <B2cSubdivisionStage active={audience} onSelect={setAudience} />
@@ -347,8 +351,8 @@ export function Index() {
           <div className="page-width paxmed-grid">
             <div className="paxmed-copy" data-reveal>
               <span className="eyebrow">PESSOA FÍSICA (B2C) × PESSOA JURÍDICA (B2B)</span>
-              <h2 id="paxmed-title">PAXCARE para você e seu médico PF.<br /><em>PAXMED para clínicas e empresas.</em></h2>
-              <p>Enquanto o PAXCARE atende diretamente o paciente e o médico como pessoa física (B2C), o PAXMED é a plataforma adquirida pela pessoa jurídica — clínicas e serviços médicos que desejam operar com continuidade total.</p>
+              <h2 id="paxmed-title">PAXCARE para pessoas.<br /><em>PAXMED para clínicas e empresas.</em></h2>
+              <p>O PAXCARE cuida da experiência pessoal do paciente e do médico PF. O PAXMED atende clínicas e empresas de saúde que desejam organizar sua operação e, mediante autorização, conectar essa rotina à história que o paciente escolheu compartilhar.</p>
               <p>Apresente essa visão ao seu profissional e abra uma nova conversa sobre continuidade, contexto e uma relação mais próxima com a sua saúde.</p>
               <div className="paxmed-actions-stack">
                 <SharePaxmedInviteButton />
@@ -375,7 +379,7 @@ export function Index() {
 
         <section id="planos" className="section plans-section" aria-labelledby="plans-title">
           <div className="page-width">
-            <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Escolha como você quer<br /><em>viver a sua história.</em></h2><p>Duas formas de entrar no universo PAXCARE. A mesma essência: colocar você no centro do cuidado.</p></div>
+            <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Comece pelo essencial.<br /><em>Avance quando fizer sentido.</em></h2><p>Essencial e Integral apresentam duas formas de viver o PAXCARE. Valores, limites e condições oficiais pertencem ao catálogo Corporate e ao portal, nunca a estimativas desta vitrine.</p></div>
             <div className="plans-grid" data-reveal>
               <article className="plan-card">
                 <div className="plan-topline"><BrandArtwork compact /><span>01</span></div>
@@ -394,6 +398,7 @@ export function Index() {
         </section>
 
         <PaxcareCommercialSections />
+        <PaxcareFaq />
 
         <section id="acesso" className="section access-section" aria-labelledby="access-title">
           <div className="access-glow" aria-hidden="true" />
@@ -438,7 +443,7 @@ export function Index() {
             <p>Sua saúde, com você.</p>
             <nav className="footer-resource-links" aria-label="Recursos da demonstração">
               <span>EXPLORAR A PRÉVIA</span>
-              <div><a href="#demonstracao">Portal</a><a href="#ferramentas">Ferramentas</a><a href="#creditos">Créditos</a><a href="#seguranca">Segurança</a></div>
+              <div><a href="#autonomia">Autonomia</a><a href="#demonstracao">Portal</a><a href="#ferramentas">Ferramentas</a><a href="#creditos">Créditos</a><a href="#seguranca">Segurança</a><a href="#faq">Dúvidas</a></div>
             </nav>
           </div>
           <nav className="footer-links" aria-label="Links do rodapé">

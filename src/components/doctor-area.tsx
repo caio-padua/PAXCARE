@@ -142,9 +142,10 @@ export function DoctorAdhesionPreview() {
             {PERMISSION_ITEMS.map((item) => {
               const on = toggles[item.key];
               return (
-                <button
+                <Button
                   key={item.key}
                   type="button"
+                  variant="quiet"
                   role="switch"
                   aria-checked={on}
                   className={`doctor-toggle-row ${on ? "is-on" : ""}`}
@@ -152,7 +153,7 @@ export function DoctorAdhesionPreview() {
                 >
                   <span><strong>{item.label}</strong><small>{item.detail}</small></span>
                   <span className="doctor-switch-track" aria-hidden="true"><i /></span>
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -205,7 +206,7 @@ export function DoctorAdhesionPreview() {
 
           <div className="preview-bottom-row">
             <span><FileCheck2 size={15} /> Tudo na palma da mão ou no computador</span>
-            <span><Sparkles size={14} /> Pronto para fechar o diagnóstico</span>
+            <span><Sparkles size={14} /> Contexto organizado para a avaliação médica</span>
           </div>
         </div>
       </div>
@@ -221,10 +222,10 @@ export const FOUNDER_CHAIRS = [
 ];
 
 export const CIRCLE_TIERS = [
-  { level: "01", name: "Médico Fundador", seats: "12 cadeiras numeradas", invites: "5 convites exclusivos", benefit: "Condição fundadora preferencial, acesso primeiro a cada nova ferramenta e voz na evolução do ecossistema PAXCARE ↔ PAXMED." },
-  { level: "02", name: "Médico Patrono", seats: "Convidado por um Fundador", invites: "3 convites exclusivos", benefit: "Desconto preferencial no PAXMED, acesso antecipado às ferramentas e selo numerado PAXCARE Medical Members." },
-  { level: "03", name: "Médico Membro", seats: "Convidado por um Patrono", invites: "1 convite exclusivo", benefit: "Condição especial de adesão no primeiro ano, acesso antecipado e integração direta com pacientes PAXCARE." },
-  { level: "04", name: "Convidado pelo Paciente", seats: "Acesso via link do paciente", invites: "Entrada imediata nos exames", benefit: "Visualiza na hora os exames liberados pelo paciente e pode solicitar ingresso no PAXCARE Medical Members." },
+  { level: "01", name: "Médico Fundador", seats: "12 cadeiras numeradas", invites: "5 convites no modelo apresentado", benefit: "Participação na evolução do ecossistema e condições definidas no programa quando publicadas." },
+  { level: "02", name: "Médico Patrono", seats: "Convidado por um Fundador", invites: "3 convites no modelo apresentado", benefit: "Convites para colegas e acesso às ferramentas conforme disponibilidade confirmada." },
+  { level: "03", name: "Médico Membro", seats: "Convidado por um Patrono", invites: "1 convite no modelo apresentado", benefit: "Integração com pacientes PAXCARE e condições de adesão apresentadas no catálogo oficial." },
+  { level: "04", name: "Convidado pelo Paciente", seats: "Acesso via link do paciente", invites: "Acesso às categorias autorizadas", benefit: "Visualiza os exames liberados pelo paciente e pode conhecer o PAXCARE Medical Members." },
 ];
 
 export function CircleTiersGrid() {

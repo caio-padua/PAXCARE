@@ -5,7 +5,7 @@ import { corporateAccessConfig } from "@/lib/corporate-access";
 export type TripleCDoor = "cliente" | "clinica" | "corporate";
 const DOORS = [
   { id: "cliente", label: "Cliente", Icon: UserRound },
-  { id: "clinica", label: "Clinic", Icon: Building2 },
+  { id: "clinica", label: "Clínica", Icon: Building2 },
   { id: "corporate", label: "Corporate", Icon: BriefcaseBusiness },
 ] as const;
 

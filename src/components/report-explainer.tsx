@@ -47,7 +47,10 @@ export function ReportExplainer() {
         | null;
 
       if (!response.ok) {
-        setError(data?.error ?? "Não foi possível analisar o laudo neste momento. Tente novamente.");
+        const serviceUnavailable = response.status === 401 || response.status === 402 || response.status === 403;
+        setError(serviceUnavailable
+          ? "O serviço de explicação está indisponível neste momento. Tente novamente mais tarde; seus dados não precisam ser reenviados agora."
+          : data?.error ?? "Não foi possível analisar o laudo neste momento. Tente novamente.");
         return;
       }
 

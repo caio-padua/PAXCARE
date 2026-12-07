@@ -151,7 +151,7 @@ function UploadPanel() {
       </section>
       <section className="panel-3d manager-list-panel" aria-label="Arquivos de teste selecionados">
         <h4>Arquivos nesta prévia</h4>
-        {files.length === 0 && <p>Nenhum arquivo de teste selecionado.</p>}
+        {files.length === 0 && <p>Quando você adicionar um arquivo fictício, o nome dele aparecerá aqui somente nesta sessão.</p>}
         {files.map((file) => (
           <div className="concave-3d manager-list-row" key={file.id}>
             <FileText size={17} /><span><strong>{file.name}</strong><small>{file.kind} · não enviado</small></span>
@@ -232,7 +232,7 @@ function InvitePanel() {
         <Button type="submit" variant="care" disabled={!ready}>Criar prévia do convite<ArrowRight size={15} /></Button>
       </form>
       <div className="manager-invite-list" aria-live="polite">
-        {invites.length === 0 && <p>Nenhum convite de teste criado.</p>}
+        {invites.length === 0 && <p>Comece com “Preencher com dados fictícios”. O convite de teste aparecerá aqui, sem gerar link ou envio.</p>}
         {invites.map((invite) => (
           <article className="concave-3d manager-invite-card" key={invite.id}>
             <div><strong>{invite.name}</strong><small>{invite.email} · acesso fictício de {invite.accessDays} dias</small><small>{SHARE_LABELS.filter(({ key }) => invite.categories[key]).map(({ label }) => label).join(" · ")}</small></div>
@@ -354,7 +354,7 @@ function CommunicationPanel({ portalUrl }: { portalUrl: string }) {
             <h4>Conversa com a clínica</h4>
             <p>As mensagens de cada clínica ficam separadas no portal. Aqui, o texto digitado aparece apenas nesta memória temporária.</p>
             <div className="concave-3d manager-message-history" aria-live="polite">
-              {messages.length === 0 && <span>Nenhuma mensagem de teste. Escreva abaixo para experimentar.</span>}
+              {messages.length === 0 && <span>Escreva uma mensagem fictícia para ver como a conversa se organiza. Nada será enviado.</span>}
               {messages.map((text, index) => <div className="bevel-3d" key={`${index}-${text}`}><span>Você · mensagem de teste não enviada</span><p>{text}</p></div>)}
             </div>
             <form onSubmit={sendLocalMessage} className="manager-message-form"><input aria-label="Mensagem de teste" value={message} maxLength={1000} onChange={(event) => setMessage(event.target.value)} placeholder="Escreva uma mensagem fictícia" /><Button type="submit" variant="care" size="icon" aria-label="Exibir mensagem de teste" disabled={!message.trim()}><Send size={16} /></Button></form>
@@ -426,6 +426,11 @@ export function ManagerShowcase({ portalUrl = DEFAULT_PORTAL_URL }: { portalUrl?
           <p>Componentes visuais extraídos do Manager na versão auditada, adaptados para navegação local. As abas informam sua origem e suas dependências — sem transformar todo o ecossistema em produto independente.</p>
         </div>
         <div className="manager-demo-disclosure" data-reveal><ShieldCheck size={17} /><p><strong>Demonstração com dados de teste.</strong> Use apenas informações fictícias. Sem autenticação, envio, cobrança, persistência ou ações de produção.</p></div>
+        <div className="manager-demo-legend" aria-label="Como interpretar a demonstração">
+          <span><strong>Nesta vitrine</strong>Interações locais para conhecer a experiência.</span>
+          <span><strong>No portal existente</strong>Fluxos reais conforme conta, vínculo e autorização.</span>
+          <span><strong>Em desenvolvimento</strong>Recursos futuros, sem oferta ou cobrança.</span>
+        </div>
         <div className="manager-demo-shell" data-reveal>
           <div className="manager-demo-sidebar">
             <div className="manager-demo-brand"><BrandArtwork compact /><span>PORTAL · PRÉVIA</span></div>
@@ -481,7 +486,7 @@ export function PaxcareCommercialSections() {
       <section id="ferramentas" className="section commercial-tools-section" aria-labelledby="tools-title">
         <div className="page-width">
           <div className="editorial-heading" data-reveal>
-            <div><span className="eyebrow">COMPARATIVO DE FERRAMENTAS</span><h2 id="tools-title">O que existe no desenho.<br /><em>O que ainda está por vir.</em></h2></div>
+            <div><span className="eyebrow">COMPARATIVO DE FERRAMENTAS</span><h2 id="tools-title">Compare possibilidades.<br /><em>Entenda o que ainda está por vir.</em></h2></div>
             <p>Todas as ferramentas abaixo estão em desenvolvimento. O plano indicado é apenas a referência encontrada ou uma composição em estudo — não confirma inclusão, disponibilidade ou cobrança.</p>
           </div>
           <div className="commercial-tool-grid" data-reveal>

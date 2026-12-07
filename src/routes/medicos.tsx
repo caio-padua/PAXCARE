@@ -21,13 +21,15 @@ import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
 export const Route = createFileRoute("/medicos")({
   head: () => ({
     meta: [
-      { title: "PAXCARE | Área do Médico e PAXCARE Medical Members" },
-      { name: "description", content: "Acesse os exames de múltiplos laboratórios compartilhados pelo seu paciente em segundos e conheça o PAXCARE Medical Members conectado ao PAXMED." },
-      { property: "og:title", content: "PAXCARE | Área do Médico" },
-      { property: "og:description", content: "Receba o convite do seu paciente, visualize exames unificados de diferentes laboratórios e integre-se ao ecossistema PAXMED." },
+      { title: "PAXCARE para Médicos | Exames compartilhados pelo paciente" },
+      { name: "description", content: "Veja como médicos pessoa física acessam somente os exames e documentos autorizados pelo paciente, com contexto para a consulta e conexão ao PAXMED." },
+      { property: "og:title", content: "PAXCARE para Médicos | Acesso individual por convite" },
+      { property: "og:description", content: "Uma jornada para médicos PF receberem exames autorizados de diferentes laboratórios, sem confundir acesso pessoal com a plataforma para clínicas." },
+      { property: "og:url", content: "https://paxcare.com.br/medicos" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://paxcare.com.br/medicos" }],
   }),
   component: MedicosPage,
 });
@@ -81,8 +83,8 @@ export function MedicosPage() {
             <span className="eyebrow hero-eyebrow"><span /> PAXCARE B2C · CLIENTE MÉDICO (PESSOA FÍSICA)</span>
             <h1 id="doctor-hero-title">Os exames do seu paciente, de todos os laboratórios, <em>na palma da sua mão.</em></h1>
             <p className="doctor-hero-lead">
-              Sem pacotes de papel, sem datas misturadas e sem precisar entrar em diferentes portais de laboratórios para fechar um diagnóstico.
-              No PAXCARE, você entra como médico pessoa física (CPF e CRM) — sem precisar contratar um sistema empresarial. Para clínicas e pessoas jurídicas (PJ), o ecossistema se conecta diretamente ao PAXMED.
+              Sem pacotes de papel, datas misturadas ou uma sequência de acessos a laboratórios para compreender o histórico compartilhado.
+              No PAXCARE, a jornada do médico pessoa física usa identificação por CPF e CRM e respeita as categorias autorizadas pelo paciente. Para clínicas e pessoas jurídicas, a conexão acontece pelo PAXMED.
             </p>
             <div className="doctor-two-ways">
               <article>
@@ -91,9 +93,9 @@ export function MedicosPage() {
                 <p>Quando o paciente chega com o PAXCARE, você percebe na hora: quem tem acesso a essa história organizada valoriza o seu tempo e o seu raciocínio clínico.</p>
               </article>
               <article>
-                <span>02 · ADESÃO SIMPLES E ACESSO IMEDIATO</span>
-                <h3>Nome, CRM e CPF. E a história inteira se abre.</h3>
-                <p>Aceite o convite em segundos e veja exatamente os exames, laudos, rotina e protocolos que o paciente autorizou pelos toggles de liberação.</p>
+                <span>02 · ADESÃO INDIVIDUAL E ACESSO AUTORIZADO</span>
+                <h3>Nome, CRM e CPF. Você vê o que foi autorizado.</h3>
+                <p>A jornada por convite reúne exames, laudos, rotina e protocolos somente nas categorias liberadas pelo paciente, sem simular verificação de identidade nesta prévia.</p>
               </article>
             </div>
             <figure className="doctor-hero-photo">
@@ -126,7 +128,7 @@ export function MedicosPage() {
                 <span className="eyebrow">PAXCARE MEDICAL MEMBERS</span>
                 <h2 id="circle-title">Quem tem acesso não precisa explicar. <em>O padrão aparece na consulta.</em></h2>
               </div>
-              <p>Um grupo selecionado de médicos membros que recebe acesso pioneiro ao PAXCARE e ao PAXMED, com cadeiras numeradas e poder de convidar colegas e pacientes para o ecossistema.</p>
+              <p>Um programa de relacionamento para médicos membros, apresentado com cadeiras numeradas e convites para colegas e pacientes. Regras, disponibilidade e condições de participação dependem de confirmação oficial.</p>
             </div>
             <div className="founder-chairs-grid">
               {FOUNDER_CHAIRS.map((chair) => (
@@ -147,9 +149,9 @@ export function MedicosPage() {
             <div className="editorial-heading">
               <div>
                 <span className="eyebrow">REDE EXCLUSIVA POR CONVITE · PAXCARE ↔ PAXMED</span>
-                <h2 id="hierarchy-title">Acesso por indicação, <em>novas possibilidades para quem chega primeiro.</em></h2>
+                <h2 id="hierarchy-title">Acesso por indicação, <em>relações que fortalecem o cuidado.</em></h2>
               </div>
-              <p>Médicos fundadores convidam colegas de confiança, formando uma árvore seleta de portadores do PAXCARE e do PAXMED — com acesso antecipado às ferramentas e condições preferenciais de desconto e créditos de uso no próprio sistema.</p>
+              <p>O modelo apresenta médicos convidando colegas de confiança e formando uma rede conectada ao PAXCARE e ao PAXMED. Ferramentas, benefícios, descontos e créditos só são considerados oficiais quando publicados no catálogo responsável.</p>
             </div>
             <CircleTiersGrid />
             <div className="doctor-paxmed-bridge">
@@ -163,9 +165,9 @@ export function MedicosPage() {
                   <a href={PAXMED_SITE_URL} target="_blank" rel="noopener noreferrer">Conhecer o site PAXMED <ArrowUpRight size={15} /></a>
                 </Button>
                 <div className="doctor-bridge-notes">
-                  <span><Award size={15} /> Acesso antecipado para pioneiros</span>
-                  <span><Users size={15} /> Convites exclusivos numerados</span>
-                  <span><HeartHandshake size={15} /> Descontos e créditos de uso no sistema</span>
+                  <span><Award size={15} /> Programa Medical Members por convite</span>
+                  <span><Users size={15} /> Convites numerados entre médicos</span>
+                  <span><HeartHandshake size={15} /> Condições comerciais somente quando confirmadas</span>
                 </div>
               </div>
             </div>

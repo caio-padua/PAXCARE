@@ -13,23 +13,19 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import symbolMark from "../assets/paxcare-symbol-isolated.png.asset.json";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Button } from "@/components/ui/button";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          O endereço pode ter mudado. Volte ao início para continuar conhecendo o PAXCARE.
         </p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+          <Button asChild variant="care"><Link to="/">Voltar ao início</Link></Button>
         </div>
       </div>
     </div>
@@ -47,27 +43,22 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Não foi possível abrir esta página
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Tente novamente. Se o problema continuar, volte ao início para seguir pelos demais conteúdos.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
+            variant="care"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+            Tentar novamente
+          </Button>
+          <Button asChild variant="outline"><a href="/">Voltar ao início</a></Button>
         </div>
       </div>
     </div>
@@ -83,7 +74,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "PAX CARE | Sua saúde, com você" },
-      { name: "description", content: "Seus exames, tratamentos e evolução em um só lugar. Conheça o PAX CARE." },
+      { name: "description", content: "Exames, laudos e registros de saúde organizados em um só ambiente, com compartilhamento escolhido por você." },
       { name: "author", content: "PAX CARE" },
       { property: "og:title", content: "PAX CARE | Sua saúde, com você" },
       { property: "og:description", content: "Sua história de saúde organizada. Seu cuidado, sem fronteiras." },
