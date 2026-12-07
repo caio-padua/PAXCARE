@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand, BrandArtwork, SharePaxmedInviteButton, ShareSiteButton } from "@/components/pax-care";
-import { AudienceCapsule, B2cSubdivisionStage, type AudienceProfile } from "@/components/b2c-switcher";
+import { B2cSubdivisionStage, type AudienceProfile } from "@/components/b2c-switcher";
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
 import { ReportExplainer } from "@/components/report-explainer";
 import { CorporatePanel, TripleCSelector, type TripleCDoor } from "@/components/triple-c";
@@ -34,9 +34,9 @@ import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PAXCARE | Triple C — Cliente, Clínica e Corporate" },
+      { title: "PAXCARE | Cliente, Clinic e Corporate" },
       { name: "description", content: "Conheça as portas Cliente, Clínica e Corporate do PAXCARE, preservando sua história de saúde e a conexão com o ecossistema PAXMED." },
-      { property: "og:title", content: "PAXCARE | Triple C — Cliente, Clínica e Corporate" },
+      { property: "og:title", content: "PAXCARE | Cliente, Clinic e Corporate" },
       { property: "og:description", content: "Uma experiência de cuidado contínuo para pacientes e médicos, conexão com clínicas e a visão institucional PAXCARE Corporate." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -85,13 +85,6 @@ export function Index() {
     }, 3200);
     return () => window.clearInterval(timer);
   }, [featurePaused]);
-
-  function handleHeroAudienceSwitch(profile: AudienceProfile) {
-    setAudience(profile);
-    if (profile === "medico") {
-      document.getElementById("para-voce")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -163,9 +156,6 @@ export function Index() {
             <div className="hero-copy">
               <TripleCSelector active={door} onSelect={setDoor} />
               <div id="door-panel-cliente" role="tabpanel" aria-labelledby="door-cliente" hidden={door !== "cliente"}>
-              <div className="hero-audience-bar">
-                <AudienceCapsule active={audience} onSelect={handleHeroAudienceSwitch} />
-              </div>
               <span className="eyebrow hero-eyebrow"><span /> SUA SAÚDE, EM PERFEITA CONTINUIDADE</span>
               <h1 id="hero-title">A sua história de saúde,<br /><em>finalmente inteira.</em></h1>
               <p>Dos exames que atravessam os anos aos pequenos rituais de todos os dias, o PAXCARE reúne o que importa para você viver o cuidado com mais clareza, presença e tranquilidade.</p>

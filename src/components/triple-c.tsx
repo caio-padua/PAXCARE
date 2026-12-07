@@ -6,17 +6,17 @@ import { corporateAccessConfig } from "@/lib/corporate-access";
 export type TripleCDoor = "cliente" | "clinica" | "corporate";
 const DOORS = [
   { id: "cliente", label: "Cliente", Icon: UserRound },
-  { id: "clinica", label: "Clínica", Icon: Building2 },
+  { id: "clinica", label: "Clinic", Icon: Building2 },
   { id: "corporate", label: "Corporate", Icon: BriefcaseBusiness },
 ] as const;
 
 export function TripleCSelector({ active, onSelect }: { active: TripleCDoor; onSelect: (door: TripleCDoor) => void }) {
   return (
-    <div className="triple-c-access">
-      <span className="triple-c-caption">TRIPLE C</span>
-      <div className="triple-c-selector" role="tablist" aria-label="Portas Triple C">
+    <div className="hero-audience-bar">
+      <div className="audience-capsule institutional-capsule" role="tablist" aria-label="Escolher acesso PAXCARE">
+        <span className={`audience-thumb institutional-thumb is-${active}`} aria-hidden="true" />
         {DOORS.map(({ id, label, Icon }) => (
-          <Button key={id} type="button" variant="champagne" role="tab" id={`door-${id}`} aria-selected={active === id} aria-controls={`door-panel-${id}`} className={`triple-c-segment ${active === id ? "is-selected" : ""}`} onClick={() => onSelect(id)}>
+          <Button key={id} type="button" variant="quiet" role="tab" id={`door-${id}`} aria-selected={active === id} aria-controls={`door-panel-${id}`} className={`audience-pill-btn ${active === id ? "is-active" : ""}`} onClick={() => onSelect(id)}>
             <Icon size={16} aria-hidden="true" /><span>{label}</span>
           </Button>
         ))}
