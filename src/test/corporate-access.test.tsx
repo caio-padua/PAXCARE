@@ -25,11 +25,10 @@ describe("Corporate integration boundaries", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const storageSpy = vi.spyOn(Storage.prototype, "setItem");
     try {
-      expect(screen.getByLabelText("Identificação do usuário")).toBeDisabled();
-      expect(screen.getByLabelText("Senha")).toBeDisabled();
-      const access = screen.getByRole("button", { name: "Acesso seguro" });
+      expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("Senha")).not.toBeInTheDocument();
+      const access = screen.getByRole("button", { name: "Acesso exclusivo" });
       expect(access).toBeDisabled();
-      expect(screen.getByRole("button", { name: "Recuperar acesso" })).toBeDisabled();
       fireEvent.click(access);
       expect(fetchSpy).not.toHaveBeenCalled();
       expect(storageSpy).not.toHaveBeenCalled();
@@ -40,8 +39,8 @@ describe("Corporate integration boundaries", () => {
     vi.stubEnv("VITE_PAXCARE_CORPORATE_URL", "https://example.com/corporate");
     vi.stubEnv("VITE_PAXCARE_CORPORATE_RECOVERY_URL", "https://example.com/recover");
     render(<CorporatePanel />);
-    expect(screen.getByRole("link", { name: /Acesso seguro/ })).toHaveAttribute("href", "https://example.com/corporate");
-    expect(screen.getByRole("link", { name: /Recuperar acesso/ })).toHaveAttribute("href", "https://example.com/recover");
-    expect(screen.getByLabelText("Senha")).toBeDisabled();
+    expect(screen.getByRole("link", { name: /Acessar Corporate/ })).toHaveAttribute("href", "https://example.com/corporate");
+    expect(screen.queryByRole("link", { name: /Recuperar acesso/ })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Senha")).not.toBeInTheDocument();
   });
 });

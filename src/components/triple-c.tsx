@@ -1,6 +1,5 @@
 import { Building2, BriefcaseBusiness, LockKeyhole, ArrowUpRight, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BrandArtwork } from "@/components/pax-care";
 import { corporateAccessConfig } from "@/lib/corporate-access";
 
 export type TripleCDoor = "cliente" | "clinica" | "corporate";
@@ -26,25 +25,21 @@ export function TripleCSelector({ active, onSelect }: { active: TripleCDoor; onS
 }
 
 export function CorporatePanel() {
-  const { accessUrl, recoveryUrl } = corporateAccessConfig();
+  const { accessUrl } = corporateAccessConfig();
   return (
     <div className="corporate-access-panel">
-      <BrandArtwork className="corporate-brand" />
-      <h2>Corporate</h2>
+      <span className="eyebrow hero-eyebrow"><span /> DESENVOLVIMENTO E INTELIGÊNCIA EMPRESARIAL</span>
+      <h2>Corporate.<br /><em>A inteligência por trás do cuidado.</em></h2>
       <p className="corporate-subtitle">Strategic Management &amp; Business Intelligence</p>
-      <div className="corporate-fields" aria-describedby="corporate-access-note">
-        <label htmlFor="corporate-identity">Identificação do usuário</label>
-        <input id="corporate-identity" type="text" disabled autoComplete="off" placeholder="Identificação corporativa" />
-        <label htmlFor="corporate-password">Senha</label>
-        <input id="corporate-password" type="password" disabled autoComplete="off" placeholder="Senha de acesso" />
-        {recoveryUrl ? (
-          <Button asChild variant="link" className="corporate-recovery"><a href={recoveryUrl} target="_blank" rel="noopener noreferrer">Recuperar acesso <ArrowUpRight size={14} /></a></Button>
-        ) : <Button type="button" variant="link" disabled className="corporate-recovery">Recuperar acesso</Button>}
+      <p>Uma porta exclusiva para os desenvolvedores autorizados que constroem e evoluem o PAXCARE. Tecnologia, visão estratégica e inteligência empresarial reunidas para apoiar a continuidade do produto.</p>
+      <div className="triple-c-specialties"><span>Desenvolvimento tecnológico</span><span>Evolução do produto</span><span>Gestão estratégica</span><span>Inteligência empresarial</span></div>
+      <p className="corporate-audience-note">Não é o portal de pacientes, médicos ou clínicas. O acesso ao ambiente Corporate depende de autorização no sistema responsável.</p>
+      <div className="hero-actions">
         {accessUrl ? (
-          <Button asChild variant="champagne"><a href={accessUrl} target="_blank" rel="noopener noreferrer"><LockKeyhole size={16} /> Acesso seguro <ArrowUpRight size={16} /></a></Button>
-        ) : <Button type="button" variant="champagne" disabled><LockKeyhole size={16} /> Acesso seguro</Button>}
+          <Button asChild variant="champagne"><a href={accessUrl} target="_blank" rel="noopener noreferrer"><LockKeyhole size={16} /> Acessar Corporate <ArrowUpRight size={16} /></a></Button>
+        ) : <Button type="button" variant="champagne" disabled><LockKeyhole size={16} /> Acesso exclusivo</Button>}
       </div>
-      <p id="corporate-access-note" className="corporate-access-note">{accessUrl ? "Identificação e senha serão solicitadas no sistema Corporate. Nenhuma credencial é recebida nesta página." : "Acesso aguardando integração com o sistema Corporate. Não informe credenciais nesta prévia."}</p>
+      {!accessUrl && <p className="corporate-access-note">O endereço do ambiente Corporate será integrado após confirmação.</p>}
       <div className="corporate-signature"><span>TECNOLOGIA</span><strong>PADCOM</strong></div>
     </div>
   );

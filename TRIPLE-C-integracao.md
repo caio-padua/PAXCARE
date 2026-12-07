@@ -3,8 +3,8 @@
 ## Prévia
 - Cliente preserva os perfis Paciente e Médico, os conteúdos, imagens e destinos existentes.
 - Clínica apresenta a conexão PAXMED e as categorias futuras sem alterar vínculos operacionais.
-- Corporate apresenta o logotipo original, o subtítulo solicitado e a assinatura tecnológica PADCOM.
-- Campos de identificação e senha ficam desabilitados: nenhuma credencial, sessão ou permissão é simulada ou armazenada.
+- Corporate apresenta uma narrativa sobre o acesso exclusivo dos desenvolvedores autorizados, no mesmo fundo navy de Cliente e Clinic, com subtítulo e assinatura PADCOM.
+- A vitrine não apresenta formulário, login, senha ou recuperação; nenhuma credencial, sessão ou permissão é simulada ou armazenada.
 
 ## Contrato necessário com Replit
 Configurar `VITE_PAXCARE_CORPORATE_URL` com o endereço HTTPS definitivo e `VITE_PAXCARE_CORPORATE_RECOVERY_URL` com o endereço HTTPS de recuperação confirmado. Não há destinos provisórios padrão. Endereços com credenciais embutidas ou protocolos diferentes de HTTPS são rejeitados.
