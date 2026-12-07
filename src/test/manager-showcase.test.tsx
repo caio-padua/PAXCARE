@@ -23,9 +23,8 @@ describe("Manager-derived isolated showcase", () => {
     for (const plan of DRAFT_PLANS) {
       const card = container.querySelector(`[data-plan="${plan.key}"]`) as HTMLElement;
       expect(card.querySelector(".manager-plan-price strong")?.textContent).toBe(formatDraftPrice(plan.priceCents));
-      expect(within(card).getByText(`Desconto sobre excedente em rascunho: ${plan.excessDiscountPct}%.`)).toBeInTheDocument();
+      expect(within(card).getByText(`Desconto sobre excedente: ${plan.excessDiscountPct}%.`)).toBeInTheDocument();
     }
-    expect(screen.getByText(/não ofertas/i)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /contratar/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /pagamento|pagar/i })).not.toBeInTheDocument();
   });
@@ -44,8 +43,8 @@ describe("Manager-derived isolated showcase", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const storageSpy = vi.spyOn(Storage.prototype, "setItem");
     render(<ManagerShowcase />);
-    fireEvent.click(screen.getByRole("button", { name: /Preencher com dados fictícios/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Criar prévia do convite/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Preencher exemplo/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Montar convite/i }));
     expect(screen.getByText("Médico de Teste")).toBeInTheDocument();
     expect(screen.getByText(/acesso fictício de 30 dias/i)).toBeInTheDocument();
     const inviteCard = screen.getByText("Médico de Teste").closest("article") as HTMLElement;
@@ -74,7 +73,7 @@ describe("Manager-derived isolated showcase", () => {
     fireEvent.click(screen.getByRole("tab", { name: /Upload Exames/ }));
     const file = new File(["conteúdo fictício"], "exame-teste.pdf", { type: "application/pdf" });
     fireEvent.change(screen.getByLabelText("Arquivo fictício de exame"), { target: { files: [file] } });
-    fireEvent.click(screen.getByRole("button", { name: /Adicionar à prévia/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Adicionar à lista/i }));
     expect(screen.getByText("exame-teste.pdf")).toBeInTheDocument();
     expect(screen.getByText(/Arquivo de teste · não enviado/i)).toBeInTheDocument();
     expect(fetchSpy).not.toHaveBeenCalled();

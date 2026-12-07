@@ -379,7 +379,7 @@ export function Index() {
 
         <section id="planos" className="section plans-section" aria-labelledby="plans-title">
           <div className="page-width">
-            <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Comece pelo essencial.<br /><em>Avance quando fizer sentido.</em></h2><p>Essencial e Integral apresentam duas formas de viver o PAXCARE. Valores, limites e condições oficiais pertencem ao catálogo Corporate e ao portal, nunca a estimativas desta vitrine.</p></div>
+            <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Comece pelo essencial.<br /><em>Avance quando fizer sentido.</em></h2><p>Essencial e Integral apresentam duas formas de viver o PAXCARE: organização para começar e continuidade para ampliar sua experiência.</p></div>
             <div className="plans-grid" data-reveal>
               <article className="plan-card">
                 <div className="plan-topline"><BrandArtwork compact /><span>01</span></div>
@@ -424,11 +424,11 @@ export function Index() {
                   onClick={() => setPaxhomeOpen((open) => !open)}
                 >
                   <House size={15} aria-hidden="true" />
-                  <span>PAXHOME · em desenvolvimento</span>
+                  <span>PAXHOME</span>
                 </Button>
-                <p className="m-0 text-xs text-primary-foreground/80">Cuidados domiciliares no futuro.</p>
+                <p className="m-0 text-xs text-primary-foreground/80">Uma proposta de cuidado em casa.</p>
                 <div id="paxhome-details" hidden={!paxhomeOpen} className="mx-auto mt-3 max-w-xs text-xs leading-relaxed text-primary-foreground/80">
-                  Uma futura experiência de cuidados em casa, em conexão com o ecossistema PAXMED. O serviço ainda não está disponível para contratação ou agendamento.
+                  Conheça a proposta de cuidados domiciliares em conexão com o ecossistema PAXMED. Este acesso é informativo e não realiza agendamentos.
                 </div>
               </div>
             </div>
@@ -441,8 +441,8 @@ export function Index() {
           <div>
             <Brand footer />
             <p>Sua saúde, com você.</p>
-            <nav className="footer-resource-links" aria-label="Recursos da demonstração">
-              <span>EXPLORAR A PRÉVIA</span>
+            <nav className="footer-resource-links" aria-label="Recursos PAXCARE">
+              <span>EXPLORAR O PAXCARE</span>
               <div><a href="#autonomia">Autonomia</a><a href="#demonstracao">Portal</a><a href="#ferramentas">Ferramentas</a><a href="#creditos">Créditos</a><a href="#seguranca">Segurança</a><a href="#faq">Dúvidas</a></div>
             </nav>
           </div>

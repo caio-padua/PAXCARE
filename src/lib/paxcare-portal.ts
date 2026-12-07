@@ -37,18 +37,18 @@ export const PORTAL_TABS: ReadonlyArray<{
   { key: "protocolos", label: "Protocolos", classification: "clinica", description: "Etapas acompanhadas pela clínica e registros organizados na mesma jornada.", priority: false },
   { key: "agenda", label: "Agenda", classification: "clinica", description: "Compromissos e retornos dependem dos dados e das regras da clínica vinculada.", priority: false },
   { key: "documentos", label: "Documentos", classification: "b2c", description: "Documentos e laudos reunidos para consulta e compartilhamento pelo paciente.", priority: true },
-  { key: "enviar", label: "Upload Exames", classification: "b2c", description: "Entrada de exames pelo paciente; nesta vitrine, apenas nomes de arquivos de teste ficam na memória.", priority: true },
+  { key: "enviar", label: "Upload Exames", classification: "b2c", description: "Exames de diferentes origens reunidos em uma lista organizada.", priority: true },
   { key: "evolucao", label: "Evolução", classification: "b2c", description: "Resultados organizados em linha do tempo para uma conversa com mais contexto.", priority: true },
   { key: "pulso", label: "Meu Pulso", classification: "b2c", description: "Rotina e acompanhamento pessoal de lembretes, sem substituir orientações profissionais.", priority: true },
-  { key: "fotos", label: "Minhas Fotos", classification: "clinica", description: "Registros visuais vinculados ao acompanhamento da clínica; nenhuma imagem é reproduzida nesta prévia.", priority: false },
+  { key: "fotos", label: "Minhas Fotos", classification: "clinica", description: "Registros visuais vinculados ao acompanhamento da sua clínica.", priority: false },
   { key: "minhacategoria", label: "Minha Categoria", classification: "externa", description: "Relacionamento com o Instituto Pádua, independente dos planos PAXCARE e do Grupo VIP.", priority: false },
   { key: "clubvip", label: "Grupo VIP", classification: "externa", description: "Experiência de relacionamento com regras próprias, sem vínculo automático com planos ou categorias.", priority: false },
   { key: "comunicacao", label: "Comunicação", classification: "clinica", description: "Canais e conversas separados por clínica, com acesso controlado pelo vínculo do paciente.", priority: true },
   { key: "paxcare", label: "PAXCARE", classification: "b2c", description: "Cofre pessoal, permissões por categoria e convites médicos com acesso revogável.", priority: true },
-  { key: "vitrine", label: "PAXSTORE", classification: "externa", description: "Destino do ecossistema apresentado dentro do portal, sem operação comercial nesta vitrine.", priority: false },
-  { key: "paxhome", label: "PAXHOME", classification: "desenvolvimento", description: "Futura experiência de cuidados domiciliares, sem agendamento ou contratação nesta prévia.", priority: false },
-  { key: "paxprice", label: "PAXPRICE", classification: "externa", description: "Integração do ecossistema apresentada pelo portal existente, sem reproduzir seu serviço aqui.", priority: false },
-  { key: "premium", label: "Premium", classification: "desenvolvimento", description: "Comparativo de ferramentas futuras, créditos e recursos adicionais ainda sem disponibilidade comercial.", priority: false },
+  { key: "vitrine", label: "PAXSTORE", classification: "externa", description: "Produtos e experiências do ecossistema para conhecer no portal.", priority: false },
+  { key: "paxhome", label: "PAXHOME", classification: "desenvolvimento", description: "Conheça a proposta PAXHOME de cuidados domiciliares em conexão com o ecossistema PAXMED.", priority: false },
+  { key: "paxprice", label: "PAXPRICE", classification: "externa", description: "Uma visão do ecossistema PAXPRICE, com acesso pelo portal.", priority: false },
+  { key: "premium", label: "Premium", classification: "desenvolvimento", description: "Ferramentas para ampliar o contexto dos exames e preparar suas consultas.", priority: false },
   { key: "conta", label: "Meu Plano / Conta", classification: "b2c", description: "Planos PAXCARE e conta do paciente, separados das categorias do Instituto Pádua.", priority: true },
 ] as const;
 
@@ -89,8 +89,8 @@ export const DRAFT_PLANS: readonly DraftPlan[] = [
     priceCents: 3990,
     excessDiscountPct: 20,
     origin: "rascunho-adicional",
-    description: "Proposta adicional para ferramentas avançadas ainda em desenvolvimento.",
-    benefits: ["Exames e comparativo com IA", "Preparador de consulta", "Composição e limites ainda não confirmados"],
+    description: "Mais contexto para acompanhar exames e preparar suas consultas.",
+    benefits: ["Exames e comparativo com IA", "Preparador de consulta", "Consulte composição e limites no portal"],
   },
   {
     key: "exclusive",
@@ -98,8 +98,8 @@ export const DRAFT_PLANS: readonly DraftPlan[] = [
     priceCents: 7990,
     excessDiscountPct: 40,
     origin: "rascunho-adicional",
-    description: "Proposta adicional de relacionamento e recursos futuros, sem oferta comercial ativa.",
-    benefits: ["Visão ampliada de cuidado", "Recursos adicionais em definição", "Composição e limites ainda não confirmados"],
+    description: "Uma visão ampliada de cuidado, com foco em continuidade e relacionamento.",
+    benefits: ["Visão ampliada de cuidado", "Proposta de recursos adicionais", "Consulte composição e limites no portal"],
   },
 ] as const;
 
@@ -107,9 +107,9 @@ export const DEVELOPMENT_TOOLS = [
   { name: "Exames & Comparativo com IA", plan: "Premium", detail: "Comparação dos exames ao longo do tempo com apoio de IA." },
   { name: "Preparador de Consulta", plan: "Premium", detail: "Resumo organizado para levar à consulta." },
   { name: "Guardião Família", plan: "Família", detail: "Cofre e acompanhamento compartilhados com familiares." },
-  { name: "Créditos de IA", plan: "Créditos IA", detail: "Pacote de usos de inteligência artificial, sem consumo nesta prévia." },
-  { name: "CAM Voice", plan: "Em definição", detail: "Futura experiência de voz; escopo, disponibilidade e limites ainda não confirmados." },
-  { name: "Plus", plan: "Em definição", detail: "Camada adicional em estudo, sem composição ou vínculo com plano confirmado." },
+  { name: "Créditos de IA", plan: "Créditos IA", detail: "Quantidades de uso de inteligência artificial, separadas do plano e das categorias." },
+  { name: "CAM Voice", plan: "Voz", detail: "Proposta de interação por voz para aproximar tecnologia e cuidado." },
+  { name: "Plus", plan: "Recursos adicionais", detail: "Proposta de ampliação da experiência pessoal de cuidado." },
 ] as const;
 
 export function formatDraftPrice(cents: number) {

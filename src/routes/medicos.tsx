@@ -95,7 +95,7 @@ export function MedicosPage() {
               <article>
                 <span>02 · ADESÃO INDIVIDUAL E ACESSO AUTORIZADO</span>
                 <h3>Nome, CRM e CPF. Você vê o que foi autorizado.</h3>
-                <p>A jornada por convite reúne exames, laudos, rotina e protocolos somente nas categorias liberadas pelo paciente, sem simular verificação de identidade nesta prévia.</p>
+                <p>A jornada por convite reúne exames, laudos, rotina e protocolos somente nas categorias liberadas pelo paciente. A identificação e a validação de acesso são realizadas no portal.</p>
               </article>
             </div>
             <figure className="doctor-hero-photo">

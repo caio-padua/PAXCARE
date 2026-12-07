@@ -39,7 +39,7 @@ export function CorporatePanel() {
           <Button asChild variant="champagne"><a href={accessUrl} target="_blank" rel="noopener noreferrer"><LockKeyhole size={16} /> Acessar Corporate <ArrowUpRight size={16} /></a></Button>
         ) : <Button type="button" variant="champagne" disabled><LockKeyhole size={16} /> Acesso exclusivo</Button>}
       </div>
-      {!accessUrl && <p className="corporate-access-note">O endereço do ambiente Corporate será integrado após confirmação.</p>}
+      {!accessUrl && <p className="corporate-access-note">Acesso reservado aos desenvolvedores autorizados.</p>}
       <div className="corporate-signature"><span>TECNOLOGIA</span><strong>PADCOM</strong></div>
     </div>
   );

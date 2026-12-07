@@ -102,7 +102,7 @@ describe("PAXCARE private concept presentation", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const storageSpy = vi.spyOn(Storage.prototype, "setItem");
     try {
-      const access = screen.getByRole("button", { name: "PAXHOME · em desenvolvimento" });
+      const access = screen.getByRole("button", { name: "PAXHOME" });
       const details = document.getElementById("paxhome-details");
       expect(details).not.toBeNull();
       expect(details).not.toBeVisible();

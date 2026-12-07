@@ -39,7 +39,7 @@ export function AutonomyPanel() {
       </ol>
       <div className="autonomy-action">
         <span><HeartHandshake size={17} /> Independência para começar. Interoperabilidade autorizada para avançar.</span>
-        <Button asChild variant="outline"><a href="#demonstracao">Ver na demonstração <ArrowRight size={15} /></a></Button>
+        <Button asChild variant="outline"><a href="#demonstracao">Explorar o PAXCARE <ArrowRight size={15} /></a></Button>
       </div>
     </aside>
   );
@@ -51,12 +51,12 @@ const FAQ_ITEMS = [
     answer: "Não. A proposta B2C do PAXCARE começa pela organização pessoal: você reúne os documentos e registros que já possui. A conexão com clínicas pelo PAXMED é uma possibilidade adicional, autorizada por você, não o requisito para compreender a experiência.",
   },
   {
-    question: "O que é demonstração e o que acontece no portal existente?",
-    answer: "Nesta vitrine, os exemplos são locais e usam dados fictícios, sem autenticação, persistência ou ações de produção. Os links identificados levam ao portal existente, onde o acesso e os recursos dependem da conta, do vínculo e das regras do serviço. Recursos futuros aparecem como em desenvolvimento.",
+    question: "Como encontro minhas informações no portal?",
+    answer: "Use os botões de acesso ao portal para entrar na sua conta. Ali, documentos e áreas de acompanhamento seguem seu vínculo e suas autorizações. Nesta página, você pode explorar a organização do PAXCARE com exemplos.",
   },
   {
     question: "Como um médico pessoa física participa?",
-    answer: "A jornada apresentada prevê identificação individual por Nome, CRM e CPF. O médico visualiza apenas o que o paciente autorizou, dentro das categorias e do prazo definidos. A prévia médica é demonstrativa; convites reais pertencem ao portal e ao Manager.",
+    answer: "A jornada apresentada prevê identificação individual por Nome, CRM e CPF. O médico visualiza apenas o que o paciente autorizou, dentro das categorias e do prazo definidos. A identificação e os convites são feitos no portal.",
   },
   {
     question: "E quando quem participa é uma clínica ou empresa de saúde?",
@@ -68,11 +68,11 @@ const FAQ_ITEMS = [
   },
   {
     question: "Como planos, créditos e valores devem ser interpretados?",
-    answer: "Plano define a composição comercial; créditos de IA representam quantidades de uso. Os valores Premium e Exclusive mostrados na demonstração são rascunhos, não ofertas. Preços, franquias, excedentes e descontos só se tornam oficiais quando publicados pelo catálogo Corporate; nenhuma cobrança acontece nesta vitrine.",
+    answer: "Plano define a composição comercial; créditos de IA representam quantidades de uso. Os valores apresentados são referências para avaliação. Confira preços, franquias, excedentes e descontos no portal antes de contratar; esta página não efetua cobranças.",
   },
   {
     question: "A explicação de laudos substitui uma consulta?",
-    answer: "Não. O recurso existente ajuda a compreender vocabulário e preparar perguntas para o médico, sem diagnosticar, prescrever ou afirmar melhora ou piora. O texto enviado segue para o serviço de IA já integrado à prévia; por isso, use exemplos e evite dados pessoais.",
+    answer: "Não. O recurso existente ajuda a compreender vocabulário e preparar perguntas para o médico, sem diagnosticar, prescrever ou afirmar melhora ou piora. O texto enviado segue para o serviço de IA integrado; por isso, use exemplos e evite dados pessoais.",
   },
 ] as const;
 
@@ -83,7 +83,7 @@ export function PaxcareFaq() {
         <div className="faq-intro" data-reveal>
           <span className="eyebrow">PERGUNTAS QUE MERECEM RESPOSTAS CLARAS</span>
           <h2 id="faq-title">Antes de guardar sua história,<br /><em>entenda cada escolha.</em></h2>
-          <p>Da autonomia do paciente à conexão com clínicas, sem confundir demonstração, serviço existente e desenvolvimento futuro.</p>
+          <p>Da organização dos seus documentos às escolhas de compartilhamento: respostas para usar o PAXCARE com mais clareza.</p>
           <span className="faq-intro-note"><FileHeart size={18} /> Clareza também faz parte do cuidado.</span>
         </div>
         <div className="faq-list" data-reveal>
