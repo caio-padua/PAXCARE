@@ -31,7 +31,7 @@ import { MembershipPlans } from "@/components/membership-plans";
 import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-dr-caio-marinho-real.png.asset.json";
-import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
+import maoCelularPhoto from "@/assets/mao-celular-evolucao-exames.png.asset.json";
 import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
 import consultaCinzaPhoto from "@/assets/consulta-dr-caio-terno-cinza-celular.png.asset.json";
 import consultaVinhoPhoto from "@/assets/consulta-dr-caio-terno-vinho-notebook.png.asset.json";
@@ -251,7 +251,7 @@ export function Index() {
                 </figcaption>
               </figure>
               <figure className="editorial-photo-card editorial-photo-secondary">
-                <img src={maoCelularPhoto.url} alt="Mão segurando o celular exibindo a tela Sua saúde, com você com exames e rotina organizados" width={1312} height={1199} loading="lazy" />
+                <img src={maoCelularPhoto.url} alt="Mão segurando o celular com a tela de evolução de exames do PAXCARE, mostrando o gráfico da Testosterona Total" width={1312} height={1200} loading="lazy" />
                 <figcaption>
                   <span>NA PALMA DA MÃO</span>
                   <strong>Exames e rotina organizados, sem pacotes nem múltiplos logins.</strong>
