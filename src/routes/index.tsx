@@ -27,7 +27,7 @@ import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPrevi
 import { ReportExplainer } from "@/components/report-explainer";
 import { CorporatePanel, TripleCSelector, type TripleCDoor } from "@/components/triple-c";
 import { ManagerShowcase, PaxcareCommercialSections } from "@/components/manager-showcase";
-import { DRAFT_PLANS, formatDraftPrice } from "@/lib/paxcare-portal";
+import { MembershipPlans } from "@/components/membership-plans";
 import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
@@ -380,19 +380,12 @@ export function Index() {
 
         <section id="planos" className="section plans-section" aria-labelledby="plans-title">
           <div className="page-width">
-            <div className="section-intro" data-reveal><span className="eyebrow">UMA EXPERIÊNCIA PARA O SEU MOMENTO</span><h2 id="plans-title">Comece pelo essencial.<br /><em>Avance quando fizer sentido.</em></h2><p>Essencial, Integral, Premium e Exclusive: organização para começar e possibilidades para ampliar sua experiência.</p></div>
-            <div className="plans-grid" data-reveal>
-              {DRAFT_PLANS.map((plan, index) => (
-                <article className={`plan-card ${plan.key === "integral" ? "plan-featured" : ""}`} key={plan.key} data-testid={`commercial-plan-${plan.key}`}>
-                  <div className="plan-topline"><BrandArtwork compact /><span>{String(index + 1).padStart(2, "0")}</span></div>
-                  <h3>{plan.name}</h3>
-                  <p className="plan-description">{plan.key === "essencial" ? "Para organizar a sua história e trazer mais leveza ao cuidado de todos os dias." : plan.key === "integral" ? "Para viver toda a experiência, com cada detalhe da sua jornada em perfeita continuidade." : plan.description}</p>
-                  <div className="commercial-plan-price"><strong>{formatDraftPrice(plan.priceCents)}</strong><span>/mês</span></div>
-                  <ul>{plan.benefits.map((benefit) => <li key={benefit}><Check size={15} />{benefit}</li>)}</ul>
-                  <Button asChild variant={plan.key === "integral" ? "champagne" : "outline"}><a href={PATIENT_AREA_URL}>{plan.key === "integral" ? "Explorar" : "Conhecer"} o {plan.name} <ArrowRight size={15} /></a></Button>
-                </article>
-              ))}
+            <div className="section-intro" data-reveal>
+              <span className="eyebrow">PAXCARE MEMBERSHIP</span>
+              <h2 id="plans-title">Sua história no centro.<br /><em>A experiência no seu ritmo.</em></h2>
+              <p>Silver, Gold, Platinum e Diamond. Compare cada detalhe com clareza e escolha a experiência que acompanha o seu momento.</p>
             </div>
+            <div data-reveal><MembershipPlans portalUrl={PATIENT_AREA_URL} /></div>
           </div>
         </section>
 

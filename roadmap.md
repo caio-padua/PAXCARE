@@ -1,4 +1,8 @@
 # PAXCARE
+- [x] Substituir os planos principais por Silver, Gold, Platinum e Diamond, com os novos valores mensais aprovados no documento enviado.
+- [x] Criar subvitrine Membership compartilhada entre a página principal e Meu Plano / Conta, com cards alinhados, seleção local e comparativo por linhas.
+- [x] Atualizar textos que distinguem os planos PAXCARE das categorias independentes do Instituto Pádua.
+- [x] Executar testes, build e verificação desktop/celular; revisar alinhamento, interação, acessibilidade e ausência de cobrança.
 - [x] Ler telas, dependências e testes Manager 7192c5e3; registrar inventário e origem.
 - [x] Extrair apresentações reais para áreas faltantes e Meu Pulso, mantendo interfaces anteriores como complemento.
 - [ ] Extrair cofre, convite médico, comunicação, conversa e planos originais (hoje ainda adaptação anterior).

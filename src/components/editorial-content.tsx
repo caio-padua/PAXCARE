@@ -64,7 +64,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "Categoria do Instituto Pádua é o mesmo que plano PAXCARE?",
-    answer: "Não. Prata, Ouro, Platinum e Diamond pertencem ao relacionamento com o Instituto Pádua. Essencial, Integral e as propostas Premium e Exclusive pertencem ao catálogo PAXCARE. Uma categoria não contrata plano, não gera desconto automático e não equivale ao Grupo VIP.",
+    answer: "Não. Prata, Ouro, Platinum e Diamond pertencem ao relacionamento com o Instituto Pádua. Silver, Gold, Platinum e Diamond são os planos PAXCARE Membership. Mesmo quando os nomes se aproximam, uma categoria não contrata plano, não gera desconto automático e não equivale ao Grupo VIP.",
   },
   {
     question: "Como planos, créditos e valores devem ser interpretados?",

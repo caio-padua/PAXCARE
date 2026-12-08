@@ -8,7 +8,6 @@ import {
   Building2,
   CalendarDays,
   Camera,
-  Check,
   Crown,
   FileText,
   FolderOpen,
@@ -50,12 +49,11 @@ import RecursosPremiumCliente from "./manager-ui/RecursosPremiumCliente";
 import PaxStore, { SiteEmbutido } from "./manager-ui/PaxStore";
 import { InicioTab, AgendaTab, AgendaHistory, DocumentosTab, ProtocolCard } from "./manager-ui/area-panels";
 import { ExamsPreview, ProtocolPreview, RoutinePreview } from "@/components/pax-previews";
+import { MembershipPlans } from "@/components/membership-plans";
 import {
   DEVELOPMENT_TOOLS,
-  DRAFT_PLANS,
   INSTITUTE_CATEGORIES,
   PORTAL_TABS,
-  formatDraftPrice,
   type PortalTabKey,
   type PortalDestination,
 } from "@/lib/paxcare-portal";
@@ -186,7 +184,7 @@ function CategoryPanel() {
         <div className="manager-category-grid">
           {INSTITUTE_CATEGORIES.map((category) => <span className="concave-3d" key={category}><Award size={16} />{category}</span>)}
         </div>
-        <p><strong>Não é plano PAXCARE.</strong> Prata, Ouro, Platinum e Diamond não representam Essencial, Integral, Premium ou Exclusive, não incluem benefícios comerciais automáticos e não dependem do Grupo VIP.</p>
+        <p><strong>Não é plano PAXCARE.</strong> Prata, Ouro, Platinum e Diamond são categorias de relacionamento do Instituto Pádua. Os planos Silver, Gold, Platinum e Diamond pertencem ao PAXCARE Membership; mesmo com nomes semelhantes, os catálogos são independentes e não geram benefícios automáticos entre si ou no Grupo VIP.</p>
       </section>
     </div>
   );
@@ -399,19 +397,8 @@ function PremiumPanel({ onGo }: { onGo: (tab: PortalTabKey) => void }) {
 function PlansPanel({ portalUrl }: { portalUrl: string }) {
   return (
     <div className="manager-panel-stack" data-testid="paxcare-planos-rascunho">
-      <PanelHeading eyebrow="PLANOS PAXCARE" title="Meu Plano / Conta" description="Da organização essencial a uma visão ampliada de cuidado. Compare a proposta de cada plano." />
-      <div className="manager-plan-grid">
-        {DRAFT_PLANS.map((plan) => (
-          <article className="concave-3d manager-plan-draft" key={plan.key} data-plan={plan.key}>
-            <h4>{plan.name}</h4>
-            <p>{plan.description}</p>
-            <div className="manager-plan-price"><strong>{formatDraftPrice(plan.priceCents)}</strong><small>/mês</small></div>
-            <small>Desconto sobre excedente: {plan.excessDiscountPct}%.</small>
-            <ul>{plan.benefits.map((benefit) => <li key={benefit}><Check size={13} />{benefit}</li>)}</ul>
-          </article>
-        ))}
-      </div>
-      <p className="manager-catalog-note">Preços mensais. Consulte composição, limites e condições no portal; esta página não efetua cobranças.</p>
+      <PanelHeading eyebrow="PAXCARE MEMBERSHIP" title="Meu Plano / Conta" description="Compare Silver, Gold, Platinum e Diamond. Cada plano apresenta uma forma de ampliar sua experiência de organização e continuidade." />
+      <MembershipPlans portalUrl={portalUrl} context="account" />
       <PortalLink url={portalUrl}>Consultar conta no portal</PortalLink>
     </div>
   );

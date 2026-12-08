@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ManagerShowcase } from "@/components/manager-showcase";
-import { DRAFT_PLANS, INSTITUTE_CATEGORIES, PORTAL_TABS, formatDraftPrice } from "@/lib/paxcare-portal";
+import { PAXCARE_PLANS, INSTITUTE_CATEGORIES, PORTAL_TABS, formatPlanPrice } from "@/lib/paxcare-portal";
 
 describe("Manager-derived isolated showcase", () => {
   afterEach(() => vi.restoreAllMocks());
@@ -17,14 +17,15 @@ describe("Manager-derived isolated showcase", () => {
     expect(PORTAL_TABS.find((tab) => tab.key === "comunicacao")?.classification).toBe("clinica");
   });
 
-  it("shows all four draft prices and excess discounts without presenting an offer", () => {
+  it("shows the same four approved monthly prices without presenting a checkout", () => {
     const { container } = render(<ManagerShowcase />);
     fireEvent.click(screen.getByRole("tab", { name: /Meu Plano \/ Conta/ }));
-    for (const plan of DRAFT_PLANS) {
+    for (const plan of PAXCARE_PLANS) {
       const card = container.querySelector(`[data-plan="${plan.key}"]`) as HTMLElement;
-      expect(card.querySelector(".manager-plan-price strong")?.textContent).toBe(formatDraftPrice(plan.priceCents));
-      expect(within(card).getByText(`Desconto sobre excedente: ${plan.excessDiscountPct}%.`)).toBeInTheDocument();
+      expect(card.querySelector(".membership-price strong")?.textContent).toBe(formatPlanPrice(plan.priceCents));
+      expect(within(card).getByText("por mês")).toBeInTheDocument();
     }
+    expect(screen.queryByText(/Desconto sobre excedente:/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /contratar/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /pagamento|pagar/i })).not.toBeInTheDocument();
   });

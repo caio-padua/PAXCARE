@@ -61,64 +61,128 @@ export const PORTAL_TABS: ReadonlyArray<{
 
 export const INSTITUTE_CATEGORIES = ["Prata", "Ouro", "Platinum", "Diamond"] as const;
 
-export type DraftPlan = {
-  key: "essencial" | "integral" | "premium" | "exclusive";
-  name: string;
+export const MEMBERSHIP_FEATURES = [
+  { key: "cofre", label: "Cofre pessoal de saúde" },
+  { key: "documentos", label: "Organização de exames e documentos" },
+  { key: "evolucao", label: "Acompanhamento de evolução" },
+  { key: "compartilhamento", label: "Compartilhamento com profissionais" },
+  { key: "comunicacao", label: "Recursos de comunicação" },
+  { key: "creditos", label: "Benefícios em créditos e consumo" },
+  { key: "vantagens", label: "Vantagens e prioridade" },
+  { key: "descontos", label: "Descontos progressivos" },
+] as const;
+
+export type MembershipPlanKey = "silver" | "gold" | "platinum" | "diamond";
+export type MembershipFeatureKey = (typeof MEMBERSHIP_FEATURES)[number]["key"];
+export type MembershipFeatureStatus = "included" | "not-included" | "conditional";
+export type MembershipFeatureValue = {
+  status: MembershipFeatureStatus;
+  label: string;
+};
+export type MembershipPlan = {
+  key: MembershipPlanKey;
+  name: "Silver" | "Gold" | "Platinum" | "Diamond";
   priceCents: number;
-  excessDiscountPct: number;
-  origin: "atual" | "rascunho-adicional";
+  tagline: string;
   description: string;
   benefits: readonly string[];
+  featured: boolean;
+  features: Readonly<Record<MembershipFeatureKey, MembershipFeatureValue>>;
 };
 
-export const DRAFT_PLANS: readonly DraftPlan[] = [
+const INCLUDED: MembershipFeatureValue = { status: "included", label: "Incluído" };
+const NOT_INCLUDED: MembershipFeatureValue = { status: "not-included", label: "Não incluído" };
+const CONDITIONAL: MembershipFeatureValue = { status: "conditional", label: "Sob condições" };
+const PROGRESSIVE: MembershipFeatureValue = { status: "conditional", label: "Progressivos*" };
+
+export const PAXCARE_PLANS: readonly MembershipPlan[] = [
   {
-    key: "essencial",
-    name: "Essencial",
-    priceCents: 0,
-    excessDiscountPct: 0,
-    origin: "atual",
-    description: "Organização da história de saúde e das rotinas essenciais.",
-    benefits: ["Exames, evolução e arquivos", "Medicamentos, suplementos e lembretes", "Registros e compartilhamento"],
+    key: "silver",
+    name: "Silver",
+    priceCents: 990,
+    tagline: "Entrada elegante para a organização da sua saúde.",
+    description: "Um começo organizado para reunir sua história de saúde e manter o essencial sempre à mão.",
+    benefits: ["Cofre pessoal de saúde", "Exames e documentos organizados", "Evolução e compartilhamento"],
+    featured: false,
+    features: {
+      cofre: INCLUDED,
+      documentos: INCLUDED,
+      evolucao: INCLUDED,
+      compartilhamento: INCLUDED,
+      comunicacao: NOT_INCLUDED,
+      creditos: CONDITIONAL,
+      vantagens: NOT_INCLUDED,
+      descontos: NOT_INCLUDED,
+    },
   },
   {
-    key: "integral",
-    name: "Integral",
+    key: "gold",
+    name: "Gold",
     priceCents: 1990,
-    excessDiscountPct: 10,
-    origin: "atual",
-    description: "A experiência atual apresentada com recursos de continuidade e conexão.",
-    benefits: ["Toda a experiência Essencial", "Comparativo de laudos e protocolos", "Conexão com o universo PAXMED"],
+    tagline: "Mais recursos, mais continuidade, mais autonomia.",
+    description: "Continuidade para acompanhar sua rotina e ampliar as conexões que fazem sentido para você.",
+    benefits: ["Toda a organização Silver", "Recursos de comunicação", "Condições progressivas de consumo"],
+    featured: true,
+    features: {
+      cofre: INCLUDED,
+      documentos: INCLUDED,
+      evolucao: INCLUDED,
+      compartilhamento: INCLUDED,
+      comunicacao: INCLUDED,
+      creditos: CONDITIONAL,
+      vantagens: NOT_INCLUDED,
+      descontos: PROGRESSIVE,
+    },
   },
   {
-    key: "premium",
-    name: "Premium",
+    key: "platinum",
+    name: "Platinum",
     priceCents: 3990,
-    excessDiscountPct: 20,
-    origin: "rascunho-adicional",
-    description: "Mais contexto para acompanhar exames e preparar suas consultas.",
-    benefits: ["Exames e comparativo com IA", "Preparador de consulta", "Consulte composição e limites no portal"],
+    tagline: "Uma experiência mais completa, inteligente e conectada.",
+    description: "Mais contexto para seus exames, consultas e escolhas, com uma jornada ampliada de cuidado.",
+    benefits: ["Toda a experiência Gold", "Recursos adicionais de contexto", "Vantagens e condições ampliadas"],
+    featured: false,
+    features: {
+      cofre: INCLUDED,
+      documentos: INCLUDED,
+      evolucao: INCLUDED,
+      compartilhamento: INCLUDED,
+      comunicacao: INCLUDED,
+      creditos: CONDITIONAL,
+      vantagens: { status: "included", label: "Vantagens Platinum" },
+      descontos: PROGRESSIVE,
+    },
   },
   {
-    key: "exclusive",
-    name: "Exclusive",
+    key: "diamond",
+    name: "Diamond",
     priceCents: 7990,
-    excessDiscountPct: 40,
-    origin: "rascunho-adicional",
-    description: "Uma visão ampliada de cuidado, com foco em continuidade e relacionamento.",
-    benefits: ["Visão ampliada de cuidado", "Proposta de recursos adicionais", "Consulte composição e limites no portal"],
+    tagline: "O máximo da experiência PAXCARE, com amplitude, prioridade e sofisticação.",
+    description: "A visão mais ampla do PAXCARE, com prioridade e possibilidades para acompanhar cada fase.",
+    benefits: ["Toda a experiência Platinum", "Máxima amplitude da experiência", "Prioridade e condições Diamond"],
+    featured: false,
+    features: {
+      cofre: INCLUDED,
+      documentos: INCLUDED,
+      evolucao: INCLUDED,
+      compartilhamento: INCLUDED,
+      comunicacao: INCLUDED,
+      creditos: CONDITIONAL,
+      vantagens: { status: "included", label: "Prioridade Diamond" },
+      descontos: PROGRESSIVE,
+    },
   },
 ] as const;
 
 export const DEVELOPMENT_TOOLS = [
-  { name: "Exames & Comparativo com IA", plan: "Premium", detail: "Comparação dos exames ao longo do tempo com apoio de IA." },
-  { name: "Preparador de Consulta", plan: "Premium", detail: "Resumo organizado para levar à consulta." },
+  { name: "Exames & Comparativo com IA", plan: "Recursos adicionais", detail: "Comparação dos exames ao longo do tempo com apoio de IA." },
+  { name: "Preparador de Consulta", plan: "Recursos adicionais", detail: "Resumo organizado para levar à consulta." },
   { name: "Guardião Família", plan: "Família", detail: "Cofre e acompanhamento compartilhados com familiares." },
   { name: "Créditos de IA", plan: "Créditos IA", detail: "Quantidades de uso de inteligência artificial, separadas do plano e das categorias." },
   { name: "CAM Voice", plan: "Voz", detail: "Proposta de interação por voz para aproximar tecnologia e cuidado." },
   { name: "Plus", plan: "Recursos adicionais", detail: "Proposta de ampliação da experiência pessoal de cuidado." },
 ] as const;
 
-export function formatDraftPrice(cents: number) {
+export function formatPlanPrice(cents: number) {
   return (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }

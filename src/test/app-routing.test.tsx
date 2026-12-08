@@ -42,13 +42,15 @@ describe("PAXCARE private concept presentation", () => {
     expect(screen.queryByText(/acesso pendente/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     const currentPlans = container.querySelector("#planos") as HTMLElement;
-    for (const [key, price] of [["essencial", "R$ 0,00"], ["integral", "R$ 19,90"], ["premium", "R$ 39,90"], ["exclusive", "R$ 79,90"]] as const) {
+    for (const [key, price] of [["silver", "R$ 9,90"], ["gold", "R$ 19,90"], ["platinum", "R$ 39,90"], ["diamond", "R$ 79,90"]] as const) {
       const card = within(currentPlans).getByTestId(`commercial-plan-${key}`);
       expect(within(card).getByText(price)).toBeInTheDocument();
-      expect(within(card).getByText("/mês")).toBeInTheDocument();
+      expect(within(card).getByText("por mês")).toBeInTheDocument();
     }
-    expect(within(currentPlans).getByText("Essencial")).toBeInTheDocument();
-    expect(within(currentPlans).getByText("Integral")).toBeInTheDocument();
+    expect(within(currentPlans).getByRole("heading", { name: "Silver" })).toBeInTheDocument();
+    expect(within(currentPlans).getByRole("heading", { name: "Gold" })).toBeInTheDocument();
+    expect(within(currentPlans).queryByText("Essencial")).not.toBeInTheDocument();
+    expect(within(currentPlans).queryByText("Exclusive")).not.toBeInTheDocument();
   });
 
   it("switches exam categories and opens the consultation PDF presentation", () => {
@@ -131,7 +133,7 @@ describe("PAXCARE private concept presentation", () => {
     const area = "https://paxmed.com.br/area";
     const site = "https://paxmed.com.br";
 
-    for (const name of [/Portal do paciente/i, /Explorar o portal/i, /Conhecer o Essencial/i, /Explorar o Integral/i]) {
+    for (const name of [/Portal do paciente/i, /Explorar o portal/i, /Conhecer Silver/i, /Conhecer Gold/i]) {
       expect(screen.getByRole("link", { name })).toHaveAttribute("href", area);
     }
     expect(screen.getByRole("link", { name: /Conhecer o PAXCARE/i })).toHaveAttribute("href", "#visao");
