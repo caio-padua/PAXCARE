@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Brand, BrandArtwork, SharePaxmedInviteButton } from "@/components/pax-care";
 import { AudienceCapsule } from "@/components/b2c-switcher";
 import { CircleTiersGrid, DoctorAdhesionPreview, FOUNDER_CHAIRS } from "@/components/doctor-area";
-import consultaPhoto from "@/assets/consulta-dr-caio.png.asset.json";
+import consultaPhoto from "@/assets/consulta-dr-caio-elegante.png.asset.json";
 
 export const Route = createFileRoute("/medicos")({
   head: () => ({
