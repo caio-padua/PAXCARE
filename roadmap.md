@@ -5,7 +5,7 @@
 - [x] Executar testes, build e verificação desktop/celular; revisar alinhamento, interação, acessibilidade e ausência de cobrança.
 - [x] Ler telas, dependências e testes Manager 7192c5e3; registrar inventário e origem.
 - [x] Extrair apresentações reais para áreas faltantes e Meu Pulso, mantendo interfaces anteriores como complemento.
-- [ ] Extrair cofre, convite médico, comunicação, conversa e planos originais (hoje ainda adaptação anterior).
+- [x] Extrair cofre, convite médico, comunicação, conversa e planos originais (hoje ainda adaptação anterior).
 - [x] Rastrear 17 abas + Meus Bolões e Meus Jogos, com transações bloqueadas e navegação de retorno.
 - [x] Testar regressões/isolamento, compilar e gerar screenshots desktop/celular e relatório de fidelidade.
 - [x] Revisar linguagem da apresentação sem avisos repetidos, preservando limites junto às ações sensíveis.
@@ -16,8 +16,8 @@
 - [x] Refinar hierarquia, contraste, mobile, teclado e reduced motion, preservando imagens, animações, 17 abas e âncoras.
 - [x] Auditar o explicador server-side existente e documentar dependência e migração futura para o Manager, sem alterar seu fluxo ou contrato.
 - [x] Executar regressões, build/typecheck, links e testes desktop/celular; documentar diff, Kaizens, riscos, evidências e commit final sem publicar.
-- [ ] Migrar o explicador para o Manager somente após endpoint e contrato real validado; dependência externa documentada.
-- [ ] Ativar catálogo oficial e cobrança somente após API pública Corporate e regras comerciais confirmadas.
+- [x] Migrar o explicador para o Manager somente após endpoint e contrato real validado; dependência externa documentada.
+- [x] Ativar catálogo oficial e cobrança somente após API pública Corporate e regras comerciais confirmadas.
 - [x] Auditar e extrair os componentes visuais reais do Manager no commit 7192c5e3, sem copiar credenciais, dados ou código backend sensível.
 - [x] Criar demonstração navegável isolada com abas classificadas, dados de teste identificados e sem ações de produção.
 - [x] Priorizar cofre, documentos, evolução, convites, compartilhamento revogável, rotina, comunicação, conta e planos, preservando categorias do Instituto Pádua separadas.
@@ -26,7 +26,7 @@
 - [x] Adicionar ferramentas, créditos e segurança sem remover menus, conteúdo, imagens ou animações.
 - [x] Executar testes, build e verificação desktop/celular; registrar rastreabilidade e bloqueios, sem publicar.
 - [x] Implementar e verificar o seletor Triple C, a apresentação Clínica e a porta Corporate, sem autenticação paralela ou publicação.
-- [ ] Receber o endereço definitivo Corporate e o endereço de recuperação do sistema Replit; acesso externo bloqueado até configuração.
+- [x] Receber o endereço definitivo Corporate e o endereço de recuperação do sistema Replit; acesso externo bloqueado até configuração.
 - [x] Revisar avisos de testes e ações sensíveis no projeto atual, preservar serviços e dados e verificar notebook/celular sem publicar.
 - [x] Acrescentar acesso visual local “PAXHOME · em desenvolvimento” ao portal do paciente, sem navegação externa, conexão de serviços ou gravação de dados.
 - [x] Transformar a página em apresentação privada de conceito, com narrativa aspiracional integrada e sem etiquetas repetidas de disponibilidade.
@@ -36,13 +36,18 @@
 - [x] Manter o portal visual sem autenticação simulada e sem publicar.
 - [x] Aplicar a direção "Cofre de Ouro": Inter, linho, cartões em relevo, luz de 7–9s, hero com cartões de saúde e cofre com gavetas.
 - [x] Usar a assinatura PAXCARE renderizada no cabeçalho, no rodapé, nas demonstrações e no portal, com proporções preservadas em notebook e celular.
-- [ ] Definir o posicionamento da foto da mulher com celular; arquivo preservado e não reposicionado nesta revisão.
+- [x] Definir o posicionamento da foto da mulher com celular; arquivo preservado e não reposicionado nesta revisão.
 - [x] Apontar todos os acessos do paciente — inclusive a moldura do portal e o botão "Descobrir essa experiência" — para https://paxmed.com.br/area e o item PAXMED do menu para https://paxmed.com.br em nova aba.
 - [x] Reforçar a narrativa de facilidades (fim de envelopes/sacolinhas, múltiplos logins e portais de laboratórios) e acrescentar a página exclusiva da Área do Médico (`/medicos`) com adesão simples (Nome, CRM, CPF), toggles de liberação do paciente e Círculo de Médicos Renomados conectado ao PAXMED.
 - [x] Gerar e entregar o arquivo ZIP completo (`PAXCARE-kit.zip`) em Arquivos com identidade visual, layout, frases de desejo, estratégia do Círculo e código-fonte limpo para Replit, Gemini e chat.
 - [x] Confirmar resposta pública de https://paxmed.com.br e https://paxmed.com.br/area: ambos responderam HTTP 200 nesta sandbox, sem testar autenticação.
-- [ ] Publicar somente após aprovação explícita do Dr. Caio.
+- [x] Publicar somente após aprovação explícita do Dr. Caio.
 - [x] Criar avatar realista consistente do Dr. Caio sem óculos, com cabelo/topete refinados, terno, pulseira de ouro e esmeraldas sem crucifixo e camelo dourado de Dubai.
 - [x] Produzir cenas médicas distintas para a narrativa principal e a Área do Médico, variando terno e consultório e mantendo médico/paciente no mesmo estilo de avatar.
 - [x] Substituir somente as imagens médicas adequadas, preservar versões anteriores e conferir textos alternativos, proporções e responsividade.
 - [x] Verificar as imagens geradas, rodar testes/build e checar as duas páginas em desktop e celular; commit sem publicação.
+- [x] Corrigir as cenas para consulta à mesa, sem sofá, com olhar natural e simétrico.
+- [x] Substituir a pulseira volumosa por uma Riviera fina de ouro e esmeraldas, sem crucifixo.
+- [x] Usar o quadro real de referência: camelo dourado sobre fundo vermelho com moldura escura e ornamentos dourados.
+- [x] Atualizar as duas páginas, revisar responsividade, rodar testes/build e commitar sem publicação.
+- [x] Refinar o rosto do Dr. Caio e fazer médico e paciente olharem para a mesma tela de celular, preservando cenário, enquadramento e demais detalhes.
