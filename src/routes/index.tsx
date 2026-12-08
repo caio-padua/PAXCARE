@@ -30,7 +30,7 @@ import { ManagerShowcase, PaxcareCommercialSections } from "@/components/manager
 import { MembershipPlans } from "@/components/membership-plans";
 import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
-import consultaPhoto from "@/assets/consulta-dr-caio-olhar-apontando-marinho.png.asset.json";
+import consultaPhoto from "@/assets/consulta-dr-caio-avatar-marinho.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
 import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
 
@@ -231,7 +231,7 @@ export function Index() {
             </div>
             <div className="vision-photo-story" data-reveal>
               <figure className="editorial-photo-card editorial-photo-primary">
-                <img src={consultaPhoto.url} alt="Dr. Caio Pádua, sem óculos e de terno azul-marinho, e o paciente se olhando à mesa de consulta enquanto o médico aponta para o celular, com o quadro do camelo dourado sobre fundo vermelho" width={1264} height={848} loading="lazy" />
+                <img src={consultaPhoto.url} alt="Dr. Caio Pádua, sem óculos e de terno azul-marinho, e o paciente à mesa de consulta enquanto o médico aponta para o celular, com o quadro do camelo dourado sobre fundo vermelho" width={1264} height={848} loading="lazy" />
                 <figcaption>
                   <span>NA CONSULTA</span>
                   <strong>O médico encontra o histórico autorizado na tela, com contexto para conduzir a avaliação.</strong>
