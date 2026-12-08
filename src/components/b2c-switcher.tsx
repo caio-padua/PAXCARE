@@ -88,7 +88,7 @@ const PROFILE_CONTENT: Record<
   }
 > = {
   paciente: {
-    kicker: "PAXCARE B2C · CLIENTE PACIENTE (PESSOA FÍSICA)",
+    kicker: "PAXCARE B2C · CLIENTE PACIENTE",
     badge: "Acesso individual · Paciente",
     title: "Seu prontuário no seu bolso,",
     emphasis: "em qualquer cidade ou país.",
@@ -102,7 +102,7 @@ const PROFILE_CONTENT: Record<
     ],
   },
   medico: {
-    kicker: "PAXCARE B2C · CLIENTE MÉDICO (PESSOA FÍSICA)",
+    kicker: "PAXCARE B2C · CLIENTE MÉDICO",
     badge: "Acesso individual · CPF + CRM",
     title: "O paciente convida,",
     emphasis: "você vê o histórico na hora.",
@@ -160,7 +160,7 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
                   <a href={PATIENT_AREA_URL}>Entrar como paciente <ArrowUpRight size={15} /></a>
                 </Button>
                 <Button type="button" variant="quiet" onClick={() => onSelect("medico")}>
-                  Sou médico (PF) <ArrowRight size={15} />
+                  Sou médico <ArrowRight size={15} />
                 </Button>
               </>
             )}
@@ -168,7 +168,11 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
         </article>
 
         <div className="b2c-architecture-stack">
-          <div className="b2c-group-label">PAXCARE · B2C (PESSOA FÍSICA)</div>
+          <div className="b2c-group-label">
+            <BrandArtwork compact />
+            <span>B2C · DA PLATAFORMA PARA VOCÊ</span>
+            <p>O aplicativo do paciente: sua história de saúde no celular, compartilhada com quem você escolher.</p>
+          </div>
           <div className="b2c-doors-pair">
             <Button
               type="button"
@@ -177,11 +181,7 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
               onClick={() => onSelect("paciente")}
               aria-pressed={!isDoctor}
             >
-              <div className="b2c-door-head">
-                <span>01 · PF</span>
-                <User size={16} />
-              </div>
-              <h4>Cliente Paciente</h4>
+              <div className="b2c-door-head"><User size={20} /><h4>Cliente Paciente</h4></div>
               <p>O prontuário é seu: leve para qualquer lugar e compartilhe com o médico que quiser, por convite.</p>
             </Button>
 
@@ -192,26 +192,25 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
               onClick={() => onSelect("medico")}
               aria-pressed={isDoctor}
             >
-              <div className="b2c-door-head">
-                <span>02 · PF</span>
-                <Stethoscope size={16} />
-              </div>
-              <h4>Cliente Médico</h4>
+              <div className="b2c-door-head"><Stethoscope size={20} /><h4>Cliente Médico</h4></div>
               <p>Convidado pelo paciente, o médico vê o histórico liberado na hora, sem pagar e sem instalar sistema, e pode ingressar no PAXCARE Medical Members.</p>
             </Button>
           </div>
 
           <div className="b2c-pj-bridge">
             <div className="b2c-pj-head">
-              <span>PAXMED · B2B (PESSOA JURÍDICA)</span>
-              <Building2 size={16} />
+              <Building2 size={22} />
+              <h4>PAXMED</h4>
             </div>
+            <span className="b2c-group-label">B2B · TECNOLOGIA PARA PROFISSIONAIS E ORGANIZAÇÕES</span>
             <div className="b2c-pj-body">
-              <div>
-                <h4>Clínicas e Empresas de Saúde (PJ)</h4>
-                <p>O PAXMED é a ferramenta do médico e da clínica para gerir o atendimento: prescrições, protocolos injetáveis, pedidos de exames, encaminhamentos, atestados de falta ou de horário, prescrição de dieta e de treino. Tudo o que o médico emite no PAXMED chega direto ao PAXCARE do paciente.</p>
-                <p className="b2c-pj-tech">Resumo: PAXCARE é B2C — o aplicativo do paciente. PAXMED é B2B — o sistema de gestão clínica (prontuário eletrônico e prescrição) que alimenta o PAXCARE.</p>
-              </div>
+              <h4>Para médicos, clínicas e empresas de saúde</h4>
+              <ul className="b2c-info-floors">
+                <li><strong>Gestão do atendimento</strong><p>Prontuário eletrônico e ferramentas para organizar a rotina clínica.</p></li>
+                <li><strong>Prescrições e protocolos</strong><p>Receitas, protocolos injetáveis, prescrição de dieta e de treino.</p></li>
+                <li><strong>Documentos médicos</strong><p>Pedidos de exames, encaminhamentos e atestados de falta ou de horário.</p></li>
+                <li><strong>Continuidade no PAXCARE</strong><p>O que o médico emite no PAXMED chega ao PAXCARE do paciente, reunindo o cuidado em sua história pessoal.</p></li>
+              </ul>
               <a href={PAXMED_SITE_URL} target="_blank" rel="noopener noreferrer" className="b2c-pj-link">
                 Conhecer o PAXMED <ArrowUpRight size={14} />
               </a>

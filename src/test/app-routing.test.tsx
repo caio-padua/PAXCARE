@@ -185,11 +185,10 @@ describe("PAXCARE private concept presentation", () => {
     expect(within(visionSection).queryByRole("link", { name: /Área do Médico/i })).toBeNull();
   });
 
-  it("subdivides PAXCARE B2C into Patient (PF) and Doctor (PF) with one-click switching while positioning PAXMED for PJ clinics", async () => {
+  it("switches between the patient and doctor profiles while preserving their destinations", async () => {
     const { container } = await renderRoute("/");
     const b2cSection = container.querySelector("#para-voce") as HTMLElement;
     expect(b2cSection).not.toBeNull();
-    expect(within(b2cSection).getByText(/PAXMED · B2B \(PESSOA JURÍDICA\)/i)).toBeInTheDocument();
 
     const doctorTab = within(b2cSection).getByRole("tab", { name: /^Cliente Médico$/i });
     fireEvent.click(doctorTab);

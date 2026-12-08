@@ -347,12 +347,12 @@ export function Index() {
 
         <section id="para-voce" className="section b2c-section" aria-labelledby="b2c-title">
           <div className="page-width">
-            <div className="editorial-heading" data-reveal>
+            <div className="editorial-heading b2c-centered-heading" data-reveal>
               <div>
-                <span className="eyebrow">PAXCARE B2C · PESSOA FÍSICA</span>
+                <span className="eyebrow">PAXCARE · B2C</span>
                 <h2 id="b2c-title">Duas pessoas. Uma história compartilhada <em>com permissão.</em></h2>
               </div>
-              <p><strong>PAXCARE é para você, paciente (B2C):</strong> seu prontuário no celular, para levar a qualquer médico, em qualquer lugar. <strong>PAXMED é para médicos e clínicas (B2B):</strong> o sistema em que o médico prescreve, cria protocolos e emite pedidos e atestados — e tudo chega direto ao seu PAXCARE.</p>
+              <p>B2C significa uma plataforma que atende você diretamente. No PAXCARE, o paciente reúne sua história de saúde e escolhe com quais médicos compartilhá-la.</p>
             </div>
             <div data-reveal>
               <B2cSubdivisionStage active={audience} onSelect={setAudience} />
@@ -364,9 +364,9 @@ export function Index() {
           <div className="paxmed-watermark" aria-hidden="true">PAXMED</div>
           <div className="page-width paxmed-grid">
             <div className="paxmed-copy" data-reveal>
-              <span className="eyebrow">PESSOA FÍSICA (B2C) × PESSOA JURÍDICA (B2B)</span>
+              <span className="eyebrow">PAXCARE · B2C × PAXMED · B2B</span>
               <h2 id="paxmed-title">PAXCARE para pessoas.<br /><em>PAXMED para clínicas e empresas.</em></h2>
-              <p>O PAXCARE cuida da experiência pessoal do paciente e do médico PF. O PAXMED atende clínicas e empresas de saúde que desejam organizar sua operação e, mediante autorização, conectar essa rotina à história que o paciente escolheu compartilhar.</p>
+              <p>Dois produtos, papéis complementares: o PAXCARE acompanha o paciente; o PAXMED organiza o trabalho de médicos, clínicas e empresas de saúde.</p>
               <p>Apresente essa visão ao seu profissional e abra uma nova conversa sobre continuidade, contexto e uma relação mais próxima com a sua saúde.</p>
               <div className="paxmed-actions-stack">
                 <SharePaxmedInviteButton />
@@ -376,9 +376,24 @@ export function Index() {
               </div>
             </div>
             <div className="ecosystem-visual" data-reveal>
-              <article className="ecosystem-card care-ecosystem"><span>B2C · PESSOA FÍSICA (PACIENTE E MÉDICO)</span><BrandArtwork compact className="ecosystem-brand" /><p>A história pessoal do paciente e o acesso individual do médico por CPF e CRM.</p><Heart size={22} /></article>
+              <article className="ecosystem-card care-ecosystem">
+                <BrandArtwork compact className="ecosystem-brand" />
+                <span>B2C · PARA O PACIENTE</span>
+                <ul className="b2c-info-floors">
+                  <li><strong>Sua história, com você</strong><p>Prontuário pessoal portátil no celular, inclusive em viagens internacionais.</p></li>
+                  <li><strong>Você escolhe com quem compartilhar</strong><p>Convide seu médico, inclusive da rede pública ou do exterior, para consultar o histórico autorizado.</p></li>
+                  <li><strong>Acesso individual do médico</strong><p>O profissional convidado acompanha os registros liberados pelo paciente, com identificação por CPF e CRM.</p></li>
+                </ul>
+              </article>
               <div className="ecosystem-connection"><i /><HeartHandshake size={25} /><i /></div>
-              <article className="ecosystem-card med-ecosystem"><span>B2B · PESSOA JURÍDICA (CLÍNICAS)</span><h3>PAXMED</h3><p>A plataforma empresarial para clínicas operarem em conexão direta com o PAXCARE.</p><Stethoscope size={22} /></article>
+              <article className="ecosystem-card med-ecosystem">
+                <h3>PAXMED</h3><span>B2B · PARA MÉDICOS E CLÍNICAS</span>
+                <ul className="b2c-info-floors">
+                  <li><strong>Tecnologia para a operação clínica</strong><p>B2B é uma solução voltada ao trabalho de profissionais e organizações de saúde.</p></li>
+                  <li><strong>Ferramentas para o atendimento</strong><p>Prontuário eletrônico, prescrições, protocolos, pedidos, encaminhamentos e atestados.</p></li>
+                  <li><strong>Conexão com a história do paciente</strong><p>A rotina clínica se conecta ao PAXCARE mediante autorização do paciente.</p></li>
+                </ul>
+              </article>
             </div>
           </div>
         </section>

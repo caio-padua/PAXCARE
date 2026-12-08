@@ -43,3 +43,5 @@ use the editor.
 
 - Render main-plan prices and portal-plan prices from the same local catalog in `paxcare-portal.ts` so owner-approved presentation values cannot diverge; this never configures Manager billing.
 - Manager screen extractions live in `src/components/manager-ui/` with origins in `manager-ui-origins.json`; they must never call APIs, hold tokens or enable payments, so the public repository stays free of production operations.
+
+- Keep product-panel relief in the shared semantic `--product-panel-bevel` token so centered B2C/B2B panels retain consistent elevation across screen sizes.
