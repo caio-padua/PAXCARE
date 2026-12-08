@@ -1,8 +1,9 @@
 # PAXCARE
-- [ ] Ler telas, dependências e testes Manager 7192c5e3; registrar inventário e origem.
-- [ ] Extrair apresentações reais para áreas faltantes e Meu Pulso, mantendo interfaces anteriores como complemento.
-- [ ] Rastrear 17 abas + Meus Bolões e Meus Jogos, com transações bloqueadas e navegação de retorno.
-- [ ] Testar regressões/isolamento, compilar e gerar screenshots desktop/celular e relatório de fidelidade.
+- [x] Ler telas, dependências e testes Manager 7192c5e3; registrar inventário e origem.
+- [x] Extrair apresentações reais para áreas faltantes e Meu Pulso, mantendo interfaces anteriores como complemento.
+- [ ] Extrair cofre, convite médico, comunicação, conversa e planos originais (hoje ainda adaptação anterior).
+- [x] Rastrear 17 abas + Meus Bolões e Meus Jogos, com transações bloqueadas e navegação de retorno.
+- [x] Testar regressões/isolamento, compilar e gerar screenshots desktop/celular e relatório de fidelidade.
 - [x] Revisar linguagem da apresentação sem avisos repetidos, preservando limites junto às ações sensíveis.
 - [x] Conferir categorias e preços no GitHub do Manager e verificar regressões desktop/celular.
 - [x] Receber aprovação dos preços mensais e exibir os quatro valores na seção principal de planos, sem ativar cobrança.
