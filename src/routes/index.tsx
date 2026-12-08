@@ -29,7 +29,7 @@ import { CorporatePanel, TripleCSelector, type TripleCDoor } from "@/components/
 import { ManagerShowcase, PaxcareCommercialSections } from "@/components/manager-showcase";
 import { MembershipPlans } from "@/components/membership-plans";
 import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
-import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
+import symbolComposite from "@/assets/paxcare-composite-clean.png.asset.json";
 import consultaPhoto from "@/assets/consulta-dr-caio-marinho-real.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-celular-paxcare-header.png.asset.json";
 import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
@@ -189,7 +189,7 @@ export function Index() {
                 <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
                 <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
                 <div className="hero-symbol">
-                  <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
+                  <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1082} height={853} fetchPriority="high" />
                 </div>
               </div>
               <div
@@ -416,7 +416,7 @@ export function Index() {
             </div>
             <div className="portal-frame" data-reveal>
               <div className="portal-frame-line"><BrandArtwork compact /><span>PORTAL DO PACIENTE</span></div>
-              <div className="portal-symbol"><img src={symbolComposite.url} alt="PAXCARE" width={1024} height={1110} /></div>
+              <div className="portal-symbol"><img src={symbolComposite.url} alt="PAXCARE" width={1082} height={853} /></div>
               <div className="portal-welcome"><span>BEM-VINDO AO SEU ESPAÇO</span><h3>A sua história continua aqui.</h3><p>Uma experiência pessoal, inteira e feita para acompanhar você.</p></div>
               <Button asChild variant="champagne"><a href={PATIENT_AREA_URL}>Entrar na experiência <ArrowUpRight size={16} /></a></Button>
               <div className="relative mt-4 w-full border-t border-primary-foreground/15 pt-2 text-center">
