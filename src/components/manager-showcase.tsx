@@ -34,6 +34,21 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandArtwork } from "@/components/pax-care";
+import EvolucaoExamesPanel from "./manager-ui/EvolucaoExamesPanel";
+import MinhaCategoriaCliente from "./manager-ui/MinhaCategoriaCliente";
+import MeusMedicamentos from "./manager-ui/MeusMedicamentos";
+import EnviarTabForm from "./manager-ui/EnviarTabForm";
+import PlanilhaComparativaPortal from "./manager-ui/PlanilhaComparativaPortal";
+import ExcluirContaPaxCare from "./manager-ui/ExcluirContaPaxCare";
+import ClubVipCliente from "./manager-ui/ClubVipCliente";
+import { GrupoVipBoloes, type StatusMembro } from "./manager-ui/GrupoVipConexao";
+import MeusBoloesCliente from "./manager-ui/MeusBoloesCliente";
+import MeusJogosCliente from "./manager-ui/meus-jogos/MeusJogosCliente";
+import MeuPulsoCliente from "./manager-ui/MeuPulsoCliente";
+import FotosCorpoCliente from "./manager-ui/FotosCorpoCliente";
+import RecursosPremiumCliente from "./manager-ui/RecursosPremiumCliente";
+import PaxStore, { SiteEmbutido } from "./manager-ui/PaxStore";
+import { InicioTab, AgendaTab, AgendaHistory, DocumentosTab, ProtocolCard } from "./manager-ui/area-panels";
 import { ExamsPreview, ProtocolPreview, RoutinePreview } from "@/components/pax-previews";
 import {
   DEVELOPMENT_TOOLS,
@@ -42,6 +57,7 @@ import {
   PORTAL_TABS,
   formatDraftPrice,
   type PortalTabKey,
+  type PortalDestination,
 } from "@/lib/paxcare-portal";
 
 const DEFAULT_PORTAL_URL = "https://paxmed.com.br/area";
@@ -403,6 +419,13 @@ function PlansPanel({ portalUrl }: { portalUrl: string }) {
 
 export function ManagerShowcase({ portalUrl = DEFAULT_PORTAL_URL }: { portalUrl?: string }) {
   const [activeTab, setActiveTab] = useState<PortalTabKey>("paxcare");
+  const [subtab, setSubtab] = useState<"boloes" | "meusjogos" | null>(null);
+  const [returnTab, setReturnTab] = useState<PortalTabKey>("clubvip");
+  const [membership, setMembership] = useState<StatusMembro>("convidado");
+  const onGo = (tab: PortalDestination) => {
+    if (tab === "boloes" || tab === "meusjogos") { setReturnTab(activeTab); setSubtab(tab); }
+    else { setSubtab(null); setActiveTab(tab); }
+  };
   const active = PORTAL_TABS.find((tab) => tab.key === activeTab) ?? PORTAL_TABS[0];
 
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -411,7 +434,7 @@ export function ManagerShowcase({ portalUrl = DEFAULT_PORTAL_URL }: { portalUrl?
     const direction = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
     const next = PORTAL_TABS[(index + direction + PORTAL_TABS.length) % PORTAL_TABS.length];
     if (!next) return;
-    setActiveTab(next.key);
+    onGo(next.key);
     document.getElementById(`manager-tab-${next.key}`)?.focus();
   }
 
@@ -439,7 +462,7 @@ export function ManagerShowcase({ portalUrl = DEFAULT_PORTAL_URL }: { portalUrl?
                     aria-controls="manager-active-panel"
                     tabIndex={activeTab === tab.key ? 0 : -1}
                     className={`manager-demo-tab ${activeTab === tab.key ? "is-active" : ""}`}
-                    onClick={() => setActiveTab(tab.key)}
+                    onClick={() => onGo(tab.key)}
                     onKeyDown={(event) => handleTabKey(event, index)}
                   >
                     <Icon size={16} /><span><strong>{tab.label}</strong></span>
@@ -450,19 +473,30 @@ export function ManagerShowcase({ portalUrl = DEFAULT_PORTAL_URL }: { portalUrl?
           </div>
           <div className="manager-demo-content">
             <div className="manager-active-context"><span>{active?.label}</span><small>Sua história de cuidado</small></div>
-            <div id="manager-active-panel" role="tabpanel" aria-labelledby={`manager-tab-${activeTab}`} key={activeTab}>
-              {activeTab === "inicio" && <InicioPanel onGo={setActiveTab} />}
-              {activeTab === "protocolos" && <div className="manager-embedded-preview"><ProtocolPreview /></div>}
-              {activeTab === "documentos" && <div className="manager-embedded-preview"><ExamsPreview /></div>}
-              {activeTab === "enviar" && <UploadPanel />}
-              {activeTab === "evolucao" && <div className="manager-embedded-preview"><ExamsPreview /></div>}
-              {activeTab === "pulso" && <div className="manager-embedded-preview"><RoutinePreview /></div>}
-              {activeTab === "minhacategoria" && <CategoryPanel />}
+            <div id="manager-active-panel" role="tabpanel" aria-labelledby={`manager-tab-${activeTab}`} key={subtab ?? activeTab}>
+              {subtab ? <div className="manager-source space-y-4" data-testid={`portal-subtab-${subtab}`}>
+                <Button variant="outline" type="button" onClick={() => { setSubtab(null); setActiveTab(returnTab); }}>← Voltar {returnTab === "inicio" ? "ao início" : "ao Grupo VIP"}</Button>
+                <p className="source-disclosure">Exemplo isolado de recreação adulta. Sem compra, PIX, envio ou registro; não é benefício médico nem promessa financeira.</p>
+                {subtab === "boloes" ? <><GrupoVipBoloes membro={membership === "ativo"} /><MeusBoloesCliente /></> : <MeusJogosCliente membro={membership === "ativo"} />}
+              </div> : <>
+              {activeTab === "inicio" && <><div className="manager-source"><InicioTab onGo={onGo} /></div><InicioPanel onGo={onGo} /></>}
+              {activeTab === "protocolos" && <><div className="manager-source"><ProtocolCard p={{id:1,title:"Protocolo de exemplo",status:"active",startDate:"2026-12-07",endDate:null,unit:"Clínica de exemplo",serviceType:"Acompanhamento",totalSessions:0,completedSessions:0,totalValue:0,items:[]}} /></div><div className="manager-embedded-preview"><ProtocolPreview /></div></>}
+              {activeTab === "agenda" && <div className="manager-source space-y-4"><AgendaTab /><AgendaHistory /><PortalLink url={portalUrl}>Consultar agenda no portal</PortalLink></div>}
+              {activeTab === "documentos" && <><div className="manager-source"><DocumentosTab /></div><div className="manager-embedded-preview"><ExamsPreview /></div></>}
+              {activeTab === "enviar" && <><div className="manager-source"><p className="source-disclosure">Exemplo isolado: nenhum arquivo é lido ou enviado.</p><EnviarTabForm /></div><UploadPanel /></>}
+              {activeTab === "evolucao" && <><div className="manager-source"><p className="source-disclosure">Planilha de exemplo, sem resultado clínico real.</p><EvolucaoExamesPanel /></div><div className="manager-embedded-preview"><ExamsPreview /></div></>}
+              {activeTab === "pulso" && <><div className="manager-source"><MeuPulsoCliente /></div><details className="mt-6"><summary>Medicamentos e rotina</summary><div className="manager-source"><MeusMedicamentos /></div><div className="manager-embedded-preview"><RoutinePreview /></div></details></>}
+              {activeTab === "fotos" && <div className="manager-source"><p className="source-disclosure">Exemplo de organização: somente nomes de arquivos, sem ler imagens ou enviar fotos e consentimento.</p><FotosCorpoCliente /></div>}
+              {activeTab === "minhacategoria" && <><div className="manager-source"><MinhaCategoriaCliente /></div><CategoryPanel /></>}
+              {activeTab === "clubvip" && <div className="manager-source"><p className="source-disclosure">Exemplo de convite. Aceitar, recusar e sair alteram apenas esta sessão, sem adesão real.</p><ClubVipCliente status={membership} onResponder={(action) => setMembership(action === "aceitar" ? "ativo" : action === "recusar" ? "recusou" : "saiu")} onAbrirBoloes={() => onGo("boloes")} onAbrirMeusJogos={() => onGo("meusjogos")} /></div>}
               {activeTab === "comunicacao" && <CommunicationPanel portalUrl={portalUrl} />}
               {activeTab === "paxcare" && <VaultPanel />}
-              {activeTab === "premium" && <PremiumPanel onGo={setActiveTab} />}
-              {activeTab === "conta" && <PlansPanel portalUrl={portalUrl} />}
-              {["agenda", "fotos", "clubvip", "vitrine", "paxhome", "paxprice"].includes(activeTab) && <InfoPanel tab={activeTab} portalUrl={portalUrl} />}
+              {activeTab === "vitrine" && <div className="manager-source"><PaxStore /></div>}
+              {activeTab === "paxhome" && <div className="manager-source"><SiteEmbutido titulo="PAXHOME" url="https://paxhome.lovable.app" /></div>}
+              {activeTab === "paxprice" && <div className="manager-source"><SiteEmbutido titulo="PAXPRICE" url="https://paxprice.lovable.app" /></div>}
+              {activeTab === "premium" && <><div className="manager-source"><RecursosPremiumCliente onAbrirPlano={() => onGo("conta")} /></div><PremiumPanel onGo={onGo} /></>}
+              {activeTab === "conta" && <><PlansPanel portalUrl={portalUrl} /><div className="manager-source mt-6"><ExcluirContaPaxCare /></div></>}
+              </>}
             </div>
           </div>
         </div>

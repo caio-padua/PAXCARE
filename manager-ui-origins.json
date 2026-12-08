@@ -1,0 +1,192 @@
+[
+  {
+    "source": "lib/club-vip-catalogo.ts",
+    "start": 1,
+    "end": 64,
+    "destination": "src/components/manager-ui/club-vip-catalogo.ts",
+    "sha256": "64a7bbafe8ee7e0a8db39e82906e38e9b07790de2e5eab25d6b2c77275fe5b89"
+  },
+  {
+    "source": "components/ClubVipCliente.tsx",
+    "start": 1,
+    "end": 149,
+    "destination": "src/components/manager-ui/ClubVipCliente.tsx",
+    "sha256": "d6e898aea5af0330ab6a0e2e16687aaa2ca5f5944c792215a7d0126b9ff20fb8"
+  },
+  {
+    "source": "components/GrupoVipConexao.tsx",
+    "start": 11,
+    "end": 104,
+    "destination": "src/components/manager-ui/GrupoVipConexao.tsx",
+    "sha256": "1b700577e8760152abe657ce901b233ff64ce78d653ca2343184103d8789bddd"
+  },
+  {
+    "source": "components/MeusBoloesCliente.tsx",
+    "start": 1,
+    "end": 201,
+    "destination": "src/components/manager-ui/MeusBoloesCliente.tsx",
+    "sha256": "0119a85580e12b6eaaa44f49e9bf2d98a59437f4d71796928e404fb00be7b260"
+  },
+  {
+    "source": "components/meus-jogos/tipos.ts",
+    "start": 1,
+    "end": 53,
+    "destination": "src/components/manager-ui/meus-jogos/tipos.ts",
+    "sha256": "4e2e82d3311d7c3f0bf34abac5ada3a2bd9ffebeb75f95d2122a59ca45655421"
+  },
+  {
+    "source": "components/meus-jogos/Volante.tsx",
+    "start": 1,
+    "end": 31,
+    "destination": "src/components/manager-ui/meus-jogos/Volante.tsx",
+    "sha256": "7f57e99b8903d4be83123394d6534976976fae25557990d2b0a709ca5bf8aed8"
+  },
+  {
+    "source": "components/meus-jogos/AvatarComprovante.tsx",
+    "start": 1,
+    "end": 16,
+    "destination": "src/components/manager-ui/meus-jogos/AvatarComprovante.tsx",
+    "sha256": "b906caa1e0bacd04b709dea07fb7dbc5d5a23d6c6d9b777ef4b7248d8a4b485b"
+  },
+  {
+    "source": "components/meus-jogos/Pedidos.tsx",
+    "start": 1,
+    "end": 98,
+    "destination": "src/components/manager-ui/meus-jogos/Pedidos.tsx",
+    "sha256": "f1b5fb24e84efc1c067b2e38fcb637be090bc98ef19337ace36b196207792d5b"
+  },
+  {
+    "source": "components/meus-jogos/Resultados.tsx",
+    "start": 1,
+    "end": 40,
+    "destination": "src/components/manager-ui/meus-jogos/Resultados.tsx",
+    "sha256": "665483a090a5d3a82f8744a8a5685186e82a558a5e31243ffec34077174018c6"
+  },
+  {
+    "source": "components/meus-jogos/MeusJogosCliente.tsx",
+    "start": 1,
+    "end": 339,
+    "destination": "src/components/manager-ui/meus-jogos/MeusJogosCliente.tsx",
+    "sha256": "433623c69dd0fddc26912fc4b03067d4120071b1f98211b0848595b1b2ede5ab"
+  },
+  {
+    "source": "components/fotos-corpo/shared.tsx",
+    "start": 1,
+    "end": 70,
+    "destination": "src/components/manager-ui/fotos-shared.tsx",
+    "sha256": "18174ffc0116092bdb898af89397a95508775ac01244b536ac521a3364a9cdc3"
+  },
+  {
+    "source": "components/FotosCorpoCliente.tsx",
+    "start": 1,
+    "end": 199,
+    "destination": "src/components/manager-ui/FotosCorpoCliente.tsx",
+    "sha256": "b070df3f526ddce45f5b5798e6d60f523456b03e47095239ea562b2b5abc297e"
+  },
+  {
+    "source": "components/RecursosPremiumCliente.tsx",
+    "start": 1,
+    "end": 31,
+    "destination": "src/components/manager-ui/RecursosPremiumCliente.tsx",
+    "sha256": "a27785adc41526594a586701918faf303423a064ceef49223f96281acbba47cc"
+  },
+  {
+    "source": "components/MeuPulsoCliente.tsx",
+    "start": 203,
+    "end": 369,
+    "destination": "src/components/manager-ui/MeuPulsoCliente.tsx",
+    "sha256": "445dacc0e4f272676d0fec71cc767cd3ec3116de05ac9a658f4edbaa2e53d42a"
+  },
+  {
+    "source": "pages/cockpit-cliente/PainelPulso.tsx",
+    "start": 1,
+    "end": 26,
+    "destination": "src/components/manager-ui/PainelPulso.tsx",
+    "sha256": "fad6e9eb8640132bf50bcd6e313079d6dfc26a0c45f923eac676123000fb480c"
+  },
+  {
+    "source": "pages/area.tsx",
+    "start": 1117,
+    "end": 1990,
+    "destination": "src/components/manager-ui/area-panels.tsx",
+    "sha256": "dcf1b4b128b01b6cb16a268a3b18b506679bfb8cbbbd19ed73932d7b7b475a5b"
+  },
+  {
+    "source": "pages/paxstore/index.tsx",
+    "start": 1,
+    "end": 62,
+    "destination": "src/components/manager-ui/PaxStore.tsx",
+    "sha256": "4729c018e9d399d9019facb33837ed4f62b2c7e42b3b3556d385505618a33631"
+  },
+  {
+    "source": "components/PedidosMedicosCliente.tsx",
+    "start": 97,
+    "end": 201,
+    "destination": "src/components/manager-ui/PedidosMedicosCliente.tsx",
+    "sha256": "a67318edf5275bcf3053df9324152d9e0d698eef1171ac5142972db9faa5df6f"
+  },
+  {
+    "source": "components/ExamesAvulsosCliente.tsx",
+    "start": 70,
+    "end": 148,
+    "destination": "src/components/manager-ui/ExamesAvulsosCliente.tsx",
+    "sha256": "d3b9583d2540141875618c76e92a18786429c3a9e324df58c42e12942ec6db47"
+  },
+  {
+    "source": "pages/cockpit-cliente/GraficoZonas.tsx",
+    "start": 1,
+    "end": 280,
+    "destination": "src/components/manager-ui/GraficoZonas.tsx",
+    "sha256": "d19c95a04cc4aec8ce7749b158616e33e1f12a841afd14a21b19cf349778b7be"
+  },
+  {
+    "source": "pages/cockpit-cliente/graficoPadrao.ts",
+    "start": 1,
+    "end": 18,
+    "destination": "src/components/manager-ui/graficoPadrao.ts",
+    "sha256": "408a7ff3abaf26d95dcbb73bdd09d19de9b87ff5cb3c094ae6ec06c6d8c7057c"
+  },
+  {
+    "source": "pages/area.tsx",
+    "start": 1971,
+    "end": 2182,
+    "destination": "src/components/manager-ui/PlanilhaComparativaPortal.tsx",
+    "sha256": "dcf1b4b128b01b6cb16a268a3b18b506679bfb8cbbbd19ed73932d7b7b475a5b"
+  },
+  {
+    "source": "pages/area.tsx",
+    "start": 2353,
+    "end": 2455,
+    "destination": "src/components/manager-ui/EnviarTabForm.tsx",
+    "sha256": "dcf1b4b128b01b6cb16a268a3b18b506679bfb8cbbbd19ed73932d7b7b475a5b"
+  },
+  {
+    "source": "components/ExcluirContaPaxCare.tsx",
+    "start": 46,
+    "end": 78,
+    "destination": "src/components/manager-ui/ExcluirContaPaxCare.tsx",
+    "sha256": "278e881d37471aa3c1881d4925102c6cad3d0ee64a4b910ecec41c659ce7421b"
+  },
+  {
+    "source": "components/MeusMedicamentos.tsx",
+    "start": 408,
+    "end": 479,
+    "destination": "src/components/manager-ui/MeusMedicamentos.tsx",
+    "sha256": "700ad2c648ec700bec0715c7dd702f2eeb6afd9eef7031a7d44b4b5778a8518c"
+  },
+  {
+    "source": "pages/cockpit/panels/EvolucaoExamesPanel.tsx",
+    "start": 1335,
+    "end": 1422,
+    "destination": "src/components/manager-ui/EvolucaoExamesPanel.tsx",
+    "sha256": "ffd1615b971531de00ea5f121f79c59a1eb7d1fe6175f9e81353cc849a8ff242",
+    "scope": "Partial: tools and client layout options only; table and graph from their separately traced components."
+  },
+  {
+    "source": "components/MinhaCategoriaCliente.tsx",
+    "start": 38,
+    "end": 100,
+    "destination": "src/components/manager-ui/MinhaCategoriaCliente.tsx",
+    "sha256": "542e08c42389ee75dd1c2ae876fb2a8d4bcb8a93d485c16b473aa8e1d582e131"
+  }
+]

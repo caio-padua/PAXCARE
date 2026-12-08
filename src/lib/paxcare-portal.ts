@@ -19,6 +19,13 @@ export type PortalTabKey =
   | "premium"
   | "conta";
 
+export type PortalSubtabKey = "boloes" | "meusjogos";
+export type PortalDestination = PortalTabKey | PortalSubtabKey;
+export const PORTAL_SUBTABS = [
+  { key: "boloes", label: "Meus Bolões", parent: "clubvip" },
+  { key: "meusjogos", label: "Meus Jogos", parent: "clubvip" },
+] as const;
+
 export const CLASSIFICATION_LABELS: Record<PortalClassification, string> = {
   b2c: "B2C próprio",
   clinica: "Dependente de clínica",
