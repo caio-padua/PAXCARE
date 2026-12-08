@@ -33,6 +33,8 @@ import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json"
 import consultaPhoto from "@/assets/consulta-dr-caio-marinho-real.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
 import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
+import consultaCinzaPhoto from "@/assets/consulta-dr-caio-terno-cinza-celular.png.asset.json";
+import consultaVinhoPhoto from "@/assets/consulta-dr-caio-terno-vinho-notebook.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -183,13 +185,27 @@ export function Index() {
               </div>
             </div>
             <figure className="hero-art">
-              <div className="hero-symbol-stage">
-                <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
-                <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
-                <div className="hero-symbol">
-                  <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
+              {door === "corporate" ? (
+                <div className="hero-symbol-stage">
+                  <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
+                  <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
+                  <div className="hero-symbol">
+                    <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="hero-door-photo" key={door}>
+                  <img
+                    src={door === "clinica" ? consultaVinhoPhoto.url : consultaCinzaPhoto.url}
+                    alt={door === "clinica"
+                      ? "Dr. Caio Pádua, sem óculos e de terno vinho, acompanha um paciente na tela de um notebook à mesa de consulta, com o quadro do camelo dourado ao fundo"
+                      : "Dr. Caio Pádua, sem óculos e de terno cinza, mostra o celular a uma paciente à mesa de consulta, com o quadro do camelo dourado ao fundo"}
+                    width={1920}
+                    height={1080}
+                    loading="lazy"
+                  />
+                </div>
+              )}
               <div
                 className="hero-feature-stage"
                 aria-label="Funções do PAXCARE em destaque"

@@ -164,6 +164,10 @@ describe("PAXCARE private concept presentation", () => {
     expect(container.querySelectorAll(".site-header .tf-flash").length).toBeGreaterThan(0);
     expect(container.querySelectorAll(".site-footer .tf-flash").length).toBeGreaterThan(0);
     expect(container.querySelector(".hero-symbol .pax-medallion")).toBeNull();
+    const heroPhoto = container.querySelector(".hero-door-photo img") as HTMLImageElement;
+    expect(heroPhoto).not.toBeNull();
+    expect(heroPhoto.getAttribute("src")).toContain("consulta-dr-caio-terno-cinza-celular.png");
+    fireEvent.click(screen.getByRole("tab", { name: "Corporate" }));
     expect(container.querySelector(".hero-symbol img")).not.toBeNull();
     expect(Index).toBeDefined();
   });
