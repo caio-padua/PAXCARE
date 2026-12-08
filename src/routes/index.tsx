@@ -31,7 +31,7 @@ import { MembershipPlans } from "@/components/membership-plans";
 import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
 import consultaPhoto from "@/assets/consulta-dr-caio-marinho-real.png.asset.json";
-import maoCelularPhoto from "@/assets/mao-celular-evolucao-exames.png.asset.json";
+import maoCelularPhoto from "@/assets/mao-celular-evolucao-paxcare.png.asset.json";
 import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
 import consultaCinzaPhoto from "@/assets/consulta-dr-caio-terno-cinza-celular.png.asset.json";
 import consultaVinhoPhoto from "@/assets/consulta-dr-caio-terno-vinho-notebook.png.asset.json";
