@@ -164,10 +164,9 @@ describe("PAXCARE private concept presentation", () => {
     expect(container.querySelectorAll(".site-header .tf-flash").length).toBeGreaterThan(0);
     expect(container.querySelectorAll(".site-footer .tf-flash").length).toBeGreaterThan(0);
     expect(container.querySelector(".hero-symbol .pax-medallion")).toBeNull();
-    const heroPhoto = container.querySelector(".hero-door-photo img") as HTMLImageElement;
+    const heroPhoto = container.querySelector(".editorial-photo-primary img") as HTMLImageElement;
     expect(heroPhoto).not.toBeNull();
     expect(heroPhoto.getAttribute("src")).toContain("consulta-dr-caio-terno-cinza-celular.png");
-    fireEvent.click(screen.getByRole("tab", { name: "Corporate" }));
     expect(container.querySelector(".hero-symbol img")).not.toBeNull();
     expect(Index).toBeDefined();
   });
@@ -179,7 +178,7 @@ describe("PAXCARE private concept presentation", () => {
     expect(doctorLinks[0]).toHaveAttribute("href", "/medicos");
     expect(screen.getAllByText(/PAXCARE Medical Members/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.queryByText(/Médicos Renomados/i)).toBeNull();
-    expect(screen.getByAltText(/Dr\. Caio Pádua, sem óculos e de terno azul-marinho/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/Dr\. Caio Pádua, sem óculos e de terno cinza/i)).toBeInTheDocument();
     expect(screen.getByAltText(/Mão segurando o celular/i)).toBeInTheDocument();
 
     const visionSection = container.querySelector("#visao") as HTMLElement;

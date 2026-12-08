@@ -185,27 +185,13 @@ export function Index() {
               </div>
             </div>
             <figure className="hero-art">
-              {door === "corporate" ? (
-                <div className="hero-symbol-stage">
-                  <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
-                  <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
-                  <div className="hero-symbol">
-                    <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
-                  </div>
+              <div className="hero-symbol-stage">
+                <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
+                <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
+                <div className="hero-symbol">
+                  <img src={symbolComposite.url} alt="Símbolo oficial PAXCARE dourado, com o nome PAXCARE" width={1024} height={1110} fetchPriority="high" />
                 </div>
-              ) : (
-                <div className="hero-door-photo" key={door}>
-                  <img
-                    src={door === "clinica" ? consultaVinhoPhoto.url : consultaCinzaPhoto.url}
-                    alt={door === "clinica"
-                      ? "Dr. Caio Pádua, sem óculos e de terno vinho, acompanha um paciente na tela de um notebook à mesa de consulta, com o quadro do camelo dourado ao fundo"
-                      : "Dr. Caio Pádua, sem óculos e de terno cinza, mostra o celular a uma paciente à mesa de consulta, com o quadro do camelo dourado ao fundo"}
-                    width={1920}
-                    height={1080}
-                    loading="lazy"
-                  />
-                </div>
-              )}
+              </div>
               <div
                 className="hero-feature-stage"
                 aria-label="Funções do PAXCARE em destaque"
@@ -247,7 +233,18 @@ export function Index() {
             </div>
             <div className="vision-photo-story" data-reveal>
               <figure className="editorial-photo-card editorial-photo-primary">
-                <img src={consultaPhoto.url} alt="Dr. Caio Pádua, sem óculos e de terno azul-marinho, e o paciente à mesa de consulta enquanto o médico aponta para o celular, com o quadro do camelo dourado sobre fundo vermelho" width={1536} height={1024} loading="lazy" />
+                <img
+                  key={door}
+                  src={door === "clinica" ? consultaVinhoPhoto.url : door === "cliente" ? consultaCinzaPhoto.url : consultaPhoto.url}
+                  alt={door === "clinica"
+                    ? "Dr. Caio Pádua, sem óculos e de terno vinho, acompanha um paciente na tela de um notebook à mesa de consulta, com o quadro do camelo dourado ao fundo"
+                    : door === "cliente"
+                      ? "Dr. Caio Pádua, sem óculos e de terno cinza, mostra o celular a uma paciente à mesa de consulta, com o quadro do camelo dourado ao fundo"
+                      : "Dr. Caio Pádua, sem óculos e de terno azul-marinho, e o paciente à mesa de consulta enquanto o médico aponta para o celular, com o quadro do camelo dourado sobre fundo vermelho"}
+                  width={door === "corporate" ? 1536 : 1920}
+                  height={door === "corporate" ? 1024 : 1080}
+                  loading="lazy"
+                />
                 <figcaption>
                   <span>NA CONSULTA</span>
                   <strong>O médico encontra o histórico autorizado na tela, com contexto para conduzir a avaliação.</strong>
