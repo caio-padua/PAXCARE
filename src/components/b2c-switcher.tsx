@@ -90,25 +90,26 @@ const PROFILE_CONTENT: Record<
   paciente: {
     kicker: "PAXCARE B2C · CLIENTE PACIENTE (PESSOA FÍSICA)",
     badge: "Acesso individual · Paciente",
-    title: "Sua história inteira,",
-    emphasis: "sem sacolinhas nem logins perdidos.",
+    title: "Seu prontuário no seu bolso,",
+    emphasis: "em qualquer cidade ou país.",
     summary:
-      "Comece pelos exames e registros que já estão com você, sem depender de uma clínica. Reúna resultados de diferentes lugares, acompanhe sua rotina e escolha por categoria o que compartilhar com cada profissional.",
+      "O PAXCARE é do paciente, não da clínica. Você guarda exames, laudos, receitas e atestados em um só lugar e leva tudo no celular, inclusive em viagens internacionais. Para mostrar seu histórico a um médico — particular, de outro país ou do posto de saúde — basta convidá-lo: ele aceita e já vê na hora, pelo próprio celular, sem pagar nada e sem instalar sistema. Em termos técnicos: prontuário pessoal portátil (PHR), com compartilhamento por convite, por categoria, com prazo e revogação a qualquer momento.",
     highlights: [
-      "Exames de vários laboratórios em uma linha do tempo",
-      "Rotina de medicamentos, creatina e whey",
-      "Compartilhamento por categoria, com prazo e revogação",
+      "Exames de vários laboratórios em uma linha do tempo, com gráficos de evolução",
+      "Convite instantâneo ao médico, inclusive da rede pública e no exterior — gratuito para ele",
+      "Receitas, protocolos, dieta, treino e atestados enviados pelo seu médico chegam direto aqui",
+      "Cotação e compra de fórmulas e de equipamentos fitness na própria plataforma",
     ],
   },
   medico: {
     kicker: "PAXCARE B2C · CLIENTE MÉDICO (PESSOA FÍSICA)",
     badge: "Acesso individual · CPF + CRM",
-    title: "Os exames do seu paciente,",
-    emphasis: "acessados como médico pessoa física.",
+    title: "O paciente convida,",
+    emphasis: "você vê o histórico na hora.",
     summary:
-      "A proposta para médicos pessoa física não exige a implantação de um sistema empresarial. Com identificação por Nome, CRM e CPF, você acessa somente os exames autorizados pelo paciente e pode conhecer o PAXCARE Medical Members.",
+      "Recebeu o convite de um paciente? Aceite com Nome, CRM e CPF e veja pelo celular os exames e registros que ele liberou — sem mensalidade, sem instalar sistema, seja no consultório, no plantão, no posto de saúde ou no exterior. Você só enxerga o que o paciente autorizou, pelo tempo que ele definiu.",
     highlights: [
-      "Adesão individual PF com Nome, CRM e CPF",
+      "Acesso gratuito para o médico convidado, direto do celular",
       "Resultados de múltiplos laboratórios em uma única tela",
       "Ingresso por convite no PAXCARE Medical Members",
     ],
@@ -181,7 +182,7 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
                 <User size={16} />
               </div>
               <h4>Cliente Paciente</h4>
-              <p>Cofre pessoal, exames de vários laboratórios, rotina e compartilhamento.</p>
+              <p>O prontuário é seu: leve para qualquer lugar e compartilhe com o médico que quiser, por convite.</p>
             </Button>
 
             <Button
@@ -196,7 +197,7 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
                 <Stethoscope size={16} />
               </div>
               <h4>Cliente Médico</h4>
-              <p>Acesso individual por CPF e CRM aos exames liberados e ao PAXCARE Medical Members.</p>
+              <p>Convidado pelo paciente, o médico vê o histórico liberado na hora, sem pagar e sem instalar sistema, e pode ingressar no PAXCARE Medical Members.</p>
             </Button>
           </div>
 
@@ -208,7 +209,8 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
             <div className="b2c-pj-body">
               <div>
                 <h4>Clínicas e Empresas de Saúde (PJ)</h4>
-                <p>Quando o consultório ou clínica adquire a plataforma institucional completa conectada diretamente ao PAXCARE.</p>
+                <p>O PAXMED é a ferramenta do médico e da clínica para gerir o atendimento: prescrições, protocolos injetáveis, pedidos de exames, encaminhamentos, atestados de falta ou de horário, prescrição de dieta e de treino. Tudo o que o médico emite no PAXMED chega direto ao PAXCARE do paciente.</p>
+                <p className="b2c-pj-tech">Resumo: PAXCARE é B2C — o aplicativo do paciente. PAXMED é B2B — o sistema de gestão clínica (prontuário eletrônico e prescrição) que alimenta o PAXCARE.</p>
               </div>
               <a href={PAXMED_SITE_URL} target="_blank" rel="noopener noreferrer" className="b2c-pj-link">
                 Conhecer o PAXMED <ArrowUpRight size={14} />

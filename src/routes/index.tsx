@@ -352,7 +352,7 @@ export function Index() {
                 <span className="eyebrow">PAXCARE B2C · PESSOA FÍSICA</span>
                 <h2 id="b2c-title">Duas pessoas. Uma história compartilhada <em>com permissão.</em></h2>
               </div>
-              <p>Para o paciente, autonomia para reunir e acompanhar sua saúde. Para o médico pessoa física, acesso individual somente ao que foi autorizado. Clínicas e empresas se conectam pelo PAXMED, sem misturar essas jornadas.</p>
+              <p><strong>PAXCARE é para você, paciente (B2C):</strong> seu prontuário no celular, para levar a qualquer médico, em qualquer lugar. <strong>PAXMED é para médicos e clínicas (B2B):</strong> o sistema em que o médico prescreve, cria protocolos e emite pedidos e atestados — e tudo chega direto ao seu PAXCARE.</p>
             </div>
             <div data-reveal>
               <B2cSubdivisionStage active={audience} onSelect={setAudience} />

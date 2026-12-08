@@ -1586,3 +1586,4 @@ h2 em { display: inline; }
 .manager-source .mj-bola { position:relative; }
 .manager-source .source-form-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; }
 .manager-source .pn-cal-faixa { color:var(--primary-foreground); }
+.b2c-pj-tech { margin-top: 8px; font-size: .86em; opacity: .82; font-style: italic; }
