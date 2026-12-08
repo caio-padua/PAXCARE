@@ -175,7 +175,7 @@ describe("PAXCARE private concept presentation", () => {
     expect(doctorLinks[0]).toHaveAttribute("href", "/medicos");
     expect(screen.getAllByText(/PAXCARE Medical Members/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.queryByText(/Médicos Renomados/i)).toBeNull();
-    expect(screen.getByAltText(/Médico brasileiro sorrindo/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/Dr\. Caio Pádua, sem óculos e de terno azul-marinho/i)).toBeInTheDocument();
     expect(screen.getByAltText(/Mão segurando o celular/i)).toBeInTheDocument();
 
     const visionSection = container.querySelector("#visao") as HTMLElement;

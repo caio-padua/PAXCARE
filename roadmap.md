@@ -42,3 +42,7 @@
 - [x] Gerar e entregar o arquivo ZIP completo (`PAXCARE-kit.zip`) em Arquivos com identidade visual, layout, frases de desejo, estratégia do Círculo e código-fonte limpo para Replit, Gemini e chat.
 - [x] Confirmar resposta pública de https://paxmed.com.br e https://paxmed.com.br/area: ambos responderam HTTP 200 nesta sandbox, sem testar autenticação.
 - [ ] Publicar somente após aprovação explícita do Dr. Caio.
+- [x] Criar avatar realista consistente do Dr. Caio sem óculos, com cabelo/topete refinados, terno, pulseira de ouro e esmeraldas sem crucifixo e camelo dourado de Dubai.
+- [x] Produzir cenas médicas distintas para a narrativa principal e a Área do Médico, variando terno e consultório e mantendo médico/paciente no mesmo estilo de avatar.
+- [x] Substituir somente as imagens médicas adequadas, preservar versões anteriores e conferir textos alternativos, proporções e responsividade.
+- [x] Verificar as imagens geradas, rodar testes/build e checar as duas páginas em desktop e celular; commit sem publicação.

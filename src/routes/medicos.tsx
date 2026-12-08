@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Brand, BrandArtwork, SharePaxmedInviteButton } from "@/components/pax-care";
 import { AudienceCapsule } from "@/components/b2c-switcher";
 import { CircleTiersGrid, DoctorAdhesionPreview, FOUNDER_CHAIRS } from "@/components/doctor-area";
-import consultaPhoto from "@/assets/consulta-dr-caio-elegante.png.asset.json";
+import consultaPhoto from "@/assets/consulta-dr-caio-terno-grafite.png.asset.json";
 
 export const Route = createFileRoute("/medicos")({
   head: () => ({
@@ -99,7 +99,7 @@ export function MedicosPage() {
               </article>
             </div>
             <figure className="doctor-hero-photo">
-              <img src={consultaPhoto.url} alt="Dr. Caio Pádua, de jaleco e gravata vermelha, revisando todo o histórico do paciente no computador durante a consulta" width={1536} height={1024} />
+              <img src={consultaPhoto.url} alt="Dr. Caio Pádua, sem óculos e de terno grafite com gravata vermelha, revisando o histórico do paciente no notebook em um consultório elegante" width={1536} height={1024} />
               <figcaption>
                 <span>EXPERIÊNCIA EM CONSULTA</span>
                 <strong>Toda a evolução do paciente organizada no seu computador, sem abrir vários portais de laboratórios.</strong>

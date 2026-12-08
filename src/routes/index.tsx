@@ -30,7 +30,7 @@ import { ManagerShowcase, PaxcareCommercialSections } from "@/components/manager
 import { MembershipPlans } from "@/components/membership-plans";
 import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
 import symbolComposite from "@/assets/paxcare-composite-isolated.png.asset.json";
-import consultaPhoto from "@/assets/consulta-brasileiros.png.asset.json";
+import consultaPhoto from "@/assets/consulta-dr-caio-terno-marinho.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-segurando-celular.png.asset.json";
 import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
 
@@ -231,7 +231,7 @@ export function Index() {
             </div>
             <div className="vision-photo-story" data-reveal>
               <figure className="editorial-photo-card editorial-photo-primary">
-                <img src={consultaPhoto.url} alt="Médico brasileiro sorrindo ao ver o histórico completo do paciente de 45 a 50 anos no computador durante a consulta" width={1536} height={1024} loading="lazy" />
+                <img src={consultaPhoto.url} alt="Dr. Caio Pádua, sem óculos e de terno azul-marinho, apresentando o histórico no tablet ao paciente em um consultório contemporâneo" width={1536} height={1024} loading="lazy" />
                 <figcaption>
                   <span>NA CONSULTA</span>
                   <strong>O médico encontra o histórico autorizado na tela, com contexto para conduzir a avaliação.</strong>
