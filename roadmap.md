@@ -51,3 +51,4 @@
 - [x] Usar o quadro real de referência: camelo dourado sobre fundo vermelho com moldura escura e ornamentos dourados.
 - [x] Atualizar as duas páginas, revisar responsividade, rodar testes/build e commitar sem publicação.
 - [x] Refinar o rosto do Dr. Caio e fazer médico e paciente olharem para a mesma tela de celular, preservando cenário, enquadramento e demais detalhes.
+- [ ] Preservar a cena de gravata vermelha e corrigir somente a cena azul-marinho: rosto natural, médico e paciente se olhando enquanto o Dr. Caio aponta para o celular.
