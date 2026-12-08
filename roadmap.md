@@ -52,3 +52,4 @@
 - [x] Atualizar as duas páginas, revisar responsividade, rodar testes/build e commitar sem publicação.
 - [x] Refinar o rosto do Dr. Caio e fazer médico e paciente olharem para a mesma tela de celular, preservando cenário, enquadramento e demais detalhes.
 - [x] Manter a cena de gravata vermelha e criar do zero mais três cenas (total 4): a nova segunda na página principal, com médico e paciente se olhando e o Dr. Caio apontando o celular; duas extras entregues em arquivo para o outro projeto.
+- [x] Encaixar as duas fotos do Dr. Caio no seletor do topo: Cliente com terno cinza e Clínica com terno vinho, no lugar do visual anterior, sem barras de captura.
