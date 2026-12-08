@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Building2,
   Check,
+  HeartHandshake,
   ShieldCheck,
   Sparkles,
   Stethoscope,
@@ -168,10 +169,11 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
         </article>
 
         <div className="b2c-architecture-stack">
-          <div className="b2c-group-label">
-            <BrandArtwork compact />
-            <span>B2C · DA PLATAFORMA PARA VOCÊ</span>
-            <p>O aplicativo do paciente: sua história de saúde no celular, compartilhada com quem você escolher.</p>
+          <div className="b2c-group-label b2c-family-banner">
+            <BrandArtwork className="b2c-family-brand" />
+            <span>B2C · APLICATIVO PARA O CLIENTE E PACIENTE</span>
+            <p>B2C significa da empresa para o cliente. Aqui, você tem sua história de saúde no celular e escolhe com quem compartilhá-la.</p>
+            <div className="b2c-partnership-note"><HeartHandshake size={18} /><span>Paciente, médico e clínica: parceiros no cuidado.</span></div>
           </div>
           <div className="b2c-doors-pair">
             <Button
@@ -202,9 +204,10 @@ export function B2cSubdivisionStage({ active, onSelect }: B2cSubdivisionStagePro
               <Building2 size={22} />
               <h4>PAXMED</h4>
             </div>
-            <span className="b2c-group-label">B2B · TECNOLOGIA PARA PROFISSIONAIS E ORGANIZAÇÕES</span>
+            <span className="b2c-group-label">B2B · FERRAMENTA PARA MÉDICOS E CLÍNICAS</span>
             <div className="b2c-pj-body">
               <h4>Para médicos, clínicas e empresas de saúde</h4>
+              <p>B2B significa de empresa para empresa: tecnologia para organizar o atendimento e a operação da clínica.</p>
               <ul className="b2c-info-floors">
                 <li><strong>Gestão do atendimento</strong><p>Prontuário eletrônico e ferramentas para organizar a rotina clínica.</p></li>
                 <li><strong>Prescrições e protocolos</strong><p>Receitas, protocolos injetáveis, prescrição de dieta e de treino.</p></li>

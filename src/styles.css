@@ -1599,6 +1599,15 @@ h2 em { display: inline; }
 .b2c-lens-list li span { max-width: 640px; }
 .b2c-group-label { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .b2c-group-label p { max-width: 620px; margin: 0; font-size: 15px; font-weight: 400; line-height: 1.65; letter-spacing: normal; color: var(--muted-foreground); }
+.b2c-architecture-stack { gap: 20px; padding: 24px; border: 1px solid var(--champagne); border-radius: 10px; background: linear-gradient(160deg, var(--linen-start), var(--background)); box-shadow: var(--product-panel-bevel); }
+.b2c-family-banner { margin: -24px -24px 4px; padding: 36px 28px 28px; border-radius: 9px 9px 0 0; border-bottom: 1px solid var(--champagne); background: linear-gradient(135deg, var(--background), var(--linen-start)); box-shadow: var(--product-panel-bevel); }
+.b2c-family-brand { display: inline-flex; align-items: center; gap: 18px; margin-bottom: 8px; }
+.b2c-family-brand .brand-mark { width: 70px; height: 70px; flex-shrink: 0; }
+.b2c-family-brand .brand-wordmark { width: 250px; }
+.b2c-family-brand .brand-type { align-items: center; }
+.b2c-family-brand .brand-caption { text-align: center; color: var(--champagne-ink); font-size: 9px; letter-spacing: 1.4px; }
+.b2c-partnership-note { display: flex; justify-content: center; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid color-mix(in oklch, var(--champagne) 35%, transparent); color: var(--primary); font-size: 13px; letter-spacing: normal; font-weight: 500; }
+.b2c-partnership-note svg { flex-shrink: 0; color: var(--champagne-ink); }
 .b2c-door-card, .b2c-pj-bridge { text-align: center; padding: 28px; box-shadow: var(--product-panel-bevel); }
 .b2c-door-card.is-selected { box-shadow: var(--product-panel-bevel), inset 0 0 0 1px var(--champagne); }
 .b2c-door-head { letter-spacing: normal; }
@@ -1617,6 +1626,11 @@ h2 em { display: inline; }
 .med-ecosystem { margin-left: 0; }
 .ecosystem-connection { position: static; transform: none; justify-content: center; }
 @media (max-width: 700px) {
+  .b2c-architecture-stack { padding: 14px; gap: 16px; }
+  .b2c-family-banner { margin: -14px -14px 2px; padding: 30px 18px 24px; }
+  .b2c-family-brand { gap: 12px; }
+  .b2c-family-brand .brand-mark { width: 52px; height: 52px; }
+  .b2c-family-brand .brand-wordmark { width: 190px; }
   .b2c-door-card, .b2c-pj-bridge, .ecosystem-card { padding: 24px 18px; }
   .b2c-stage-brand { justify-content: center; }
   .b2c-stage-topbar { justify-content: center; }
