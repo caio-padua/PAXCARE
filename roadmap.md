@@ -57,3 +57,5 @@
 - [x] Reorganizar painéis PAXCARE B2C/PAXMED B2B em tópicos centralizados, sem PF/PJ e com relevo up bevel.
 - [x] Conferir seleção dos perfis, layout desktop/celular e regressões, sem publicar.
 - [x] Unir os três painéis numa moldura com faixa PAXCARE imponente e explicações diretas de B2C/B2B; conferir computador e celular sem publicar.
+- [x] Preparar kit PAXPHARMA (prompt, identidade esmeralda, tokens e referências) em docs/PAXPHARMA-kit e ZIP.
+- [x] Atualizar GitHub e publicar a nova versão.

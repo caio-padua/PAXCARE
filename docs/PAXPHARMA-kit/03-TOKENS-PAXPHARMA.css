@@ -1,0 +1,34 @@
+/* Cole em src/styles.css (bloco :root) e mapeie no @theme inline como --color-<nome>: var(--<nome>) */
+:root {
+  --background: oklch(0.966 0.012 88);      /* marfim #f7f3ea */
+  --foreground: oklch(0.26 0.025 160);      /* tinta #1b2a24 */
+  --primary: oklch(0.31 0.055 165);         /* esmeralda profundo #0c3b2e */
+  --primary-night: oklch(0.24 0.045 165);   /* #082a21 */
+  --primary-soft: oklch(0.40 0.07 165);     /* #14523f */
+  --primary-foreground: oklch(0.966 0.012 88);
+  --card: oklch(0.985 0.006 88);
+  --secondary: oklch(0.92 0.025 86);        /* linho */
+  --muted: oklch(0.92 0.025 86);
+  --muted-foreground: oklch(0.43 0.03 160);
+  --linen-start: oklch(0.92 0.025 86);
+  --linen-end: oklch(0.85 0.045 84);
+  --accent: oklch(0.93 0.03 87);
+  --border: oklch(0.87 0.02 86);
+  --champagne: oklch(0.68 0.099 81);        /* #b8924d */
+  --champagne-mid: oklch(0.72 0.098 84);
+  --champagne-light: oklch(0.90 0.073 89);  /* #f1dca6 */
+  --champagne-button-light: oklch(0.877 0.10 90);
+  --champagne-button-deep: oklch(0.663 0.108 77);
+  --champagne-ink: oklch(0.44 0.09 79);
+  --on-dark-muted: oklch(0.85 0.02 120);
+  --gradient-emerald: linear-gradient(135deg, var(--primary-night) 0%, var(--primary-soft) 100%);
+  --gradient-gold: linear-gradient(180deg, var(--champagne-button-light), var(--champagne-mid) 52%, var(--champagne-button-deep));
+  --gradient-linen: linear-gradient(135deg, var(--linen-start), var(--linen-end));
+  --panel-bevel: inset 0 2px 1px color-mix(in oklch, var(--champagne-light) 55%, transparent),
+                 inset 2px 0 1px color-mix(in oklch, var(--champagne-light) 22%, transparent),
+                 inset 0 -3px 2px color-mix(in oklch, var(--primary-night) 24%, transparent),
+                 0 14px 28px -14px color-mix(in oklch, var(--primary-night) 42%, transparent);
+  --button-raised: inset 1.5px 1.5px 0 oklch(0.98 0.03 90 / .85), inset -1.5px -1.5px 0 oklch(0.42 0.09 76 / .72), 0 4px 10px oklch(0.10 0.03 165 / .34);
+  --button-pressed: inset 2px 2px 5px oklch(0.32 0.08 76 / .75), inset -1.5px -1.5px 0 oklch(0.96 0.04 90 / .7);
+  --texture-dots: repeating-radial-gradient(circle at 20% 30%, color-mix(in oklch, var(--champagne-light), transparent 75%) 0, transparent 1px, transparent 5px);
+}
