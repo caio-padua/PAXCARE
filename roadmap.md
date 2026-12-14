@@ -59,3 +59,7 @@
 - [x] Unir os três painéis numa moldura com faixa PAXCARE imponente e explicações diretas de B2C/B2B; conferir computador e celular sem publicar.
 - [x] Preparar kit PAXPHARMA (prompt, identidade esmeralda, tokens e referências) em docs/PAXPHARMA-kit e ZIP.
 - [x] Atualizar GitHub e publicar a nova versão.
+- [x] Confirmar publicação pública, domínios, commit publicado e presença do kit PAXPHARMA no GitHub.
+- [ ] Inventariar portas de entrada, controles, destinos e pontos de data binding para o Replit/Manager.
+- [ ] Documentar arquitetura, design, jornadas, ecossistema PAX, evidências e incertezas em arquivo público.
+- [ ] Validar o site publicado, salvar o documento, sincronizar o GitHub e alinhar a publicação ao novo commit.
