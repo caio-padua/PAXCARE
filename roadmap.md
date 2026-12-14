@@ -63,4 +63,4 @@
 - [x] Inventariar portas de entrada, controles, destinos e pontos de data binding para o Replit/Manager.
 - [x] Documentar arquitetura, design, jornadas, ecossistema PAX, evidências e incertezas em arquivo público.
 - [x] Verificar site/código da PAXMKT e endereços GitHub de todos os projetos PAX localizados.
-- [ ] Validar o site publicado, salvar o documento, sincronizar o GitHub e alinhar a publicação ao novo commit.
+- [x] Validar o site publicado, salvar o documento, sincronizar o GitHub e alinhar a publicação ao novo commit.
