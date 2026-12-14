@@ -60,6 +60,7 @@
 - [x] Preparar kit PAXPHARMA (prompt, identidade esmeralda, tokens e referências) em docs/PAXPHARMA-kit e ZIP.
 - [x] Atualizar GitHub e publicar a nova versão.
 - [x] Confirmar publicação pública, domínios, commit publicado e presença do kit PAXPHARMA no GitHub.
-- [ ] Inventariar portas de entrada, controles, destinos e pontos de data binding para o Replit/Manager.
-- [ ] Documentar arquitetura, design, jornadas, ecossistema PAX, evidências e incertezas em arquivo público.
+- [x] Inventariar portas de entrada, controles, destinos e pontos de data binding para o Replit/Manager.
+- [x] Documentar arquitetura, design, jornadas, ecossistema PAX, evidências e incertezas em arquivo público.
+- [x] Verificar site/código da PAXMKT e endereços GitHub de todos os projetos PAX localizados.
 - [ ] Validar o site publicado, salvar o documento, sincronizar o GitHub e alinhar a publicação ao novo commit.
