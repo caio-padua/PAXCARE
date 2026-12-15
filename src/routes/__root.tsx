@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import symbolMark from "../assets/paxcare-symbol-isolated.png.asset.json";
+import symbolMark from "../assets/paxcare-symbol-ouro-escovado.png.asset.json";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Button } from "@/components/ui/button";
 

@@ -4,7 +4,7 @@
 //   3) FAISCA fina correndo o contorno (pavio aceso), em loop continuo.
 // Motor: PaxterGlintPremium (traceFlash). Copia fiel do mockup aprovado.
 import { useId } from "react";
-import symbolAsset from "@/assets/paxcare-symbol.png.asset.json";
+import symbolAsset from "@/assets/paxcare-symbol-ouro-escovado-fundo.png.asset.json";
 import { TRACE_FLASH_STYLE, PaxterGlintPremium } from "./traceFlash";
 import { PAXTER_SYMBOL_PATH, PAXTER_SYMBOL_VIEWBOX } from "./paxterSymbolPath";
 
