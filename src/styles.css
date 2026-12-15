@@ -1652,3 +1652,450 @@ h2 em { display: inline; }
 }
 @keyframes word-settle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
 @media (prefers-reduced-motion: reduce) { .hero-lockup-rx, .hero-lockup-word { animation: none; } }
+
+/* ==== Monograma levitante copiado do PAXMED (src/styles.css 678-1120), adaptado às artes PAXCARE ==== */
+.parxis-stage { --gold: oklch(0.78 0.11 80); --gold-light: oklch(0.9 0.07 85); }
+/* ---- Parxis: monograma vivo ---- */
+@keyframes shimmerGold {
+  0%   { background-position: -200% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes slowReveal {
+  0%   { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Símbolo + wordmark em lockup: nome abaixo, cruzamento raro e curto. */
+@keyframes symbolLevitate {
+  0%, 100% {
+    transform: translateY(calc(var(--parxis-float, 42px) * -1)) scale(0.965) rotate(-0.7deg);
+    filter: drop-shadow(0 0 24px color-mix(in oklch, var(--gold) 24%, transparent 76%));
+  }
+  34% {
+    transform: translateY(calc(var(--parxis-float, 42px) * -1.22)) scale(0.955) rotate(-0.35deg);
+    filter: drop-shadow(0 0 26px color-mix(in oklch, var(--gold) 26%, transparent 74%));
+  }
+  46% {
+    transform: translateY(calc(var(--parxis-float, 42px) * -0.55)) scale(0.985) rotate(0.25deg);
+    filter: drop-shadow(0 0 34px color-mix(in oklch, var(--gold) 34%, transparent 66%));
+  }
+  49.25%, 50.75% {
+    /* mergulho breve — só a base (~15%) passa atrás do PARXIS */
+    transform: translateY(var(--parxis-dip, 30px)) scale(1.018) rotate(0.7deg);
+    filter: drop-shadow(0 0 52px color-mix(in oklch, var(--gold) 46%, transparent 54%));
+  }
+  54% {
+    transform: translateY(calc(var(--parxis-float, 42px) * -0.55)) scale(0.985) rotate(0.3deg);
+    filter: drop-shadow(0 0 34px color-mix(in oklch, var(--gold) 34%, transparent 66%));
+  }
+  66% {
+    transform: translateY(calc(var(--parxis-float, 42px) * -1.16)) scale(0.958) rotate(0.35deg);
+    filter: drop-shadow(0 0 26px color-mix(in oklch, var(--gold) 26%, transparent 74%));
+  }
+}
+
+/* Sombra: mais nítida/densa quando o símbolo mergulha (50%),
+   difusa/leve enquanto ele paira alto. */
+@keyframes shadowLevitate {
+  0%, 100% {
+    transform: translate(-50%, 0) scale(0.68, 0.82);
+    opacity: 0.24;
+    filter: blur(30px);
+  }
+  46% {
+    transform: translate(-50%, 0) scale(0.84, 0.9);
+    opacity: 0.44;
+    filter: blur(22px);
+  }
+  49.25%, 50.75% {
+    transform: translate(-50%, 0) scale(1.02, 1);
+    opacity: 0.72;
+    filter: blur(12px);
+  }
+  54% {
+    transform: translate(-50%, 0) scale(0.84, 0.9);
+    opacity: 0.44;
+    filter: blur(22px);
+  }
+}
+
+/* Superfície: mais luminosa no momento do mergulho */
+@keyframes surfaceGlow {
+  0%, 100% { opacity: 0.24; filter: blur(0.3px); }
+  46%, 54% { opacity: 0.44; filter: blur(0.7px); }
+  49.25%, 50.75% { opacity: 0.78; filter: blur(1.2px); }
+}
+
+@keyframes auraBreath1 {
+  0%, 100% { opacity: 0.5;  transform: translate(-50%, -50%) scale(0.9); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.2); }
+}
+@keyframes auraBreath2 {
+  0%, 100% { opacity: 0.3;  transform: translate(-50%, -50%) scale(1.08); }
+  50%      { opacity: 0.75; transform: translate(-50%, -50%) scale(0.82); }
+}
+
+@keyframes haloSpin {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.55; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes sheenSweep {
+  0%   { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  20%  { opacity: 0.9; }
+  60%  { opacity: 0.9; }
+  100% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes particleDrift {
+  0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translate(var(--dx, 40px), var(--dy, -120px)) scale(1.1); opacity: 0; }
+}
+
+.parxis-stage {
+  perspective: 1400px;
+  isolation: isolate;
+  min-height: clamp(500px, 48vw, 640px);
+}
+
+/* wrapper com parallax de mouse */
+.parxis-symbol-wrap {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: clamp(320px, 33vw, 430px);
+  height: clamp(320px, 33vw, 430px);
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.parxis-symbol-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform:
+    rotateY(calc(var(--mx, 0) * 10deg))
+    rotateX(calc(var(--my, 0) * -8deg))
+    translateZ(0);
+  transition: transform 0.15s linear;
+}
+.parxis-symbol-levitate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  --parxis-float: clamp(34px, 4vw, 52px);
+  --parxis-dip: clamp(20px, 2.7vw, 36px);
+  animation: symbolLevitate 20s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+/* Sombra elíptica na superfície, logo abaixo do símbolo */
+.parxis-shadow {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + clamp(100px, 9vw, 142px));
+  width: min(58vw, 360px);
+  height: 42px;
+  transform: translate(-50%, 0);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.55) 40%,
+    rgba(0, 0, 0, 0.0) 72%
+  );
+  animation: shadowLevitate 20s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Superfície: fina linha dourada horizontal onde a sombra se apoia */
+.parxis-surface {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + clamp(122px, 10vw, 166px));
+  width: min(68vw, 440px);
+  height: 1px;
+  transform: translate(-50%, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--gold) 0%, transparent 100%) 8%,
+    color-mix(in oklch, var(--gold) 55%, transparent 45%) 50%,
+    color-mix(in oklch, var(--gold) 0%, transparent 100%) 92%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px color-mix(in oklch, var(--gold) 25%, transparent 75%);
+  animation: surfaceGlow 20s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+.parxis-symbol-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-image: var(--parxis-symbol-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  /* Arte já é champanhe (#F5E6C4 -> #D4AF6A -> #8E692C): nenhum filtro de matiz,
+     para não reavivar o cobre. O relevo vem do próprio PNG. */
+  filter: none;
+}
+
+/* Luz-sweep prismática que atravessa o símbolo */
+.parxis-symbol-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  mask-image: var(--parxis-symbol-url);
+  -webkit-mask-image: var(--parxis-symbol-url);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+.parxis-symbol-sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    color-mix(in oklch, var(--gold-light) 0%, transparent 100%) 30%,
+    color-mix(in oklch, var(--gold-light) 55%, transparent 45%) 50%,
+    color-mix(in oklch, var(--gold-light) 0%, transparent 100%) 70%,
+    transparent 100%
+  );
+  animation: sheenSweep 6.5s ease-in-out infinite;
+}
+
+/* Wordmark PARXIS — estático, primeiro plano, íntegro */
+.parxis-wordmark {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + clamp(28px, 3.2vw, 58px));
+  transform: translate(-50%, 0);
+  z-index: 2;
+  width: clamp(285px, 31vw, 410px);
+  aspect-ratio: 5 / 1;
+  background-image: var(--parxis-wordmark-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  filter:
+    saturate(0.72) hue-rotate(-8deg) brightness(1.04)
+    drop-shadow(0 14px 30px rgba(0, 0, 0, 0.75))
+    drop-shadow(0 0 22px color-mix(in oklch, var(--gold-light) 28%, transparent 72%));
+}
+
+@media (max-width: 767px) {
+  .parxis-stage {
+    min-height: 460px;
+  }
+
+  .parxis-symbol-wrap {
+    top: 40%;
+    width: min(78vw, 330px);
+    height: min(78vw, 330px);
+  }
+
+  /* Champanhe neutro no mobile: a arte já carrega a rampa, sem filtro de matiz. */
+  .parxis-symbol-img {
+    filter: none !important;
+  }
+
+  .parxis-wordmark {
+    top: calc(50% + 22px);
+    width: min(72vw, 305px);
+    filter:
+      saturate(0.58) hue-rotate(-12deg) brightness(1.06)
+      drop-shadow(0 14px 30px rgba(0, 0, 0, 0.75))
+      drop-shadow(0 0 22px color-mix(in oklch, var(--gold-light) 28%, transparent 72%))
+      !important;
+  }
+
+  .parxis-shadow {
+    top: calc(50% + 74px);
+    width: min(62vw, 280px);
+  }
+
+  .parxis-surface {
+    top: calc(50% + 106px);
+    width: min(76vw, 340px);
+  }
+
+  .parxis-symbol-levitate {
+    --parxis-float: 34px;
+    --parxis-dip: 18px;
+  }
+}
+
+/* Auras */
+.parxis-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(10px);
+  z-index: 0;
+}
+.parxis-aura-1 {
+  width: 620px; height: 620px;
+  background: radial-gradient(circle,
+    color-mix(in oklch, var(--gold) 22%, transparent 78%) 0%,
+    color-mix(in oklch, var(--gold-deep) 10%, transparent 90%) 38%,
+    rgba(37, 7, 10, 0) 72%);
+  animation: auraBreath1 7s ease-in-out infinite;
+}
+.parxis-aura-2 {
+  width: 780px; height: 780px;
+  background: radial-gradient(circle,
+    color-mix(in oklch, var(--gold-light) 10%, transparent 90%) 0%,
+    color-mix(in oklch, var(--gold-medium) 6%, transparent 94%) 40%,
+    rgba(37, 7, 10, 0) 75%);
+  /* Sincronizado com o levitar (7s) para o halo acompanhar o sobe/desce;
+     leve delay negativo mantém a contra-respiração sem sair do ritmo. */
+  animation: auraBreath2 7s ease-in-out infinite;
+  animation-delay: -1.4s;
+}
+
+/* Halo cônico iridescente */
+.parxis-halo-conic {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in oklch, var(--gold) 0%, transparent 100%)   0%,
+    color-mix(in oklch, var(--gold) 18%, transparent 82%) 12%,
+    color-mix(in oklch, var(--gold-light) 5%, transparent 95%) 25%,
+    color-mix(in oklch, var(--gold) 0%, transparent 100%)   38%,
+    color-mix(in oklch, var(--gold-medium) 14%, transparent 86%) 55%,
+    color-mix(in oklch, var(--gold-light) 5%, transparent 95%) 72%,
+    color-mix(in oklch, var(--gold) 0%, transparent 100%)   88%,
+    color-mix(in oklch, var(--gold) 0%, transparent 100%)   100%
+  );
+  -webkit-mask-image: radial-gradient(circle, black 30%, transparent 65%);
+  mask-image: radial-gradient(circle, black 30%, transparent 65%);
+  filter: blur(6px);
+  animation: haloSpin 28s linear infinite;
+  opacity: 0.9;
+}
+
+/* Anel dourado etéreo */
+.parxis-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklch, var(--gold) 28%, transparent 72%);
+  box-shadow:
+    inset 0 0 40px color-mix(in oklch, var(--gold) 8%, transparent 92%),
+    0 0 60px color-mix(in oklch, var(--gold) 8%, transparent 92%);
+  pointer-events: none;
+  z-index: 0;
+  animation: ringPulse 6s ease-in-out infinite;
+}
+
+/* Partículas de ouro */
+.parxis-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.parxis-particles span {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-light) 0%, color-mix(in oklch, var(--gold) 40%, transparent 60%) 55%, transparent 70%);
+  box-shadow: 0 0 8px color-mix(in oklch, var(--gold-light) 55%, transparent 45%);
+  --dx: calc((sin(var(--i) * 1.7) * 140px));
+  --dy: calc(-1 * (110px + (var(--i) * 12px)));
+  animation: particleDrift calc(6s + (var(--i) * 0.35s)) ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.55s);
+  transform: translate(calc((var(--i) - 7) * 22px), 0);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .parxis-symbol-levitate,
+  html:not([data-motion="full"]) .parxis-shadow,
+  html:not([data-motion="full"]) .parxis-surface,
+  html:not([data-motion="full"]) .parxis-aura,
+  html:not([data-motion="full"]) .parxis-halo-conic,
+  html:not([data-motion="full"]) .parxis-ring,
+  html:not([data-motion="full"]) .parxis-symbol-sheen::after,
+  html:not([data-motion="full"]) .parxis-particles span {
+    animation: none;
+  }
+}
+
+/* Toggle manual: força movimento reduzido mesmo se o SO não pedir */
+html[data-motion="reduce"] .parxis-symbol-levitate,
+html[data-motion="reduce"] .parxis-shadow,
+html[data-motion="reduce"] .parxis-surface,
+html[data-motion="reduce"] .parxis-aura,
+html[data-motion="reduce"] .parxis-halo-conic,
+html[data-motion="reduce"] .parxis-ring,
+html[data-motion="reduce"] .parxis-symbol-sheen::after,
+html[data-motion="reduce"] .parxis-particles span {
+  animation: none !important;
+}
+
+/* Estado de repouso agradável quando o movimento está reduzido —
+   símbolo pousado sobre a superfície, sombra e halo estáticos. */
+html:is([data-motion="reduce"], :not([data-motion="full"])) {
+  /* placeholder para especificidade */
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .parxis-symbol-levitate { transform: translateY(calc(var(--parxis-float, 42px) * -1)) scale(0.965) rotate(-0.5deg); filter: drop-shadow(0 0 22px color-mix(in oklch, var(--gold) 24%, transparent 76%)); }
+  html:not([data-motion="full"]) .parxis-shadow   { opacity: 0.62; filter: blur(16px); transform: translate(-50%, 0) scale(0.95, 0.98); }
+  html:not([data-motion="full"]) .parxis-surface  { opacity: 0.5; }
+  html:not([data-motion="full"]) .parxis-aura-1   { opacity: 0.7; transform: translate(-50%, -50%) scale(1.05); }
+  html:not([data-motion="full"]) .parxis-aura-2   { opacity: 0.45; transform: translate(-50%, -50%) scale(0.95); }
+}
+html[data-motion="reduce"] .parxis-symbol-levitate { transform: translateY(calc(var(--parxis-float, 42px) * -1)) scale(0.965) rotate(-0.5deg); filter: drop-shadow(0 0 22px color-mix(in oklch, var(--gold) 24%, transparent 76%)); }
+html[data-motion="reduce"] .parxis-shadow   { opacity: 0.62; filter: blur(16px); transform: translate(-50%, 0) scale(0.95, 0.98); }
+html[data-motion="reduce"] .parxis-surface  { opacity: 0.5; }
+html[data-motion="reduce"] .parxis-aura-1   { opacity: 0.7; transform: translate(-50%, -50%) scale(1.05); }
+html[data-motion="reduce"] .parxis-aura-2   { opacity: 0.45; transform: translate(-50%, -50%) scale(0.95); }
+
+/* Transição suave ao alternar entre modos */
+.parxis-symbol-levitate,
+.parxis-shadow,
+.parxis-surface,
+.parxis-aura {
+  transition: transform 0.7s ease, opacity 0.7s ease, filter 0.7s ease;
+}
+.parxis-stage .parxis-wordmark { filter: drop-shadow(0 14px 30px rgba(0,0,0,.75)) drop-shadow(0 0 22px color-mix(in oklch, var(--gold-light) 28%, transparent 72%)); }

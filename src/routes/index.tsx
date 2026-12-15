@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -190,10 +190,7 @@ export function Index() {
               <div className="hero-symbol-stage">
                 <div className="halo-orbit halo-orbit-one" aria-hidden="true" />
                 <div className="halo-orbit halo-orbit-two" aria-hidden="true" />
-                <div className="hero-symbol hero-lockup" role="img" aria-label="Símbolo oficial PAXCARE dourado, com o nome PAX Care">
-                  <img className="hero-lockup-rx" src={heroRx.url} alt="" width={751} height={516} fetchPriority="high" />
-                  <img className="hero-lockup-word" src={heroWord.url} alt="" width={854} height={169} />
-                </div>
+                <ParxisMonogram />
               </div>
               <div
                 className="hero-feature-stage"
@@ -482,6 +479,68 @@ export function Index() {
         </div>
         <div className="page-width footer-bottom"><span>© 2026 PAXCARE · Ecossistema PADCON.</span><span className="footer-ecosystem"><BrandArtwork compact /><span>× PAXMED</span></span></div>
       </footer>
+    </div>
+  );
+}
+
+/* Monograma copiado do PAXMED (ParxisMonogram), com as artes PAXCARE. */
+function ParxisMonogram() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    let raf = 0;
+    let targetX = 0, targetY = 0, curX = 0, curY = 0;
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    };
+    const onLeave = () => { targetX = 0; targetY = 0; };
+    const tick = () => {
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      el.style.setProperty("--mx", curX.toFixed(3));
+      el.style.setProperty("--my", curY.toFixed(3));
+      raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerleave", onLeave);
+    tick();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+  return (
+    <div
+      ref={stageRef}
+      className="parxis-stage relative w-full flex items-center justify-center min-h-[560px] lg:min-h-[640px]"
+      role="img"
+      aria-label="Símbolo oficial PAXCARE dourado, com o nome PAX Care"
+      style={{ ["--parxis-symbol-url" as string]: `url(${heroRx.url})`, ["--parxis-wordmark-url" as string]: `url(${heroWord.url})` }}
+    >
+      <div className="parxis-halo-conic" aria-hidden />
+      <div className="parxis-aura parxis-aura-1" aria-hidden />
+      <div className="parxis-aura parxis-aura-2" aria-hidden />
+      <div className="parxis-ring" aria-hidden />
+      <div className="parxis-particles" aria-hidden>
+        {Array.from({ length: 14 }).map((_, i) => (
+          <span key={i} style={{ ["--i" as string]: i }} />
+        ))}
+      </div>
+      <div className="parxis-symbol-wrap" aria-hidden>
+        <div className="parxis-symbol-tilt">
+          <div className="parxis-symbol-levitate">
+            <div className="parxis-symbol-img" />
+            <div className="parxis-symbol-sheen" aria-hidden />
+          </div>
+          <div className="parxis-shadow" aria-hidden />
+          <div className="parxis-surface" aria-hidden />
+        </div>
+      </div>
+      <div className="parxis-wordmark" aria-hidden />
     </div>
   );
 }
