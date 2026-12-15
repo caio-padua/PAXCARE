@@ -45,3 +45,4 @@ use the editor.
 - Manager screen extractions live in `src/components/manager-ui/` with origins in `manager-ui-origins.json`; they must never call APIs, hold tokens or enable payments, so the public repository stays free of production operations.
 
 - Keep product-panel relief in the shared semantic `--product-panel-bevel` token so centered B2C/B2B panels retain consistent elevation across screen sizes.
+- Keep official PAXCARE raster lettering free of hue, saturation and brightness filters; match its gold ramp to the approved floating symbol and use the shared raster-light engine so size does not change the perceived metal.

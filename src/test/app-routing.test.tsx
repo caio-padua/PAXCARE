@@ -167,7 +167,10 @@ describe("PAXCARE private concept presentation", () => {
     const heroPhoto = container.querySelector(".editorial-photo-primary img") as HTMLImageElement;
     expect(heroPhoto).not.toBeNull();
     expect(heroPhoto.getAttribute("src")).toContain("consulta-dr-caio-terno-cinza-celular.png");
-    expect(container.querySelector(".hero-symbol img")).not.toBeNull();
+    expect(container.querySelector(".hero-symbol-stage .parxis-symbol-img")).not.toBeNull();
+    const heroLettering = container.querySelector(".hero-symbol-stage .parxis-wordmark-glow img") as HTMLImageElement;
+    expect(heroLettering).not.toBeNull();
+    expect(heroLettering.getAttribute("src")).toContain("paxcare-logo-ouro-do-simbolo.png");
     expect(Index).toBeDefined();
   });
 

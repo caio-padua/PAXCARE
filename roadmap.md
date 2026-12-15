@@ -64,3 +64,6 @@
 - [x] Documentar arquitetura, design, jornadas, ecossistema PAX, evidências e incertezas em arquivo público.
 - [x] Verificar site/código da PAXMKT e endereços GitHub de todos os projetos PAX localizados.
 - [x] Validar o site publicado, salvar o documento, sincronizar o GitHub e alinhar a publicação ao novo commit.
+- [x] Igualar o ouro e a luz do nome PAX Care à referência do símbolo grande flutuante.
+- [x] Aplicar painel horizontal up bevel ao logotipo superior esquerdo.
+- [x] Conferir desktop e celular, testes, build e sincronização Git, sem publicar.

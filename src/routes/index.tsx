@@ -25,13 +25,14 @@ import { Brand, BrandArtwork, SharePaxmedInviteButton, ShareSiteButton } from "@
 import { B2cSubdivisionStage, type AudienceProfile } from "@/components/b2c-switcher";
 import { ExamsPreview, MriPreview, ProtocolPreview, RoutinePreview, SharingPreview } from "@/components/pax-previews";
 import { ReportExplainer } from "@/components/report-explainer";
+import { PaxterRasterGlow } from "@/components/pax-fx/PaxterRasterGlow";
 import { CorporatePanel, TripleCSelector, type TripleCDoor } from "@/components/triple-c";
 import { ManagerShowcase, PaxcareCommercialSections } from "@/components/manager-showcase";
 import { MembershipPlans } from "@/components/membership-plans";
 import { AutonomyPanel, PaxcareFaq } from "@/components/editorial-content";
 import symbolComposite from "@/assets/paxcare-lockup-ouro-escovado.png.asset.json";
 import heroRx from "@/assets/paxcare-simbolo-rx-ouro-escovado.png.asset.json";
-import heroWord from "@/assets/paxcare-wordmark-ouro-escovado.png.asset.json";
+import heroWord from "@/assets/paxcare-logo-ouro-do-simbolo.png.asset.json";
 import consultaPhoto from "@/assets/consulta-dr-caio-marinho-real.png.asset.json";
 import maoCelularPhoto from "@/assets/mao-celular-paxcare-header.png.asset.json";
 import rotinaPhoto from "@/assets/rotina-homem-brasileiro.png.asset.json";
@@ -519,7 +520,7 @@ function ParxisMonogram() {
       className="parxis-stage relative w-full flex items-center justify-center min-h-[560px] lg:min-h-[640px]"
       role="img"
       aria-label="Símbolo oficial PAXCARE dourado, com o nome PAX Care"
-      style={{ ["--parxis-symbol-url" as string]: `url(${heroRx.url})`, ["--parxis-wordmark-url" as string]: `url(${heroWord.url})` }}
+      style={{ ["--parxis-symbol-url" as string]: `url(${heroRx.url})` }}
     >
       <div className="parxis-halo-conic" aria-hidden />
       <div className="parxis-aura parxis-aura-1" aria-hidden />
@@ -540,7 +541,16 @@ function ParxisMonogram() {
           <div className="parxis-surface" aria-hidden />
         </div>
       </div>
-      <div className="parxis-wordmark" aria-hidden />
+      <div className="parxis-wordmark">
+        <PaxterRasterGlow
+          facePng={heroWord.url}
+          faceCleanPng={heroWord.url}
+          width={410}
+          tone="dark"
+          className="parxis-wordmark-glow"
+          alt=""
+        />
+      </div>
     </div>
   );
 }
