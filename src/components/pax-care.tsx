@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, Copy, Share2, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import symbolMark from "@/assets/paxcare-symbol-ouro-escovado.png.asset.json";
+import symbolMark from "@/assets/paxcare-simbolo-rx-ouro-escovado.png.asset.json";
 import wordmark from "@/assets/paxcare-wordmark-ouro-escovado.png.asset.json";
 import { PaxterSymbolGlass } from "@/components/pax-fx/PaxterSymbolGlass";
 import { PaxterRasterGlow } from "@/components/pax-fx/PaxterRasterGlow";
@@ -33,7 +33,7 @@ export function BrandArtwork({ compact = false, className = "" }: { compact?: bo
   return (
     <span className={`brand-artwork ${compact ? "brand-artwork-compact" : ""} ${className}`}>
       <span className="brand-mark">
-        <img src={symbolMark.url} alt="" width={520} height={502} />
+        <img src={symbolMark.url} alt="" width={751} height={516} />
       </span>
       <span className="brand-type">
         <img className="brand-wordmark" src={wordmark.url} alt="PAXCARE" width={854} height={169} />
