@@ -31,7 +31,7 @@
 
 :root {
   --product-panel-bevel: inset 0 2px 1px color-mix(in oklch, var(--champagne-light) 55%, transparent), inset 2px 0 1px color-mix(in oklch, var(--champagne-light) 22%, transparent), inset 0 -3px 2px color-mix(in oklch, var(--primary-deep) 24%, transparent), 0 14px 28px -14px color-mix(in oklch, var(--primary-deep) 42%, transparent);
-  --brand-panel-bevel: inset 0 1px 0 color-mix(in oklch, var(--champagne-light) 42%, transparent), inset 0 -1px 0 color-mix(in oklch, var(--primary-deep) 55%, transparent), 0 1px 0 color-mix(in oklch, var(--champagne-light) 10%, transparent), 0 4px 0 -1px color-mix(in oklch, var(--champagne-ink) 85%, transparent), 0 10px 20px -8px color-mix(in oklch, var(--primary-deep) 75%, transparent);
+  --brand-panel-bevel: inset 0 1px 0 color-mix(in oklch, var(--champagne-light) 22%, transparent), inset 0 -1px 0 oklch(0 0 0 / 0.55), 0 4px 0 -1px color-mix(in oklch, var(--primary-deep) 90%, transparent), 0 14px 28px -12px oklch(0 0 0 / 0.8);
   --background: oklch(0.9733 0.00696 88.64);
   --foreground: oklch(0.28118 0.06721 261.95);
   --primary: oklch(0.28118 0.06721 261.95);
@@ -115,16 +115,10 @@ h2 em { display: inline; }
 @keyframes triple-c-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 @media (max-width: 480px) { .corporate-access-panel h2 { font-size: 42px; } .triple-c-clinic h2 { font-size: 42px; } }
 @media (prefers-reduced-motion: reduce) { .hero-copy > [role="tabpanel"]:not([hidden]) { animation: none; } }
-.site-header { height: 90px; position: absolute; inset: 0 0 auto; z-index: 40; color: var(--primary-foreground); border-bottom: 1px solid color-mix(in oklch, var(--champagne-light), transparent 84%); }
+/* Header plate in up-bevel, copied from PAXIMPACTO .pax-header-plate (PAXMED .parxis-cert-chip): top highlight, bottom occlusion, cast shadow. */
+.site-header { height: 90px; position: absolute; inset: 0 0 auto; z-index: 40; color: var(--primary-foreground); background: linear-gradient(180deg, color-mix(in oklch, var(--primary-soft) 96%, transparent) 0%, color-mix(in oklch, var(--primary-deep) 97%, transparent) 100%); border-bottom: 1px solid color-mix(in oklch, var(--champagne-ink) 55%, transparent); box-shadow: var(--brand-panel-bevel); }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 34px; }
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; }
-.site-header .brand {
-  padding: 8px 12px;
-  border: 1px solid color-mix(in oklch, var(--champagne) 42%, transparent);
-  border-radius: 8px;
-  background: linear-gradient(180deg, color-mix(in oklch, var(--primary-soft) 72%, var(--champagne-light) 4%) 0%, var(--primary-deep) 100%);
-  box-shadow: var(--brand-panel-bevel);
-}
 .brand-artwork { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-mark { width: 45px; height: 45px; display: block; flex-shrink: 0; }
 .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -134,7 +128,13 @@ h2 em { display: inline; }
 .brand-artwork-compact { gap: 7px; }
 .brand-artwork-compact .brand-mark { width: 20px; height: 20px; }
 .brand-artwork-compact .brand-wordmark { width: 92px; }
-.paxcare-live-logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; min-width: 0; }
+/* Medallion margin copied from PAXIMPACTO .pax-impacto-logo ("escuro · folga ampla" kit). */
+.paxcare-live-logo { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; min-width: 0; }
+.paxcare-live-logo .pax-medallion-inner { padding: 9px !important; }
+@media (max-width: 639px) {
+  .paxcare-live-logo { gap: 9px; }
+  .paxcare-live-logo .pax-medallion-inner { padding: 7px !important; }
+}
 .paxcare-live-logo-copy { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; min-width: 0; }
 .paxcare-live-logo-word { width: 120px !important; aspect-ratio: 854 / 169; }
 .paxcare-live-logo-word-footer { width: 144px !important; aspect-ratio: 854 / 169; }

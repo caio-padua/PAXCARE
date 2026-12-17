@@ -4,7 +4,7 @@
 //   3) FAISCA fina correndo o contorno (pavio aceso), em loop continuo.
 // Motor: PaxterGlintPremium (traceFlash). Copia fiel do mockup aprovado.
 import { useId } from "react";
-import symbolAsset from "@/assets/paxcare-simbolo-rx-fundo.png.asset.json";
+import symbolAsset from "@/assets/pax-simbolo-oficial-completo.png.asset.json";
 import { TRACE_FLASH_STYLE, PaxterGlintPremium } from "./traceFlash";
 import { PAXTER_SYMBOL_PATH, PAXTER_SYMBOL_VIEWBOX } from "./paxterSymbolPath";
 
@@ -25,6 +25,8 @@ type Props = {
   /** atraso do ciclo (para a palavra/simbolo entrarem em sequencia) */
   cycleDelay?: number;
   className?: string;
+  /** arte oficial do símbolo; padrão: símbolo completo do kit */
+  symbolUrl?: string;
 };
 
 export function PaxterSymbolPremium({
@@ -34,12 +36,13 @@ export function PaxterSymbolPremium({
   glintWidth = 5,
   cycleDelay = 0,
   className,
+  symbolUrl = symbolAsset.url,
 }: Props) {
   const uid = useId().replace(/:/g, "");
   return (
     <div
-      className={`relative ${className ?? ""}`}
-      style={{ width: size, height: size }}
+      className={className}
+      style={{ position: "relative", width: size, height: size }}
       aria-hidden="true"
     >
       <style>{TRACE_FLASH_STYLE + PSP_STYLE}</style>
@@ -47,9 +50,9 @@ export function PaxterSymbolPremium({
       {/* aura dourada pulsando suave */}
       <div
         key={uid}
-        className="psp-aura absolute"
+        className="psp-aura"
         style={{
-          inset: -size * 0.18,
+          position: "absolute", inset: -size * 0.18,
           mixBlendMode: "screen",
           filter: "blur(8px)",
           background:
@@ -60,11 +63,11 @@ export function PaxterSymbolPremium({
 
       {/* metal 3D real */}
       <img
-        src={symbolAsset.url}
+        src={symbolUrl}
         alt=""
-        className="absolute inset-0 w-full h-full object-contain"
+        
         draggable={false}
-        style={{ mixBlendMode: "screen", filter: "contrast(1.1) saturate(1.16) brightness(1.05)" }}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", mixBlendMode: "screen", filter: "contrast(1.1) saturate(1.16) brightness(1.05)" }}
       />
 
       {/* faixa de luz + faisca correndo o contorno */}
@@ -79,7 +82,7 @@ export function PaxterSymbolPremium({
         flashMs={12000}
         flashDelay={cycleDelay}
         sweepDelay={cycleDelay}
-        className="absolute inset-0"
+        style={{ position: "absolute", inset: 0 }}
       />
     </div>
   );

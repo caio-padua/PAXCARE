@@ -21,9 +21,11 @@ interface PaxterSymbolGlassProps {
   /** Vidro plano: cantos quase retos (radius=4/2) em vez de arredondados.
    *  Elimina a impressao de vidro curvado nas bordas (CEP login). */
   sharp?: boolean;
+  /** arte oficial do símbolo dentro do vidro */
+  symbolUrl?: string;
 }
 
-export function PaxterSymbolGlass({ size = 64, tone = "dark", className = "", sharp = false }: PaxterSymbolGlassProps) {
+export function PaxterSymbolGlass({ size = 64, tone = "dark", className = "", sharp = false, symbolUrl }: PaxterSymbolGlassProps) {
   const outerR = sharp ? 4 : Math.max(9, Math.round(size * 0.3));
   const innerR = sharp ? 2 : Math.max(7, outerR - 2);
   const innerPad = Math.max(2, Math.round(size * 0.07));
@@ -41,7 +43,7 @@ export function PaxterSymbolGlass({ size = 64, tone = "dark", className = "", sh
       aria-hidden="true"
     >
       <span className="pax-medallion-inner" style={innerStyle}>
-        <PaxterSymbolPremium size={size} />
+        <PaxterSymbolPremium size={size} {...(symbolUrl ? { symbolUrl } : {})} />
       </span>
     </span>
   );

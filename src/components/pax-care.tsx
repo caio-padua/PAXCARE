@@ -47,7 +47,7 @@ export function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <a href="#inicio" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="PAXCARE — voltar ao início">
       <span className={`paxcare-live-logo ${footer ? "paxcare-live-logo-footer" : "paxcare-live-logo-default"}`}>
-        <PaxterSymbolGlass size={footer ? 42 : 38} tone="dark" />
+        <PaxterSymbolGlass size={footer ? 44 : 40} tone="dark" />
         <span className="paxcare-live-logo-copy">
           <PaxterRasterGlow
             facePng={wordmark.url}
